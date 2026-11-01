@@ -10,6 +10,18 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Sora";
+  src: url("/fuentes/sora-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fuentes/inter-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
   font-family: "JetBrains Mono";
   src: url("/fuentes/jetbrains-mono-latin.woff2") format("woff2");
   font-weight: 400 800;
@@ -95,7 +107,7 @@ html { overflow-x: clip; }
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding: .48rem .9rem; border-bottom: 1px solid color-mix(in srgb, var(--linea) 55%, transparent);
   position: sticky; left: 0; top: 0; z-index: 30;
-  background: color-mix(in srgb, var(--papel) 92%, transparent); backdrop-filter: blur(12px);
+  background: var(--papel);
 }
 .codigo pre { margin: 0; padding: .95rem 1.1rem 1.1rem; font-size: .8125rem; line-height: 1.72; tab-size: 4; }
 

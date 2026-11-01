@@ -13,15 +13,8 @@
 }
 
 .barra-sitio.posada {
-  background: color-mix(in srgb, var(--papel) 92%, transparent);
+  background: var(--papel);
   border-bottom-color: var(--linea);
-  -webkit-backdrop-filter: blur(14px) saturate(1.7);
-          backdrop-filter: blur(14px) saturate(1.7);
-}
-
-/* Sin `backdrop-filter` el velo al 92 % deja pasar el texto que corre por debajo. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .barra-sitio.posada { background: var(--papel); }
 }
 
 .barra-caja {
@@ -77,62 +70,6 @@
 }
 
 /* ── Envoltura del contenido ───────────────────────────────────────────── */
-
-/* La portada va a sangre: */
-.lienzo { display: block; width: 100%; }
-
-/* ── Pie ───────────────────────────────────────────────────────────────── */
-
-/* Sin fondo propio: con panel quedaba pegado al cierre de la portada y se leían como dos pies. */
-.pie-sitio {
-  margin-top: var(--e4);
-  padding: var(--e4) 0 var(--e3);
-  border-top: 1px solid var(--linea);
-}
-
-.pie-caja {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: var(--e3);
-  align-items: start;
-}
-
-.pie-firma {
-  font-size: var(--t-menor);
-  line-height: 1.6;
-  color: var(--apagado);
-}
-.pie-firma b { display: block; font-family: var(--sans); font-weight: 600; color: var(--tinta); }
-
-.pie-menu {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .3rem var(--e2);
-}
-.pie-menu a {
-  font-family: var(--mono);
-  font-size: var(--t-menor);
-  text-decoration: none;
-  color: var(--apagado);
-  transition: color var(--rapido) var(--curva);
-}
-.pie-menu a:hover { color: var(--tinta); }
-
-.pie-legal {
-  margin-top: var(--e3);
-  padding-top: var(--e2);
-  border-top: 1px solid var(--linea);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e1) var(--e3);
-  font-family: var(--mono);
-  font-size: var(--t-nota);
-  color: var(--apagado);
-}
-
-@media (max-width: 48rem) {
-  .pie-caja { grid-template-columns: minmax(0, 1fr); gap: var(--e3); }
-}
 
 /* La marca crece con la barra. El tamaño de partida está más abajo, en esta misma hoja. */
 .barra-sitio .marca .simbolo { width: 2.9rem; height: 2.9rem; }
@@ -234,9 +171,7 @@
     gap: .1rem;
     padding: .4rem .3rem calc(.4rem + env(safe-area-inset-bottom));
     border-top: 1px solid var(--linea);
-    background: color-mix(in srgb, var(--papel) 88%, transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(1.6);
-            backdrop-filter: blur(16px) saturate(1.6);
+    background: var(--papel);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -247,11 +182,6 @@
             mask-image: linear-gradient(to right, #000 calc(100% - 1.6rem), transparent);
   }
   .barra-abajo::-webkit-scrollbar { display: none; }
-
-  /* Sin `backdrop-filter` el velo deja pasar el contenido que corre por debajo. */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .barra-abajo { background: var(--papel); }
-  }
 
   .barra-abajo a {
     display: grid; justify-items: center; align-content: center; gap: .2rem;
@@ -270,9 +200,6 @@
     color: var(--acento);
     background: color-mix(in srgb, var(--acento) 12%, transparent);
   }
-
-  /* Hueco para que la barra no tape el final de la página. */
-  .pie-sitio { padding-bottom: calc(var(--e6) + env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

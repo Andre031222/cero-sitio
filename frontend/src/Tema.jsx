@@ -1,62 +1,57 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
+import { useLocation } from 'react-router-dom'
+import { idiomaDe } from './idioma.js'
 
 const CLAVE = 'cero.tema'
+const AVISO = 'cero:tema'
 
-/**
- * Conmutador de tema.
- *
- * Tres estados y no dos: claro, oscuro y «el del sistema». Arranca en oscuro, que es el tema
- * en el que está diseñado el sitio; quien prefiera seguir a su equipo lo elige en el conmutador.
- *
- * La preferencia se guarda en localStorage, y ese acceso va en try/catch: en una ventana privada
- * o con las cookies bloqueadas, leerlo lanza. Si falla, se sigue con el tema del sistema.
- */
-export default function Tema() {
-  const [tema, setTema] = useState(() => {
-    try {
-      return localStorage.getItem(CLAVE) || 'oscuro'
-    } catch {
-      return 'oscuro'
-    }
-  })
+const ROTULOS = {
+  es: { claro: 'Cambiar a tema claro', oscuro: 'Cambiar a tema oscuro' },
+  en: { claro: 'Switch to light theme', oscuro: 'Switch to dark theme' },
+}
 
-  useEffect(() => {
-    const raiz = document.documentElement
-    if (tema === 'sistema') {
-      raiz.removeAttribute('data-tema')
-    } else {
-      raiz.setAttribute('data-tema', tema)
-    }
-    try {
-      // «sistema» se guarda como los demás: borrarlo lo convertiría en el oscuro por omisión.
-      localStorage.setItem(CLAVE, tema)
-    } catch {
-      // Sin almacenamiento la elección dura lo que la pestaña. Es aceptable.
-    }
-  }, [tema])
+const consulta = () => window.matchMedia('(prefers-color-scheme: dark)')
 
-  const oscuroAhora =
-    tema === 'oscuro' ||
-    (tema === 'sistema' && window.matchMedia?.('(prefers-color-scheme: dark)').matches)
+function oscuroAhora() {
+  const puesto = document.documentElement.getAttribute('data-tema')
+  if (puesto) return puesto === 'oscuro'
+  return consulta().matches
+}
+
+function suscribir(avisar) {
+  const sistema = consulta()
+  window.addEventListener(AVISO, avisar)
+  sistema.addEventListener('change', avisar)
+  return () => {
+    window.removeEventListener(AVISO, avisar)
+    sistema.removeEventListener('change', avisar)
+  }
+}
+
+function cambiar() {
+  const tema = oscuroAhora() ? 'claro' : 'oscuro'
+  document.documentElement.setAttribute('data-tema', tema)
+  window.dispatchEvent(new Event(AVISO))
+  try {
+    localStorage.setItem(CLAVE, tema)
+  } catch {
+    return
+  }
+}
+
+export default function Tema({ className = 'tema', children }) {
+  const { pathname } = useLocation()
+  const r = ROTULOS[idiomaDe(pathname)]
+  const oscuro = useSyncExternalStore(suscribir, oscuroAhora, () => true)
+  const rotulo = oscuro ? r.claro : r.oscuro
 
   return (
-    <button
-      type="button"
-      className="tema"
-      onClick={() => setTema(oscuroAhora ? 'claro' : 'oscuro')}
-      aria-label={oscuroAhora ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
-      title={oscuroAhora ? 'Tema claro' : 'Tema oscuro'}
-    >
-      {oscuroAhora ? (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-             strokeLinecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-        </svg>
-      ) : (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-             strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+    <button type="button" className={className} onClick={cambiar}
+            aria-label={children ? undefined : rotulo} title={rotulo}>
+      {children || (
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor" />
         </svg>
       )}
     </button>
