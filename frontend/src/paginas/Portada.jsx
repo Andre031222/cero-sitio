@@ -18,8 +18,7 @@ function inicial(estado) {
   const v = leer(CLAVE) || {}
   const caso = CASOS[v.caso] ? v.caso : 'api'
   const len = LEN[estado?.len] ? estado.len : LEN[v.len] ? v.len : 'java'
-  const visto = v.visto || Boolean(estado?.ir)
-  return { caso, len, idioma: v.idioma, entrada: visto ? null : 'intro' }
+  return { caso, len, idioma: v.idioma, entrada: estado?.ir ? null : 'intro' }
 }
 
 export default function Portada() {
@@ -34,13 +33,12 @@ export default function Portada() {
   const [len, setLen] = useState(arranque.len)
   const [entrada, setEntrada] = useState(arranque.entrada)
   const [listo, setListo] = useState(arranque.entrada === null)
-  const [conVoz, setConVoz] = useState(false)
   const navegar = useNavigate()
 
   useEffect(() => {
     const venia = primeraCarga
     primeraCarga = false
-    if (venia && pathname === rutaInicial && arranque.entrada === null && (arranque.idioma === 'es' || arranque.idioma === 'en') && arranque.idioma !== idioma) {
+    if (venia && pathname === rutaInicial && (arranque.idioma === 'es' || arranque.idioma === 'en') && arranque.idioma !== idioma) {
       navegar(arranque.idioma === 'en' ? '/en' : '/', { replace: true })
     }
   }, [arranque, idioma, navegar, pathname])
@@ -50,7 +48,7 @@ export default function Portada() {
   useEffect(() => { document.title = t.titulo }, [t.titulo])
 
   useEffect(() => {
-    guardar(CLAVE, { caso, len, idioma, visto: true })
+    guardar(CLAVE, { caso, len, idioma })
   }, [caso, len, idioma])
 
   useLayoutEffect(() => {
@@ -78,24 +76,19 @@ export default function Portada() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
-  const verIntro = useCallback(() => {
-    setConVoz(true)
-    setEntrada('intro')
-  }, [])
-
   const eleccion = `${tr(CASOS[caso].nav, idioma)} · ${LEN[len].nom}`
 
   return (
     <div className={listo ? 'portada listo' : 'portada'} style={{ '--lc': `var(--${len})` }}>
       {entrada && (
         <Entrada modo={entrada} t={t} idioma={idioma} otro={textos.otroCodigo} pareja={pareja}
-                 caso={caso} alElegir={elegir} alCerrar={cerrar} conVoz={conVoz} key={entrada} />
+                 caso={caso} alElegir={elegir} alCerrar={cerrar} key={entrada} />
       )}
       <Barra t={t} raiz={raiz} pareja={pareja} otro={textos.otroCodigo} eleccion={eleccion}
              alPreguntar={() => setEntrada('pregunta')} inerte={Boolean(entrada)} />
       <main id="arriba" inert={Boolean(entrada)}>
         <Heroe t={t} idioma={idioma} caso={caso} len={len} listo={listo} alLen={setLen}
-               alPreguntar={() => setEntrada('pregunta')} alVerIntro={verIntro} />
+               alPreguntar={() => setEntrada('pregunta')} />
         <Declara t={t} />
         <Contrato t={t} idioma={idioma} />
         <Juez t={t} len={len} />

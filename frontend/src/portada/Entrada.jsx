@@ -246,7 +246,7 @@ function Pregunta({ t, idioma, otro, pareja, caso, alEntrar, voz }) {
   )
 }
 
-export default function Entrada({ modo, t, idioma, otro, pareja, caso, alElegir, alCerrar, conVoz }) {
+export default function Entrada({ modo, t, idioma, otro, pareja, caso, alElegir, alCerrar }) {
   const [fase, setFase] = useState(() => (modo === 'intro' && !quieto() ? 'intro' : 'pregunta'))
   const [sale, setSale] = useState(false)
   const cerrado = useRef(false)
@@ -256,12 +256,6 @@ export default function Entrada({ modo, t, idioma, otro, pareja, caso, alElegir,
     setVuelta((v) => v + 1)
     voz.reproducir()
   }, [voz])
-
-  const arranque = useRef({ conVoz, activa: voz.activa, fase, reproducir: voz.reproducir })
-  useEffect(() => {
-    const a = arranque.current
-    if (a.conVoz && a.activa && a.fase === 'intro') a.reproducir()
-  }, [])
 
   const cerrar = useCallback(() => {
     if (cerrado.current) return
