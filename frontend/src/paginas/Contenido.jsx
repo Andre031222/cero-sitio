@@ -48,6 +48,30 @@ export default function Contenido({ html, titulo, pide }) {
 
     const limpiezas = []
 
+    const saltar = (enlace) => {
+      const destino = raiz.querySelector(`#${CSS.escape(enlace.dataset.ir)}`)
+      if (!destino) return
+      const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      destino.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' })
+    }
+    const alIr = (e) => {
+      const enlace = e.target.closest('a[data-ir]')
+      if (!enlace) return
+      e.preventDefault()
+      saltar(enlace)
+    }
+    const alIrTeclado = (e) => {
+      if (e.key !== 'Enter') return
+      const enlace = e.target.closest('a[data-ir]')
+      if (!enlace) return
+      e.preventDefault()
+      enlace.click()
+    }
+    raiz.addEventListener('click', alIr)
+    raiz.addEventListener('keydown', alIrTeclado)
+    limpiezas.push(() => raiz.removeEventListener('click', alIr))
+    limpiezas.push(() => raiz.removeEventListener('keydown', alIrTeclado))
+
     // Se mide en vez de copiarlo: un número copiado se queda viejo el día que la barra cambie.
     const cabecera = document.querySelector('header')
     const medirBarra = () => {
@@ -63,8 +87,8 @@ export default function Contenido({ html, titulo, pide }) {
     const pares = []
 
     if (indice && lista) {
-      for (const enlace of lista.querySelectorAll('a[href^="#"]')) {
-        const id = decodeURIComponent(enlace.getAttribute('href').slice(1))
+      for (const enlace of lista.querySelectorAll('a[data-ir]')) {
+        const id = enlace.dataset.ir
         const seccion = id && raiz.querySelector(`#${CSS.escape(id)}`)
         if (seccion) pares.push({ enlace, seccion })
       }

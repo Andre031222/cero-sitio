@@ -589,6 +589,7 @@ nav.indice a {
   font-family: var(--mono); font-size: .75rem; color: var(--apagado);
   text-decoration: none; border-left: 2px solid transparent;
 }
+a[data-ir] { cursor: pointer; }
 nav.indice a:hover { color: var(--tinta); }
 nav.indice a .n { color: var(--apagado); opacity: .6; font-variant-numeric: tabular-nums; }
 @media (max-width: 60rem) {
