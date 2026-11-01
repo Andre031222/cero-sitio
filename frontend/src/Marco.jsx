@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import Tema from './Tema.jsx'
+import Pie from './Pie.jsx'
 import { idiomaDe, parejaDe, TEXTOS, raizDe } from './idioma.js'
 import './marco.css'
 
@@ -87,82 +88,65 @@ export default function Marco({ children }) {
 
   return (
     <>
-      <header className={posada ? 'barra-sitio posada' : 'barra-sitio'}>
-        <div className="centro barra-caja">
-          <Link to={raiz || '/'} className="marca">
-            <span className="simbolo" aria-hidden="true" />
-            {/* «Ce» en azul y «ro» en tinta, como manda el kit. */}
-            <span className="palabra"><i>Ce</i>ro</span>
-          </Link>
-          <nav className="barra-menu">
-            {t.menu.map(([sufijo, texto]) => {
-              const a = `${raiz}${sufijo}` || '/'
-              const aqui = pathname === a
-              return (
-                <Link key={a} to={a} className={aqui ? 'activo' : undefined}
-                      aria-current={aqui ? 'page' : undefined}
-                      onClick={aqui ? subirDelTodo : undefined}>{texto}</Link>
-              )
-            })}
-          </nav>
-          <div className="mandos">
-            {/* Icono más código, y no solo el icono. */}
-            <Link className="idioma" to={pareja} hrefLang={idioma === 'es' ? 'en' : 'es'}
-                  lang={idioma === 'es' ? 'en' : 'es'} title={t.otroTitulo}
-                  aria-label={t.otroTitulo}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
-                   strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3 12h18" />
-                <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z" />
-              </svg>
-              <span className="codigo" aria-hidden="true">{t.otroCodigo}</span>
+      {!enPortada && (
+        <header className={posada ? 'barra-sitio posada' : 'barra-sitio'}>
+          <div className="centro barra-caja">
+            <Link to={raiz || '/'} className="marca">
+              <span className="simbolo" aria-hidden="true" />
+              {/* «Ce» en azul y «ro» en tinta, como manda el kit. */}
+              <span className="palabra"><i>Ce</i>ro</span>
             </Link>
-            <Tema />
-          </div>
-        </div>
-      </header>
-
-      <main className={enPortada ? 'lienzo' : 'marco'}>{children}</main>
-
-      <footer className="pie-sitio">
-        <div className="centro">
-          <div className="pie-caja">
-            <p className="pie-firma">
-              <b>Richar Andre Vilca-Solorzano · Fred Torres-Cruz · Ramiro Pedro Laura-Murillo</b>
-              {t.sede}
-            </p>
-            {/* Los enlaces del pie no van en otro <nav>: dos landmarks de navegación sin nada
-                que los distinga estorban al navegar por landmarks más de lo que ayudan. */}
-            <div className="pie-menu">
+            <nav className="barra-menu">
               {t.menu.map(([sufijo, texto]) => {
                 const a = `${raiz}${sufijo}` || '/'
-                return <Link key={a} to={a}>{texto}</Link>
+                const aqui = pathname === a
+                return (
+                  <Link key={a} to={a} className={aqui ? 'activo' : undefined}
+                        aria-current={aqui ? 'page' : undefined}
+                        onClick={aqui ? subirDelTodo : undefined}>{texto}</Link>
+                )
               })}
+            </nav>
+            <div className="mandos">
+              {/* Icono más código, y no solo el icono. */}
+              <Link className="idioma" to={pareja} hrefLang={idioma === 'es' ? 'en' : 'es'}
+                    lang={idioma === 'es' ? 'en' : 'es'} title={t.otroTitulo}
+                    aria-label={t.otroTitulo}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+                     strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18" />
+                  <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z" />
+                </svg>
+                <span className="codigo" aria-hidden="true">{t.otroCodigo}</span>
+              </Link>
+              <Tema />
             </div>
           </div>
-          <p className="pie-legal">
-            <span>{t.licencia}</span>
-            <span>{t.servido}</span>
-          </p>
-        </div>
-      </footer>
+        </header>
+      )}
 
-      <nav className="barra-abajo" aria-label={t.menuMovil} ref={barraAbajo}>
-        {t.menu.map(([sufijo, texto]) => {
-          const a = `${raiz}${sufijo}` || '/'
-          const aqui = pathname === a
-          return (
-            <Link key={a} to={a} className={aqui ? 'activo' : undefined}
-                  aria-current={aqui ? 'page' : undefined}
-                  onClick={aqui ? subirDelTodo : undefined}
-                  ref={aqui ? destinoActivo : undefined}>
-              <Icono ruta={sufijo} />
-              <span>{texto}</span>
-            </Link>
-          )
-        })}
-      </nav>
+      {enPortada ? children : <main className="marco">{children}</main>}
+
+      <Pie t={t.portada} raiz={raiz} enPortada={enPortada} />
+
+      {!enPortada && (
+        <nav className="barra-abajo" aria-label={t.menuMovil} ref={barraAbajo}>
+          {t.menu.map(([sufijo, texto]) => {
+            const a = `${raiz}${sufijo}` || '/'
+            const aqui = pathname === a
+            return (
+              <Link key={a} to={a} className={aqui ? 'activo' : undefined}
+                    aria-current={aqui ? 'page' : undefined}
+                    onClick={aqui ? subirDelTodo : undefined}
+                    ref={aqui ? destinoActivo : undefined}>
+                <Icono ruta={sufijo} />
+                <span>{texto}</span>
+              </Link>
+            )
+          })}
+        </nav>
+      )}
     </>
   )
 }

@@ -1,57 +1,5 @@
-/* Formas del kit compuestas a gran escala. Decorativas: nunca llevan información. */
-
-.geometria {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-  contain: strict;
-}
-
-.geo-pieza {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--tam);
-  aspect-ratio: 1;
-  background: var(--forma) center/contain no-repeat;
-  background-image: inherit;
-  opacity: var(--opacidad);
-  transform: translate3d(-50%, calc(-50% + var(--desvio, 0px)), 0) rotate(var(--giro));
-  will-change: transform;
-}
-
-/* Velo por la izquierda: la forma no puede comerle contraste al titular. */
-.geometria::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, var(--papel) 24%, transparent 62%);
-}
-
-/* Malla de color del héroe: dos focos del acento sobre el fondo, sin imagen que descargar. */
-.malla {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(48rem 32rem at 78% 8%, color-mix(in oklab, var(--acento) 16%, transparent), transparent 70%),
-    radial-gradient(38rem 28rem at 12% 72%, color-mix(in oklab, var(--acento-2) 12%, transparent), transparent 72%);
-}
-
 .escena { position: relative; }
 .escena > .centro { position: relative; z-index: 1; }
-
-@media (max-width: 48rem) {
-  .geo-pieza { opacity: calc(var(--opacidad) * .55); }
-  .geo-pieza:nth-child(n+3) { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .geo-pieza { transform: translate3d(-50%, -50%, 0) rotate(var(--giro)); will-change: auto; }
-}
 
 /* Láminas del catálogo en las bandas vacías de los lados. */
 .lamina {
@@ -136,9 +84,3 @@
 }
 /* En el teléfono no hay huecos que rellenar, solo texto. */
 @media (max-width: 62rem) { .pagina::before, .descargas::before { display: none; } }
-
-/* El lienzo de física va al fondo y nunca delante del texto. */
-.fisica { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.fisica canvas { display: block; }
-/* Solo el lienzo recibe el ratón, para poder empujar las piezas sin capturar la página. */
-.fisica > canvas { pointer-events: auto; }

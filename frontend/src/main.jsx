@@ -9,10 +9,10 @@ import './diseno.css'
 import './comun.css'
 import './marco.css'
 import './portada.css'
+import './pie.css'
 import './producto.css'
 import './documento.css'
 import './piezas.css'
-import './flujo.css'
 import './sistemas.css'
 
 // El contenido se pide al entrar en su ruta, no se incrusta: son 324 kB de documentación y

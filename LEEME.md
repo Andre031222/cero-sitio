@@ -27,15 +27,18 @@ regresión del framework, antes que las de nadie más.
         ├── diseno.css           # tokens, escala y primitivas. Manda
         ├── comun.css            # tipografías, base y piezas de varias páginas
         ├── marco.css            # barra, marca, mandos y pie
-        ├── portada.css          # la portada y la terminal
+        ├── portada.css          # la portada, sus tokens y los logotipos
+        ├── pie.css              # el pie de todas las páginas
         ├── producto.css         # Descargas y Acerca de
         ├── documento.css        # Guía, Módulos, Referencia y Empezar
         ├── piezas.css           # geometría, láminas y vídeos de fondo
-        ├── Tema.jsx             # conmutador claro / oscuro / sistema
+        ├── Tema.jsx             # conmutador claro / oscuro; sin elegir, sigue al sistema
+        ├── Pie.jsx              # el pie: sello, cuatro columnas, atribuciones
         ├── Orden.jsx            # orden de terminal con copiar
         ├── contenido/           # el cuerpo de cada página, en HTML
         │   ├── *.html           # castellano
         │   └── en/*.html        # inglés, ya traducido
+        ├── portada/             # piezas de la portada: entrada, barra, héroe, secciones
         └── paginas/
             ├── Portada.jsx
             ├── Contenido.jsx    # rinde un archivo de contenido/
