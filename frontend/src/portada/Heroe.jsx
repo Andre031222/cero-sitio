@@ -192,7 +192,7 @@ function Cifras({ t }) {
   )
 }
 
-export default function Heroe({ t, idioma, caso, len, listo, alLen, alPreguntar }) {
+export default function Heroe({ t, idioma, caso, len, listo, alLen, alPreguntar, alVerIntro }) {
   const nom = LEN[len].nom
   return (
     <header className="pt-heroe">
@@ -209,6 +209,7 @@ export default function Heroe({ t, idioma, caso, len, listo, alLen, alPreguntar 
             <p className="para ent d2">
               {t.paraA} <strong>{tr(CASOS[caso].corto, idioma)}</strong> {t.paraB} <strong className="lc">{nom}</strong>.
               <button type="button" onClick={alPreguntar}>{t.cambiar}</button>
+              <button type="button" className="ver-intro" onClick={alVerIntro}>{t.verIntro}</button>
             </p>
             <div className="cta ent d3">
               <button type="button" className="btn" onClick={() => irA('empieza')}>

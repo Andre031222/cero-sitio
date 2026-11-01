@@ -35,6 +35,7 @@ export const TEXTOS = {
     portada: {
       saltar: 'Clic o cualquier tecla para saltar',
       vozCon: '▶ con voz',
+      verIntro: 'Ver la intro',
       vozSilenciar: '■ silenciar',
       vozSin: 'sin voz',
       aVozOn: 'Escuchar la presentación con voz',
@@ -216,6 +217,7 @@ export const TEXTOS = {
     portada: {
       saltar: 'Click or press any key to skip',
       vozCon: '▶ with voice',
+      verIntro: 'Replay intro',
       vozSilenciar: '■ mute',
       vozSin: 'voice off',
       aVozOn: 'Hear the introduction with voice',

@@ -8,10 +8,13 @@ export function irA(id) {
   window.scrollTo({ top: y, behavior: quieto() ? 'auto' : 'smooth' })
 }
 
+const enCarga = new Map()
+
 export function leer(clave) {
-  try { return JSON.parse(sessionStorage.getItem(clave)) } catch { return null }
+  try { return JSON.parse(localStorage.getItem(clave)) } catch { return enCarga.get(clave) ?? null }
 }
 
 export function guardar(clave, valor) {
-  try { sessionStorage.setItem(clave, JSON.stringify(valor)) } catch { return }
+  enCarga.set(clave, valor)
+  try { localStorage.setItem(clave, JSON.stringify(valor)) } catch { return }
 }

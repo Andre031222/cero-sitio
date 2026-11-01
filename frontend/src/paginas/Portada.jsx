@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import useRevelar from '../revelar.js'
 import { idiomaDe, parejaDe, raizDe, TEXTOS } from '../idioma.js'
 import Entrada from '../portada/Entrada.jsx'
@@ -11,13 +11,15 @@ import { guardar, irA, leer } from '../portada/mover.js'
 import '../portada.css'
 
 const CLAVE = 'cero.portada'
+let primeraCarga = true
+const rutaInicial = window.location.pathname
 
 function inicial(estado) {
   const v = leer(CLAVE) || {}
   const caso = CASOS[v.caso] ? v.caso : 'api'
   const len = LEN[estado?.len] ? estado.len : LEN[v.len] ? v.len : 'java'
   const visto = v.visto || Boolean(estado?.ir)
-  return { caso, len, entrada: visto ? null : 'intro' }
+  return { caso, len, idioma: v.idioma, entrada: visto ? null : 'intro' }
 }
 
 export default function Portada() {
@@ -32,14 +34,24 @@ export default function Portada() {
   const [len, setLen] = useState(arranque.len)
   const [entrada, setEntrada] = useState(arranque.entrada)
   const [listo, setListo] = useState(arranque.entrada === null)
+  const [conVoz, setConVoz] = useState(false)
+  const navegar = useNavigate()
+
+  useEffect(() => {
+    const venia = primeraCarga
+    primeraCarga = false
+    if (venia && pathname === rutaInicial && arranque.entrada === null && (arranque.idioma === 'es' || arranque.idioma === 'en') && arranque.idioma !== idioma) {
+      navegar(arranque.idioma === 'en' ? '/en' : '/', { replace: true })
+    }
+  }, [arranque, idioma, navegar, pathname])
 
   useRevelar(pathname)
 
   useEffect(() => { document.title = t.titulo }, [t.titulo])
 
   useEffect(() => {
-    guardar(CLAVE, { caso, len, visto: entrada === null || listo })
-  }, [caso, len, entrada, listo])
+    guardar(CLAVE, { caso, len, idioma, visto: true })
+  }, [caso, len, idioma])
 
   useLayoutEffect(() => {
     if (!entrada) return
@@ -66,19 +78,24 @@ export default function Portada() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
+  const verIntro = useCallback(() => {
+    setConVoz(true)
+    setEntrada('intro')
+  }, [])
+
   const eleccion = `${tr(CASOS[caso].nav, idioma)} · ${LEN[len].nom}`
 
   return (
     <div className={listo ? 'portada listo' : 'portada'} style={{ '--lc': `var(--${len})` }}>
       {entrada && (
         <Entrada modo={entrada} t={t} idioma={idioma} otro={textos.otroCodigo} pareja={pareja}
-                 caso={caso} alElegir={elegir} alCerrar={cerrar} />
+                 caso={caso} alElegir={elegir} alCerrar={cerrar} conVoz={conVoz} key={entrada} />
       )}
       <Barra t={t} raiz={raiz} pareja={pareja} otro={textos.otroCodigo} eleccion={eleccion}
              alPreguntar={() => setEntrada('pregunta')} inerte={Boolean(entrada)} />
       <main id="arriba" inert={Boolean(entrada)}>
         <Heroe t={t} idioma={idioma} caso={caso} len={len} listo={listo} alLen={setLen}
-               alPreguntar={() => setEntrada('pregunta')} />
+               alPreguntar={() => setEntrada('pregunta')} alVerIntro={verIntro} />
         <Declara t={t} />
         <Contrato t={t} idioma={idioma} />
         <Juez t={t} len={len} />

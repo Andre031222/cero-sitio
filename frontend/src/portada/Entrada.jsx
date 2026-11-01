@@ -48,6 +48,7 @@ function Escena({ t, alSalir, voz, alReiniciar }) {
   const [n, setN] = useState(0)
   const largo = t.lema.length
   const fuera = useRef(false)
+  const escena = useRef(null)
 
   const salir = useCallback(() => {
     if (fuera.current) return
@@ -60,10 +61,13 @@ function Escena({ t, alSalir, voz, alReiniciar }) {
 
   const saltar = useCallback(() => {
     pararVoz()
-    animes.current.forEach((a) => { try { a.finish() } catch { a.cancel() } })
+    if (fuera.current) return
+    fuera.current = true
     setN(Infinity)
-    salir()
-  }, [salir])
+    const fundido = escena.current.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-out', fill: 'forwards' })
+    fundido.onfinish = alSalir
+    fundido.oncancel = alSalir
+  }, [alSalir])
 
   useEffect(() => {
     const lista = animes.current
@@ -124,7 +128,7 @@ function Escena({ t, alSalir, voz, alReiniciar }) {
   }, [saltar])
 
   return (
-    <div className="intro-escena" onClick={saltar}>
+    <div className="intro-escena" ref={escena} onClick={saltar}>
       <div className="bytes" aria-hidden="true">
         {BYTES.map(([l, b], i) => (
           <div key={l} style={{ '--c': `var(--${l})` }} ref={(el) => { bytes.current[i] = el }}>{b}</div>
@@ -240,7 +244,7 @@ function Pregunta({ t, idioma, otro, pareja, caso, alEntrar, voz }) {
   )
 }
 
-export default function Entrada({ modo, t, idioma, otro, pareja, caso, alElegir, alCerrar }) {
+export default function Entrada({ modo, t, idioma, otro, pareja, caso, alElegir, alCerrar, conVoz }) {
   const [fase, setFase] = useState(() => (modo === 'intro' && !quieto() ? 'intro' : 'pregunta'))
   const [sale, setSale] = useState(false)
   const cerrado = useRef(false)
@@ -250,6 +254,12 @@ export default function Entrada({ modo, t, idioma, otro, pareja, caso, alElegir,
     setVuelta((v) => v + 1)
     voz.reproducir()
   }, [voz])
+
+  const arranque = useRef({ conVoz, activa: voz.activa, fase, reproducir: voz.reproducir })
+  useEffect(() => {
+    const a = arranque.current
+    if (a.conVoz && a.activa && a.fase === 'intro') a.reproducir()
+  }, [])
 
   const cerrar = useCallback(() => {
     if (cerrado.current) return
