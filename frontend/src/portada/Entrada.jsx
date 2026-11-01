@@ -6,6 +6,7 @@ import Logo from './Logo.jsx'
 import { CASOS, LEN } from './datos.js'
 import { estadoDe } from './estado.js'
 import { quieto } from './mover.js'
+import useVoz, { pararVoz } from './voz.js'
 
 const BYTES = [
   ['java', '47 45 54 20 2f 20 48 54 54 50 2f 31 2e 31 0d 0a 48 6f 73 74 3a 20'],
@@ -17,7 +18,25 @@ const BYTES = [
 
 const CURVA = 'cubic-bezier(.16,1,.3,1)'
 
-function Escena({ t, alSalir }) {
+function VozBoton({ t, voz, alPulsar }) {
+  const texto = voz.sonando ? t.vozSilenciar : voz.activa ? t.vozCon : t.vozSin
+  const rotulo = voz.sonando ? t.aVozOff : t.aVozOn
+  return (
+    <button type="button" className={voz.sonando ? 'voz sonando' : 'voz'} aria-label={rotulo} title={rotulo}
+            aria-pressed={voz.sonando}
+            onClick={(e) => { e.stopPropagation(); (alPulsar || voz.alternar)() }}>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor" />
+        {voz.activa
+          ? <path d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.3 6.3 0 0 1 0 9" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          : <path d="M11 6l4 4M15 6l-4 4" fill="none" stroke="currentColor" strokeWidth="1.2" />}
+      </svg>
+      <span>{texto}</span>
+    </button>
+  )
+}
+
+function Escena({ t, alSalir, voz, alReiniciar }) {
   const bytes = useRef([])
   const caras = useRef([])
   const filo = useRef(null)
@@ -40,6 +59,7 @@ function Escena({ t, alSalir }) {
   }, [alSalir])
 
   const saltar = useCallback(() => {
+    pararVoz()
     animes.current.forEach((a) => { try { a.finish() } catch { a.cancel() } })
     setN(Infinity)
     salir()
@@ -94,7 +114,11 @@ function Escena({ t, alSalir }) {
   }, [n, largo, salir])
 
   useEffect(() => {
-    const tecla = (e) => { e.preventDefault(); saltar() }
+    const tecla = (e) => {
+      if (e.key === 'Tab' || e.target.closest?.('.voz')) return
+      e.preventDefault()
+      saltar()
+    }
     document.addEventListener('keydown', tecla)
     return () => document.removeEventListener('keydown', tecla)
   }, [saltar])
@@ -120,7 +144,10 @@ function Escena({ t, alSalir }) {
         </svg>
         <p className="e-lema" aria-live="polite">{t.lema.slice(0, n)}</p>
       </div>
-      <span className="saltar">{t.saltar}</span>
+      <div className="saltar">
+        <VozBoton t={t} voz={voz} alPulsar={voz.sonando ? voz.alternar : alReiniciar} />
+        <span>{t.saltar}</span>
+      </div>
     </div>
   )
 }
@@ -142,7 +169,7 @@ function Opcion({ n, titulo, detalle, logo, elegido, alElegir, primero, color })
   )
 }
 
-function Pregunta({ t, idioma, otro, pareja, caso, alEntrar }) {
+function Pregunta({ t, idioma, otro, pareja, caso, alEntrar, voz }) {
   const [paso, setPaso] = useState(1)
   const [elegido, setElegido] = useState(null)
   const primero = useRef(null)
@@ -170,6 +197,7 @@ function Pregunta({ t, idioma, otro, pareja, caso, alEntrar }) {
     <div className="pregunta">
       <div className="p-cab">
         <span className="marca"><Iso /><span><b>Ce</b>ro</span></span>
+        <VozBoton t={t} voz={voz} />
         <Link className="btn-c" to={pareja} aria-label={t.aIdioma} hrefLang={otro.toLowerCase()}>{otro}</Link>
         <Tema className="btn-c" />
       </div>
@@ -216,6 +244,12 @@ export default function Entrada({ modo, t, idioma, otro, pareja, caso, alElegir,
   const [fase, setFase] = useState(() => (modo === 'intro' && !quieto() ? 'intro' : 'pregunta'))
   const [sale, setSale] = useState(false)
   const cerrado = useRef(false)
+  const [vuelta, setVuelta] = useState(0)
+  const voz = useVoz(idioma)
+  const reiniciar = useCallback(() => {
+    setVuelta((v) => v + 1)
+    voz.reproducir()
+  }, [voz])
 
   const cerrar = useCallback(() => {
     if (cerrado.current) return
@@ -238,8 +272,8 @@ export default function Entrada({ modo, t, idioma, otro, pareja, caso, alElegir,
          aria-labelledby={fase === 'pregunta' ? 'q-titulo' : undefined}
          aria-label={fase === 'pregunta' ? undefined : t.lema} onAnimationEnd={alAcabar}>
       {fase === 'intro'
-        ? <Escena t={t} alSalir={() => setFase('pregunta')} />
-        : <Pregunta t={t} idioma={idioma} otro={otro} pareja={pareja} caso={caso} alEntrar={entrar} />}
+        ? <Escena key={vuelta} t={t} voz={voz} alReiniciar={reiniciar} alSalir={() => setFase('pregunta')} />
+        : <Pregunta t={t} idioma={idioma} otro={otro} pareja={pareja} caso={caso} alEntrar={entrar} voz={voz} />}
     </div>
   )
 }

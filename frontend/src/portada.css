@@ -444,7 +444,12 @@ html.bloqueo { overflow: hidden; }
 .portada .bytes { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; z-index: 1; pointer-events: none; }
 .portada .bytes div { font: 500 13px var(--mono); white-space: nowrap; color: var(--c); opacity: 0; text-align: center; }
 .portada .anillo { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border: 1px solid var(--cy); opacity: 0; z-index: 1; transform: rotate(45deg); }
-.portada .saltar { position: absolute; left: 0; right: 0; bottom: 28px; text-align: center; font: 500 12px var(--mono); color: var(--ink3); letter-spacing: .04em; z-index: 3; }
+.portada .saltar { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; font: 500 12px var(--mono); color: var(--ink3); letter-spacing: .04em; z-index: 3; }
+.portada .voz { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg); cursor: pointer; font: 500 12px var(--mono); letter-spacing: .02em; color: var(--ink2); transition: color .2s, border-color .2s; }
+.portada .voz:hover, .portada .voz.sonando { color: var(--ink); border-color: var(--ink); }
+.portada .voz svg { width: 16px; height: 16px; flex: none; }
+.portada .p-cab .voz { margin-right: 4px; }
+@media (max-width: 420px) { .portada .p-cab .voz span { display: none; } }
 .portada .pregunta { min-height: 100%; display: flex; flex-direction: column; padding: 0 24px; }
 .portada .p-cab { display: flex; align-items: center; gap: 8px; height: var(--nav); max-width: 1480px; width: 100%; margin: 0 auto; }
 .portada .p-cab .marca { margin-right: auto; cursor: default; }

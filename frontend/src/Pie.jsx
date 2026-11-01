@@ -87,6 +87,12 @@ export default function Pie({ t, raiz, enPortada }) {
                 <div><b>{nombre}</b> — <span>{t[texto]}</span><small>{fuente}</small></div>
               </li>
             ))}
+            <li>
+              <span className="atrib-logo atrib-voz" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor" /><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.3 6.3 0 0 1 0 9" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
+              </span>
+              <div><b>{t.voz}</b> — <span>{t.atVoz}</span><small>elevenlabs.io</small></div>
+            </li>
           </ul>
           <p className="nota-a">{t.atNota}</p>
         </div>
