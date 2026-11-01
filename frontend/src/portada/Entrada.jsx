@@ -17,6 +17,7 @@ const BYTES = [
 ]
 
 const CURVA = 'cubic-bezier(.16,1,.3,1)'
+const VELOZ = 5
 
 function VozBoton({ t, voz, alPulsar }) {
   const texto = voz.sonando ? t.vozSilenciar : voz.activa ? t.vozCon : t.vozSin
@@ -48,7 +49,8 @@ function Escena({ t, alSalir, voz, alReiniciar }) {
   const [n, setN] = useState(0)
   const largo = t.lema.length
   const fuera = useRef(false)
-  const escena = useRef(null)
+  const veloz = useRef(false)
+  const [rapido, setRapido] = useState(false)
 
   const salir = useCallback(() => {
     if (fuera.current) return
@@ -56,17 +58,17 @@ function Escena({ t, alSalir, voz, alReiniciar }) {
     const a = centro.current.animate(
       [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-40px) scale(.92)' }],
       { duration: 420, easing: 'cubic-bezier(.7,0,.84,0)', fill: 'forwards' })
+    if (veloz.current) a.updatePlaybackRate(VELOZ)
+    animes.current.push(a)
     a.onfinish = alSalir
   }, [alSalir])
 
   const saltar = useCallback(() => {
     pararVoz()
-    if (fuera.current) return
-    fuera.current = true
-    setN(Infinity)
-    const fundido = escena.current.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-out', fill: 'forwards' })
-    fundido.onfinish = alSalir
-    fundido.oncancel = alSalir
+    if (veloz.current) { alSalir(); return }
+    veloz.current = true
+    setRapido(true)
+    animes.current.forEach((a) => a.updatePlaybackRate(VELOZ))
   }, [alSalir])
 
   useEffect(() => {
@@ -109,13 +111,13 @@ function Escena({ t, alSalir, voz, alReiniciar }) {
 
   useEffect(() => {
     if (n >= largo) {
-      if (n === Infinity) return
-      const fin = setTimeout(salir, 650)
+      const fin = setTimeout(salir, rapido ? 130 : 650)
       return () => clearTimeout(fin)
     }
-    const paso = setTimeout(() => setN((v) => v + 1), n === 0 ? 1800 : 18)
+    const espera = n === 0 ? (rapido ? 300 : 1800) : 18
+    const paso = setTimeout(() => setN((v) => Math.min(v + (rapido ? VELOZ : 1), largo)), espera)
     return () => clearTimeout(paso)
-  }, [n, largo, salir])
+  }, [n, largo, salir, rapido])
 
   useEffect(() => {
     const tecla = (e) => {
@@ -128,7 +130,7 @@ function Escena({ t, alSalir, voz, alReiniciar }) {
   }, [saltar])
 
   return (
-    <div className="intro-escena" ref={escena} onClick={saltar}>
+    <div className="intro-escena" onClick={saltar}>
       <div className="bytes" aria-hidden="true">
         {BYTES.map(([l, b], i) => (
           <div key={l} style={{ '--c': `var(--${l})` }} ref={(el) => { bytes.current[i] = el }}>{b}</div>
