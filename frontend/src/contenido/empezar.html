@@ -1,23 +1,98 @@
   <header class="cabecera-pagina">
     <h1 class="titulo-pagina">Empezar</h1>
-    <p class="entradilla">De cero a un servidor respondiendo, en cuatro órdenes. No hace falta nada más que git, Maven y un JDK 25.</p>
+    <p class="entradilla">Una línea para instalar y una orden para arrancar, en Java, Rust, C++ o Python. Desde la sección 03, la página sigue en Java.</p>
   </header>
 
   <div class="cuerpo">
         <nav class="indice" aria-label="En esta página" data-revelar>
           <ol>
-            <li><a data-ir="instalar" tabindex="0" role="link"><span class="n">01</span> Instalación</a></li>
-            <li><a data-ir="instalador" tabindex="0" role="link"><span class="n">02</span> El instalador</a></li>
-            <li><a data-ir="a-mano" tabindex="0" role="link"><span class="n">03</span> A mano, paso a paso</a></li>
-            <li><a data-ir="empezar" tabindex="0" role="link"><span class="n">04</span> En cinco minutos</a></li>
-            <li><a data-ir="declarado" tabindex="0" role="link"><span class="n">05</span> Con todo declarado</a></li>
+            <li><a data-ir="lenguajes" tabindex="0" role="link"><span class="n">01</span> Cuatro lenguajes</a></li>
+            <li><a data-ir="elegir" tabindex="0" role="link"><span class="n">02</span> Qué lenguaje elegir</a></li>
+            <li><a data-ir="instalar" tabindex="0" role="link"><span class="n">03</span> Instalación</a></li>
+            <li><a data-ir="instalador" tabindex="0" role="link"><span class="n">04</span> El instalador</a></li>
+            <li><a data-ir="a-mano" tabindex="0" role="link"><span class="n">05</span> A mano, paso a paso</a></li>
+            <li><a data-ir="empezar" tabindex="0" role="link"><span class="n">06</span> Un controlador</a></li>
+            <li><a data-ir="declarado" tabindex="0" role="link"><span class="n">07</span> Con todo declarado</a></li>
           </ol>
         </nav>
 
     <div class="prosa">
-    <section id="instalar" class="seccion">
+    <section id="lenguajes" class="seccion">
         <header class="paso" data-revelar>
           <span class="n">01</span>
+          <h2 class="titulo">Cuatro lenguajes, cinco minutos</h2>
+        </header>
+
+        <div class="paso__cuerpo">
+          <p class="guia" data-revelar>
+            Cada carpeta de <code>ejemplos/</code> del repositorio trae la misma API de tres rutas, su prueba de punta a punta y el comando con el que se midió su memoria.
+          </p>
+
+          <div class="envoltura" data-revelar>
+            <table class="apilable">
+              <thead><tr><th>Lenguaje</th><th>Instalar</th><th>Arrancar</th><th class="cifra">Memoria en reposo</th></tr></thead>
+              <tbody>
+                <tr><td data-rotulo="Lenguaje">Rust</td><td data-rotulo="Instalar"><code>cargo add cero-http --git https://github.com/Andre031222/Cero</code></td><td data-rotulo="Arrancar"><code>cargo run --release</code></td><td data-rotulo="Memoria en reposo" class="cifra">1,7 MiB</td></tr>
+                <tr><td data-rotulo="Lenguaje">C++</td><td data-rotulo="Instalar"><code>FetchContent_Declare(cero GIT_REPOSITORY https://github.com/Andre031222/Cero GIT_TAG main SOURCE_SUBDIR c++)</code></td><td data-rotulo="Arrancar"><code>cmake -S . -B build &amp;&amp; cmake --build build &amp;&amp; ./build/hola</code></td><td data-rotulo="Memoria en reposo" class="cifra">1,6 MiB</td></tr>
+                <tr><td data-rotulo="Lenguaje">Python</td><td data-rotulo="Instalar"><code>pip install "git+https://github.com/Andre031222/Cero#subdirectory=python"</code></td><td data-rotulo="Arrancar"><code>python3 app.py</code></td><td data-rotulo="Memoria en reposo" class="cifra">23,5 MiB</td></tr>
+                <tr><td data-rotulo="Lenguaje">Java</td><td data-rotulo="Instalar"><code>dev.ginit.cero:cero-core:0.8.0</code> desde Maven Central</td><td data-rotulo="Arrancar"><code>mvn -q package &amp;&amp; java -jar target/ejemplo.jar</code></td><td data-rotulo="Memoria en reposo" class="cifra">57 MiB</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="codigo" data-revelar>
+            <div class="barra"><span class="etiqueta">Las tres rutas, iguales en los cuatro</span><span class="etiqueta">HTTP</span></div>
+<pre>GET  /                 → {"hola":"mundo"}
+GET  /saludo/{nombre}  → {"saludo":"hola, &lt;nombre&gt;"}
+POST /eco              → el JSON que recibió, o 400 si no es JSON</pre>
+          </div>
+
+          <p data-revelar>O, con la orden <code>cero</code>, un proyecto nuevo ya montado:</p>
+
+          <div class="codigo" data-revelar>
+            <div class="barra"><span class="etiqueta">cero new</span><span class="etiqueta">Shell</span></div>
+<pre>cero new mi-api --lenguaje rust      <span class="cm"># o c++, python, java</span></pre>
+          </div>
+
+          <p class="medida" data-revelar>
+            La memoria es una sola medición del ejemplo recién arrancado y sin peticiones, en un Mac con arm64. El comando para repetirla está en el LEEME de cada ejemplo. Los ejemplos escuchan solo en <code>127.0.0.1</code>.
+          </p>
+        </div>
+    </section>
+
+    <section id="elegir" class="seccion">
+        <header class="paso" data-revelar>
+          <span class="n">02</span>
+          <h2 class="titulo">Qué lenguaje elegir</h2>
+        </header>
+
+        <div class="paso__cuerpo">
+          <p class="guia" data-revelar>
+            Todos cumplen el mismo contrato, así que la elección depende de dónde va a correr.
+          </p>
+
+          <div class="envoltura" data-revelar>
+            <table class="apilable">
+              <thead><tr><th>Si tienes…</th><th>Elige</th><th>Por qué</th></tr></thead>
+              <tbody>
+                <tr><td data-rotulo="Si tienes…">Un VPS pequeño o un equipo con poca RAM</td><td data-rotulo="Elige"><b>Rust o C++</b></td><td data-rotulo="Por qué">Menos de 2 MiB en reposo y un solo binario</td></tr>
+                <tr><td data-rotulo="Si tienes…">Una aplicación de escritorio en Rust, por ejemplo con Tauri</td><td data-rotulo="Elige"><b>Rust</b></td><td data-rotulo="Por qué">El mismo crate, sin servidor aparte</td></tr>
+                <tr><td data-rotulo="Si tienes…">Un equipo que ya programa en Python</td><td data-rotulo="Elige"><b>Python</b></td><td data-rotulo="Por qué">Sin dependencias; también se empaqueta en un solo <code>.pyz</code></td></tr>
+                <tr><td data-rotulo="Si tienes…">Un ecosistema Java y Maven</td><td data-rotulo="Elige"><b>Java</b></td><td data-rotulo="Por qué">Publicado en Maven Central, con el conjunto de módulos más completo</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="aviso nota" data-revelar>
+            <div class="etiqueta">Python, todavía en marcha</div>
+            <p>Pasa el banco HTTP/1.1, pero aún no habla HTTP/2. Java, Rust y C++ están completas; PHP está prevista.</p>
+          </div>
+        </div>
+    </section>
+
+    <section id="instalar" class="seccion">
+        <header class="paso" data-revelar>
+          <span class="n">03</span>
           <h2 class="titulo">Instalación</h2>
         </header>
 
@@ -53,7 +128,7 @@
 
     <section id="instalador" class="seccion">
         <header class="paso" data-revelar>
-          <span class="n">02</span>
+          <span class="n">04</span>
           <h2 class="titulo">El instalador</h2>
         </header>
 
@@ -86,7 +161,7 @@
 
     <section id="a-mano" class="seccion">
         <header class="paso" data-revelar>
-          <span class="n">03</span>
+          <span class="n">05</span>
           <h2 class="titulo">A mano, paso a paso</h2>
         </header>
 
@@ -113,8 +188,8 @@
 
     <section id="empezar" class="seccion">
         <header class="paso" data-revelar>
-          <span class="n">04</span>
-          <h2 class="titulo">En cinco minutos</h2>
+          <span class="n">06</span>
+          <h2 class="titulo">Un controlador</h2>
         </header>
 
         <div class="paso__cuerpo">
@@ -166,7 +241,7 @@
 
     <section id="declarado" class="seccion">
         <header class="paso" data-revelar>
-          <span class="n">05</span>
+          <span class="n">07</span>
           <h2 class="titulo">Con todo declarado</h2>
         </header>
 
