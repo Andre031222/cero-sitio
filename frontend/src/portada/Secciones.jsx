@@ -118,7 +118,7 @@ export function Juez({ t, len }) {
                 <div className={c.pq && !c.tenue ? 'via' : 'via vacia'}>
                   {c.pq && <span className={c.tenue ? 'pq tenue' : 'pq'}>{c.pq}</span>}
                 </div>
-                <span className={c.va ? 'res va' : c.cerca ? 'res cerca' : 'res'}>{c.va ? t[c.va] : c.res}</span>
+                <span className={c.va ? 'res va' : 'res'}>{c.va ? t[c.va] : c.res}</span>
               </div>
             ))}
           </div>
@@ -131,11 +131,11 @@ export function Juez({ t, len }) {
           </div>
         </div>
         <div className="hechos" data-revelar>
-          <div><b>173</b><span>{t.hh1}</span></div>
+          <div><b>182</b><span>{t.hh1}</span></div>
           <div><b>23/23</b><span>{t.hh2}</span></div>
-          <div><b>145/146</b><span>h2spec · Java</span></div>
-          <div><b>145/146</b><span>h2spec · Rust</span></div>
-          <div><b>145/146</b><span>h2spec · C++</span></div>
+          <div><b>11/11</b><span>{t.hhAt}</span></div>
+          <div><b>145/146</b><span>{t.hhH2}</span></div>
+          <div><b>3/3</b><span>{t.hhPy}</span></div>
         </div>
         <p className="fig" data-revelar><b>Fig. 3</b> — {t.fig3}</p>
       </div>

@@ -1,6 +1,5 @@
 export function estadoDe(len, t) {
-  if (len.estado === 1) return '173/173'
-  if (len.estado === 2) return '148/173'
-  if (len.estado === 3) return t.empezando
+  if (len.estado === 1) return len.req
+  if (len.estado === 3) return t.enMarcha
   return t.previsto
 }

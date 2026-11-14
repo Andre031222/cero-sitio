@@ -295,7 +295,6 @@ html.bloqueo { overflow: hidden; }
 @keyframes pt-viaja { 0% { transform: translateX(0); opacity: 0 } 8% { opacity: 1 } 55% { opacity: 1 } 68% { transform: translateX(var(--fin, 300px)); opacity: 0 } 100% { transform: translateX(var(--fin, 300px)); opacity: 0 } }
 .portada .res { font: 700 14px var(--mono); text-align: right; color: var(--ok); font-variant-numeric: tabular-nums; }
 .portada .res.va { color: var(--va); font-weight: 500; font-size: 12.5px; }
-.portada .res.cerca { color: var(--ink); }
 .portada .via .pq.tenue { animation-duration: 4.8s; opacity: .5; }
 .portada .carril.yo { background: color-mix(in srgb, var(--lc) 6%, transparent); }
 .portada .carril.yo .len { color: var(--lc); }
