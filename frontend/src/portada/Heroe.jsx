@@ -141,7 +141,7 @@ function Estudio({ t, idioma, caso, len, listo }) {
   )
 }
 
-const CIFRAS = [[0, null, 'c1'], [5, null, 'c2'], [173, null, 'c3'], [23, 23, 'c4']]
+const CIFRAS = [[0, null, 'c1'], [4, null, 'c2'], [182, null, 'c3'], [23, 23, 'c4']]
 
 function Cifras({ t }) {
   const caja = useRef(null)
