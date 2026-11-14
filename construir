@@ -10,7 +10,7 @@
 set -euo pipefail
 
 AQUI="$(cd "$(dirname "$0")" && pwd)"
-FRAMEWORK="${CERO_FRAMEWORK:-$AQUI/../76.Framework_Cero}"
+FRAMEWORK="${CERO_FRAMEWORK:-$AQUI/..}"
 SALIDA="$AQUI/cero-sitio.jar"
 
 azul() { printf '\033[34m%s\033[0m\n' "$*"; }
