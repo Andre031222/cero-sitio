@@ -12,7 +12,7 @@ import cero.http.StaticFiles;
  * compilado, que vive en los recursos. Un solo jar sirve las dos cosas: no hace falta nginx
  * delante para juntarlas ni dos despliegues que puedan desincronizarse.
  *
- * <p>En desarrollo el frontend corre aparte, en el 5173 de Vite, así que se abre CORS para ese
+ * <p>En desarrollo el frontend corre aparte, en el 5180 de Vite, así que se abre CORS para ese
  * origen y solo para ese.
  */
 public final class App {
@@ -28,7 +28,7 @@ public final class App {
         Server servidor = Cero.app()
                 .port(puerto)
                 .loadConfig()
-                .use(Cors.allowing("http://localhost:5173", "http://127.0.0.1:5173"))
+                .use(Cors.allowing("http://localhost:5180", "http://127.0.0.1:5180"))
                 .controllers(ModulosController.class, DescargaController.class,
                              InstaladorController.class)
                 // spa(): una aplicación que enruta en el cliente no tiene un archivo por ruta.

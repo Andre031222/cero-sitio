@@ -21,7 +21,8 @@ export default defineConfig({
   },
   server: {
     // El backend abre CORS para este origen y solo para este.
-    port: 5173,
+    port: 5180,
+    strictPort: true,
     proxy: { '/api': API },
   },
 })
