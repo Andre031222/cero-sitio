@@ -169,38 +169,42 @@
 
         <div class="paso__cuerpo">
           <p class="guia" data-revelar>
-            Cero está en <b>0.8.0</b>, y conviene decir con claridad qué significa eso.
+            La versión publicada es la <b>0.8.0</b>, en Maven Central. En desarrollo está la 0.9.0, con Rust, C++ y Python instalables desde el repositorio. Conviene decir con claridad qué significa eso.
           </p>
 
           <div class="datos" data-revelar>
             <div class="dato">
-              <p><b class="cifra-grande">1 764</b><span class="pie">Pruebas en verde</span></p>
+              <p><b class="cifra-grande">182</b><span class="pie">Requisitos numerados en el contrato</span></p>
             </div>
             <div class="dato">
-              <p><b class="cifra-grande">0</b><span class="pie">Dependencias en ejecución</span></p>
+              <p><b class="cifra-grande">0</b><span class="pie">Dependencias en ejecución, en ninguna implementación</span></p>
             </div>
             <div class="dato">
-              <p><b class="cifra-grande">6</b><span class="pie">Aplicaciones en producción</span></p>
+              <p><b class="cifra-grande">3</b><span class="pie">Implementaciones completas: Java, Rust y C++</span></p>
             </div>
           </div>
 
           <div class="envoltura" data-revelar>
-            <table>
-              <thead><tr><th></th><th>Estado</th></tr></thead>
+            <table class="apilable">
+              <thead><tr><th>Implementación</th><th>Estado</th><th>Banco</th><th>Ataques</th><th>h2spec</th><th>Requisitos</th></tr></thead>
               <tbody>
-                <tr><td>Batería de pruebas</td><td><b>1 764</b> en verde, sobre macOS y sobre Linux, con PostgreSQL y MySQL reales</td></tr>
-                <tr><td>Integración continua</td><td>JDK 25, en cada cambio</td></tr>
-                <tr><td>Dependencias en ejecución</td><td><b>Cero</b></td></tr>
-                <tr><td>Aplicaciones en producción</td><td>Seis, todas nuestras</td></tr>
-                <tr><td>Publicado en Maven Central</td><td><b>Sí</b>, desde la 0.6.0 — siete módulos, firmados</td></tr>
+                <tr><td data-rotulo="Implementación">Java</td><td data-rotulo="Estado">completa</td><td data-rotulo="Banco">23 de 23</td><td data-rotulo="Ataques">11 de 11</td><td data-rotulo="h2spec">145 de 146</td><td data-rotulo="Requisitos">182 de 182</td></tr>
+                <tr><td data-rotulo="Implementación">Rust</td><td data-rotulo="Estado">completa</td><td data-rotulo="Banco">23 de 23</td><td data-rotulo="Ataques">11 de 11</td><td data-rotulo="h2spec">145 de 146</td><td data-rotulo="Requisitos">182 de 182</td></tr>
+                <tr><td data-rotulo="Implementación">C++</td><td data-rotulo="Estado">completa</td><td data-rotulo="Banco">23 de 23</td><td data-rotulo="Ataques">11 de 11</td><td data-rotulo="h2spec">145 de 146</td><td data-rotulo="Requisitos">175 de 175 aplicables</td></tr>
+                <tr><td data-rotulo="Implementación">Python</td><td data-rotulo="Estado">en marcha</td><td data-rotulo="Banco">23 de 23</td><td data-rotulo="Ataques">3 de 3, sin HTTP/2</td><td data-rotulo="h2spec">todavía no</td><td data-rotulo="Requisitos">83 citados en pruebas</td></tr>
+                <tr><td data-rotulo="Implementación">PHP</td><td data-rotulo="Estado">prevista</td><td data-rotulo="Banco">—</td><td data-rotulo="Ataques">—</td><td data-rotulo="h2spec">—</td><td data-rotulo="Requisitos">—</td></tr>
               </tbody>
             </table>
           </div>
 
+          <p class="medida" data-revelar>
+            <b>Banco:</b> 23 vectores de conformidad con HTTP/1.1 (RFC 9112). <b>Ataques:</b> 11 vectores de abuso inspirados en la familia HTTP/2 Bomb. <b>h2spec:</b> el único fallo es el mismo en las tres, porque la prueba asume un puerto dedicado a h2c. <b>C++</b> no cita siete requisitos que no se pueden observar desde fuera, de ahí 175. <b>Python</b> tiene HTTP/1.1, ruteo, sesiones, seguridad y observabilidad; le faltan HTTP/2, <code>RUT-014</code> a <code>RUT-037</code> y <code>SES-010</code>.
+          </p>
+
           <div class="aviso" data-revelar>
             <div class="etiqueta">Lo que no está resuelto</div>
             <p>
-              <b>El parser HTTP es joven.</b> Es la superficie que da a internet y la que más
+              <b>Nadie lo ha usado en producción con tráfico real durante meses.</b> El parser HTTP es joven. Es la superficie que da a internet y la que más
               castigo recibe: hasta que no acumule kilómetros bajo tráfico real y ráfagas
               sostenidas, no es honesto llamarlo maduro.
             </p>

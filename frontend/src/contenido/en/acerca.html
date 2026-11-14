@@ -166,38 +166,42 @@
 
         <div class="paso__cuerpo">
           <p class="guia" data-revelar>
-            Cero is at <b>0.8.0</b>, and it is worth saying plainly what that means.
+            The published version is <b>0.8.0</b>, on Maven Central. In development is 0.9.0, with Rust, C++ and Python installable from the repository. It is worth saying plainly what that means.
           </p>
 
           <div class="datos" data-revelar>
             <div class="dato">
-              <p><b class="cifra-grande">1,764</b><span class="pie">Tests green</span></p>
+              <p><b class="cifra-grande">182</b><span class="pie">Numbered requirements in the contract</span></p>
             </div>
             <div class="dato">
-              <p><b class="cifra-grande">0</b><span class="pie">Runtime dependencies</span></p>
+              <p><b class="cifra-grande">0</b><span class="pie">Runtime dependencies, in every implementation</span></p>
             </div>
             <div class="dato">
-              <p><b class="cifra-grande">6</b><span class="pie">Applications in production</span></p>
+              <p><b class="cifra-grande">3</b><span class="pie">Complete implementations: Java, Rust and C++</span></p>
             </div>
           </div>
 
           <div class="envoltura" data-revelar>
-            <table>
-              <thead><tr><th></th><th>State</th></tr></thead>
+            <table class="apilable">
+              <thead><tr><th>Implementation</th><th>State</th><th>Bench</th><th>Attacks</th><th>h2spec</th><th>Requirements</th></tr></thead>
               <tbody>
-                <tr><td>Test suite</td><td><b>1,764</b> green, on macOS and on Linux, against real PostgreSQL and MySQL</td></tr>
-                <tr><td>Continuous integration</td><td>JDK 25, on every change</td></tr>
-                <tr><td>Runtime dependencies</td><td><b>Zero</b></td></tr>
-                <tr><td>Applications in production</td><td>Six, all ours</td></tr>
-                <tr><td>Published to Maven Central</td><td><b>Yes</b>, since 0.6.0 — seven modules, signed</td></tr>
+                <tr><td data-rotulo="Implementation">Java</td><td data-rotulo="State">complete</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">11 of 11</td><td data-rotulo="h2spec">145 of 146</td><td data-rotulo="Requirements">182 of 182</td></tr>
+                <tr><td data-rotulo="Implementation">Rust</td><td data-rotulo="State">complete</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">11 of 11</td><td data-rotulo="h2spec">145 of 146</td><td data-rotulo="Requirements">182 of 182</td></tr>
+                <tr><td data-rotulo="Implementation">C++</td><td data-rotulo="State">complete</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">11 of 11</td><td data-rotulo="h2spec">145 of 146</td><td data-rotulo="Requirements">175 of 175 applicable</td></tr>
+                <tr><td data-rotulo="Implementation">Python</td><td data-rotulo="State">in progress</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">3 of 3, no HTTP/2</td><td data-rotulo="h2spec">not yet</td><td data-rotulo="Requirements">83 cited in tests</td></tr>
+                <tr><td data-rotulo="Implementation">PHP</td><td data-rotulo="State">planned</td><td data-rotulo="Bench">—</td><td data-rotulo="Attacks">—</td><td data-rotulo="h2spec">—</td><td data-rotulo="Requirements">—</td></tr>
               </tbody>
             </table>
           </div>
 
+          <p class="medida" data-revelar>
+            <b>Bench:</b> 23 HTTP/1.1 conformance vectors (RFC 9112). <b>Attacks:</b> 11 abuse vectors inspired by the HTTP/2 Bomb family. <b>h2spec:</b> the only failure is the same in all three, because the test assumes a port dedicated to h2c. <b>C++</b> does not cite seven requirements that cannot be observed from outside, hence 175. <b>Python</b> has HTTP/1.1, routing, sessions, security and observability; it still lacks HTTP/2, <code>RUT-014</code> to <code>RUT-037</code> and <code>SES-010</code>.
+          </p>
+
           <div class="aviso" data-revelar>
             <div class="etiqueta">What is not settled</div>
             <p>
-              <b>The HTTP parser is young.</b> It is the surface facing the internet and the one that
+              <b>Nobody has run it in production with real traffic for months.</b> The HTTP parser is young. It is the surface facing the internet and the one that
               takes the most punishment: until it has miles on it under real traffic and sustained
               bursts, calling it mature would not be honest.
             </p>
