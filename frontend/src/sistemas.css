@@ -54,8 +54,8 @@
 
 .sis-tuyo {
   position: absolute; top: -.6rem; right: .7rem;
-  padding: .12rem .5rem; border-radius: 99px;
-  background: var(--acento); color: var(--papel);
+  padding: 0 .4rem;
+  background: var(--papel); color: var(--acento);
   font-family: var(--mono); font-size: .6rem;
   letter-spacing: .06em; text-transform: uppercase;
 }
