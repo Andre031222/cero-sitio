@@ -26,48 +26,43 @@
         <div class="envoltura">
           <table>
             <thead>
-              <tr><th>Module</th><th>Needs</th><th class="cifra">Classes</th><th class="cifra">Lines</th><th class="cifra">Tests</th><th class="cifra">Size</th></tr>
+              <tr><th>Module</th><th>Needs</th><th class="cifra">Classes</th><th class="cifra">Tests</th><th class="cifra">Size</th></tr>
             </thead>
             <tbody>
               <tr>
                 <td><span class="mono">cero-http</span><span class="detalle">HTTP/1.1 and HTTP/2 server, reloadable TLS, pluggable sessions, multipart, gzip, static files with ranges, WebSocket</span></td>
-                <td>—</td><td class="cifra">43</td><td class="cifra">6,752</td><td class="cifra">434</td><td class="cifra">133 KB</td>
+                <td>—</td><td class="cifra">43</td><td class="cifra">434</td><td class="cifra">133 KB</td>
               </tr>
               <tr>
                 <td><span class="mono">cero-core</span><span class="detalle">Routing, injection, JSON, validation, security, metrics, cache, events, tasks, OpenAPI, i18n, health and self-refreshing regions</span></td>
-                <td class="mono nowrap">cero-http</td><td class="cifra">71</td><td class="cifra">7,675</td><td class="cifra">834</td><td class="cifra">192 KB</td>
+                <td class="mono nowrap">cero-http</td><td class="cifra">71</td><td class="cifra">834</td><td class="cifra">192 KB</td>
               </tr>
               <tr>
                 <td><span class="mono">cero-view</span><span class="detalle">Templates with inheritance, loops and escaping by default</span></td>
-                <td class="mono nowrap">cero-core</td><td class="cifra">9</td><td class="cifra">1,001</td><td class="cifra">93</td><td class="cifra">39 KB</td>
+                <td class="mono nowrap">cero-core</td><td class="cifra">9</td><td class="cifra">93</td><td class="cifra">39 KB</td>
               </tr>
               <tr>
                 <td><span class="mono">cero-data</span><span class="detalle">JDBC, pool, transactions, repositories, migrations and table-backed sessions</span></td>
-                <td class="mono nowrap">cero-core</td><td class="cifra">16</td><td class="cifra">1,937</td><td class="cifra">250</td><td class="cifra">52 KB</td>
+                <td class="mono nowrap">cero-core</td><td class="cifra">16</td><td class="cifra">250</td><td class="cifra">52 KB</td>
               </tr>
               <tr>
                 <td><span class="mono">cero-test</span><span class="detalle">Boots your application on a free port, HTTP client that keeps cookies, and assertions over the response</span></td>
-                <td class="mono nowrap">cero-core</td><td class="cifra">4</td><td class="cifra">439</td><td class="cifra">29</td><td class="cifra">12 KB</td>
+                <td class="mono nowrap">cero-core</td><td class="cifra">4</td><td class="cifra">29</td><td class="cifra">12 KB</td>
               </tr>
               <tr>
                 <td><span class="mono">cero-adapter-servlet</span><span class="detalle">Deploy a Cero application inside Tomcat 10.1+</span></td>
-                <td class="mono nowrap">cero-core</td><td class="cifra">4</td><td class="cifra">603</td><td class="cifra">35</td><td class="cifra">13 KB</td>
+                <td class="mono nowrap">cero-core</td><td class="cifra">4</td><td class="cifra">35</td><td class="cifra">13 KB</td>
               </tr>
               <tr>
                 <td><span class="mono">cero-launcher</span><span class="detalle">The <span class="mono">cero</span> command: creates projects, packages the app into a runnable jar and verifies migrations</span></td>
-                <td class="mono nowrap">—</td><td class="cifra">6</td><td class="cifra">881</td><td class="cifra">10</td><td class="cifra">33 KB</td>
+                <td class="mono nowrap">—</td><td class="cifra">6</td><td class="cifra">10</td><td class="cifra">33 KB</td>
               </tr>
               <tr class="total">
-                <td>All seven</td><td>—</td><td class="cifra">153</td><td class="cifra">19,288</td><td class="cifra">1,685</td><td class="cifra">474 KB</td>
+                <td>All seven</td><td>—</td><td class="cifra">153</td><td class="cifra">1,685</td><td class="cifra">474 KB</td>
               </tr>
             </tbody>
           </table>
         </div>
-
-        <p>
-          The remaining 79 up to 1,764 belong to the example application, which exercises all
-          seven modules end to end with <span class="mono">cero-test</span>.
-        </p>
       </section>
 <section id="servidor">
         <div class="titulo-seccion"><span class="indice-num">02</span><h2>Server · cero-http</h2></div>
