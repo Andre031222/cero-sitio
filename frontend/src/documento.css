@@ -493,13 +493,10 @@
   font-weight: 600;
   letter-spacing: .06em;
   text-transform: uppercase;
-  padding: .2em .55em;
-  border-radius: 4px;
   white-space: nowrap;
 }
 .pagina.documento .pastilla.ok {
   color: #26734a;
-  background: color-mix(in srgb, currentColor 16%, transparent);
 }
 :root[data-tema="oscuro"] .pagina.documento .pastilla.ok,
 :root:not([data-tema="claro"]) .pagina.documento .pastilla.ok { color: #56c98a; }
@@ -507,7 +504,7 @@
   :root:not([data-tema="oscuro"]) .pagina.documento .pastilla.ok { color: #26734a; }
 }
 .pagina.documento .pastilla.pend { color: var(--acento); }
-.pagina.documento .pastilla.parcial { color: var(--apagado); background: var(--panel); }
+.pagina.documento .pastilla.parcial { color: var(--apagado); }
 
 /* ── Fichas ───────────────────────────────────────────────────────────────────────── */
 
@@ -647,10 +644,10 @@ td.cifra b, th.cifra b { color: var(--acento); font-weight: 700; }
 @media (max-width: 40rem) { .campo { grid-template-columns: minmax(0, 1fr); gap: .3rem; } }
 
 .pastilla { font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
-  padding: .18rem .5rem; border-radius: 3px; white-space: nowrap; }
-.pastilla.ok { background: color-mix(in srgb, #26734a 16%, transparent); color: #26734a; }
-.pastilla.parcial { background: var(--panel); color: var(--apagado); }
-.pastilla.pend { background: color-mix(in srgb, var(--acento) 14%, transparent); color: var(--acento); }
+  white-space: nowrap; }
+.pastilla.ok { color: #26734a; }
+.pastilla.parcial { color: var(--apagado); }
+.pastilla.pend { color: var(--acento); }
 
 /* Pantallas anchas: el ancho extra lo aprovecha la página; el contenido conserva su escala. */
 @media (min-width: 90rem) {

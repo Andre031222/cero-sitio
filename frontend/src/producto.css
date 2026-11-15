@@ -271,14 +271,14 @@
 .atajos .fichas { display: flex; flex-wrap: wrap; gap: .45rem; }
 .atajo {
   font-family: var(--mono); font-size: .74rem; letter-spacing: .02em;
-  padding: .42rem .8rem; border-radius: 20px; cursor: pointer;
+  padding: .42rem .8rem; border-radius: 4px; cursor: pointer;
   border: 1px solid var(--linea); background: transparent; color: var(--apagado);
   transition: color .14s, border-color .14s, background .14s;
 }
 .atajo:hover { color: var(--tinta); border-color: var(--apagado); }
 .atajo.activo {
-  background: linear-gradient(120deg, var(--acento), var(--acento-2));
-  border-color: transparent; color: var(--papel);
+  background: var(--tinta);
+  border-color: var(--tinta); color: var(--papel);
 }
 .atajo.vaciar { color: var(--acento); border-style: dashed; }
 .atajo.todo { border-style: solid; border-color: var(--acento); color: var(--acento); }
@@ -349,7 +349,7 @@
 .producto .portadilla nav.indice a {
   display: inline-flex; align-items: baseline; gap: .45rem;
   padding: .45rem .8rem;
-  border: 1px solid var(--linea); border-radius: 99px;
+  border: 1px solid var(--linea); border-radius: 4px;
   font-family: var(--mono); font-size: var(--t-nota);
   color: var(--apagado); text-decoration: none;
   transition: color .18s, border-color .18s;
