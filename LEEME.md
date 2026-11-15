@@ -77,6 +77,8 @@ java -jar cero-sitio.jar 8080
 `./construir` compila el front, instala el framework en el repositorio local de Maven, empaqueta
 el backend y lo junta todo con `cero-launcher`. El orden no es reversible: Vite escribe dentro de
 los recursos del backend, así que el front va primero.
+El backend se empaqueta con `clean`: Vite cambia el nombre de su bundle en cada compilación y,
+sin limpiar, Maven dejaba los viejos dentro del jar.
 
 Busca el framework en la carpeta de arriba. Si está en otro sitio:
 `CERO_FRAMEWORK=/ruta/al/framework ./construir`.
@@ -133,6 +135,11 @@ se compila dentro del bundle, no viene de un usuario ni de la red.
 
 El sitio es bilingüe: el castellano en la raíz y el inglés bajo `/en`, con el mismo nombre de ruta
 (`/en/guia`). Los índices de cada página saltan con JavaScript, sin fragmentos `#` en la URL.
+
+## Sin comentarios en el código
+
+Como en el framework, el código del sitio no lleva comentarios. Lo que haga falta explicar va en
+este archivo.
 
 ## Diseño
 

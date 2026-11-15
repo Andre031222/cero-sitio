@@ -1,7 +1,6 @@
 .escena { position: relative; }
 .escena > .centro { position: relative; z-index: 1; }
 
-/* Láminas del catálogo en las bandas vacías de los lados. */
 .lamina {
   position: absolute;
   top: 50%;
@@ -13,15 +12,12 @@
   pointer-events: none;
   z-index: 0;
   border-radius: 14px;
-  /* Las láminas traen fondo propio: sin fundido se vería el recorte rectangular. */
   -webkit-mask-image: radial-gradient(75% 75% at 50% 50%, #000 34%, transparent 78%);
           mask-image: radial-gradient(75% 75% at 50% 50%, #000 34%, transparent 78%);
 }
 .lamina--derecha { right: 0; transform: translate(28%, -50%); }
 .lamina--izquierda { left: 0; transform: translate(-28%, -50%); }
 
-/* Las láminas traen fondo casi negro. En claro se invierten y se suavizan en vez de esconderse:
-   un tema no puede ser el otro menos las cosas. */
 :root[data-tema="claro"] .lamina,
 :root:not([data-tema="oscuro"]) .lamina { }
 @media (prefers-color-scheme: light) {
@@ -37,10 +33,8 @@
   mix-blend-mode: multiply;
 }
 
-/* Por debajo de la anchura del contenido no hay banda lateral que llenar. */
 @media (max-width: 82rem) { .lamina { display: none; } }
 
-/* Vídeo de fondo: siempre por detrás del velo, nunca compite con el texto. */
 .fondo-video {
   position: absolute;
   inset: 0;
@@ -51,7 +45,6 @@
   z-index: 0;
   pointer-events: none;
 }
-/* El vídeo también se invierte: la geometría se lee igual y el fondo pasa a claro. */
 :root[data-tema="claro"] .fondo-video {
   filter: invert(1) hue-rotate(180deg) saturate(.55) contrast(1.15);
   opacity: .1;
@@ -65,11 +58,8 @@
   :root:not([data-tema="oscuro"]) .fondo-video--tenue { opacity: .05; }
 }
 
-/* En escenas con texto denso el vídeo baja para no competir con la lectura. */
 .fondo-video--tenue { opacity: .16; }
 
-/* En las páginas interiores, una sola forma y arriba a la derecha: aquí hay prosa que leer,
-   no un titular al que acompañar. */
 .pagina, .descargas { position: relative; }
 .pagina::before, .descargas::before {
   content: "";
@@ -82,5 +72,4 @@
   pointer-events: none;
   z-index: -1;
 }
-/* En el teléfono no hay huecos que rellenar, solo texto. */
 @media (max-width: 62rem) { .pagina::before, .descargas::before { display: none; } }

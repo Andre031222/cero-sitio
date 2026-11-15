@@ -3,9 +3,6 @@ import { useLocation } from 'react-router-dom'
 import '../documento.css'
 import useRevelar from '../revelar.js'
 
-/** El HTML es nuestro, del repositorio y compilado en el bundle: no hay inyección posible. */
-
-/** Las largas, las que se leen buscando algo y necesitan índice. */
 const DOCUMENTOS = new Set(['guia', 'modulos', 'referencia', 'empezar', 'acerca'])
 
 const ESTRECHO = '(max-width: 60rem)'
@@ -26,7 +23,6 @@ export default function Contenido({ html, titulo, pide }) {
   const [pedido, setPedido] = useState(html ?? null)
   const cuerpo = html ?? pedido
 
-  // La página 404 llega con su HTML hecho; las demás se piden al entrar en su ruta.
   useEffect(() => {
     if (html) return
     let vigente = true
@@ -72,7 +68,6 @@ export default function Contenido({ html, titulo, pide }) {
     limpiezas.push(() => raiz.removeEventListener('click', alIr))
     limpiezas.push(() => raiz.removeEventListener('keydown', alIrTeclado))
 
-    // Se mide en vez de copiarlo: un número copiado se queda viejo el día que la barra cambie.
     const cabecera = document.querySelector('header')
     const medirBarra = () => {
       if (!cabecera) return
@@ -81,7 +76,6 @@ export default function Contenido({ html, titulo, pide }) {
     }
     medirBarra()
 
-    // El marcado del índice ya está en contenido/: aquí solo se le añade estado, no se duplica.
     const indice = raiz.querySelector('nav.indice')
     const lista = indice && indice.querySelector('ol')
     const pares = []
@@ -97,7 +91,6 @@ export default function Contenido({ html, titulo, pide }) {
     if (pares.length > 1) {
       if (!lista.id) lista.id = 'indice-del-documento'
 
-      // La etiqueta sale del aria-label ya traducido del documento: sin tabla de idiomas aquí.
       const rotulo = indice.getAttribute('aria-label') || 'Índice'
       const boton = document.createElement('button')
       boton.type = 'button'
@@ -115,7 +108,6 @@ export default function Contenido({ html, titulo, pide }) {
         boton.setAttribute('aria-expanded', abierto ? 'true' : 'false')
         lista.hidden = !abierto
       }
-      // En ancho no hay nada que plegar y la lista debe quedar visible aunque se viniera plegada.
       const ajustar = () => plegar(!estrecho.matches)
 
       ajustar()
@@ -126,7 +118,6 @@ export default function Contenido({ html, titulo, pide }) {
       boton.addEventListener('click', alPulsar)
       limpiezas.push(() => boton.removeEventListener('click', alPulsar))
 
-      // Elegir destino cierra el panel: si no, tapa justo el encabezado al que se ha saltado.
       const alElegir = () => { if (estrecho.matches) plegar(false) }
       lista.addEventListener('click', alElegir)
       limpiezas.push(() => lista.removeEventListener('click', alElegir))
@@ -146,11 +137,8 @@ export default function Contenido({ html, titulo, pide }) {
       limpiezas.push(() => document.removeEventListener('keydown', alTeclado))
       limpiezas.push(() => document.removeEventListener('pointerdown', alTocarFuera))
 
-      // El corte es el scroll-margin-top de la sección: lo mismo que usa el navegador al saltar.
       const corte = () => parseFloat(getComputedStyle(pares[0].seccion).scrollMarginTop) || 0
 
-      // El indicador se coloca sobre el enlace activo: una sola barra que se desliza en vez de
-      // encenderse y apagarse por saltos.
       const deslizar = (enlace) => {
         lista.style.setProperty('--y', `${enlace.offsetTop}px`)
         lista.style.setProperty('--alto', `${enlace.offsetHeight}px`)
@@ -186,7 +174,6 @@ export default function Contenido({ html, titulo, pide }) {
       }
 
       let observador = null
-      // Banda de 1 px en el corte: un umbral por porcentaje no dispara en secciones muy altas.
       const montarObservador = () => {
         if (observador) observador.disconnect()
         const y = corte()
@@ -201,7 +188,6 @@ export default function Contenido({ html, titulo, pide }) {
 
       if ('IntersectionObserver' in window) {
         montarObservador()
-        // La banda depende del alto de la ventana, así que se rehace al redimensionar.
         let temporizador = 0
         const alRedimensionar = () => {
           clearTimeout(temporizador)
@@ -214,11 +200,9 @@ export default function Contenido({ html, titulo, pide }) {
           if (observador) observador.disconnect()
         })
       } else {
-        // Sin observador el índice sigue siendo una lista de enlaces que funciona.
         repintar()
       }
 
-      // Bajo el índice queda hueco: se llena con el avance y un atajo para volver arriba.
       const pie = document.createElement('div')
       pie.className = 'indice-pie'
       pie.innerHTML =
@@ -257,8 +241,6 @@ export default function Contenido({ html, titulo, pide }) {
       })
     }
 
-    // Cada celda lleva el rótulo de su columna. Con eso el CSS puede apilar la tabla en el
-    // teléfono sin que nadie tenga que arrastrarla de lado para ver las cifras.
     for (const tabla of raiz.querySelectorAll('table')) {
       const rotulos = [...tabla.querySelectorAll('thead th')].map((th) => th.textContent.trim())
       if (!rotulos.some(Boolean)) continue
@@ -270,7 +252,6 @@ export default function Contenido({ html, titulo, pide }) {
       tabla.classList.add('apilable')
     }
 
-    // El atributo lo pone el script, no el HTML: sin script no queda nada esperando a revelarse.
     if ('IntersectionObserver' in window && !window.matchMedia(QUIETO).matches) {
       const bloques = [...raiz.querySelectorAll('.codigo, .envoltura')]
       const asomo = new IntersectionObserver((entradas) => {

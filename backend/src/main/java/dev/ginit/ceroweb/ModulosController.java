@@ -13,23 +13,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Elegir módulos y saber qué te llevas.
- *
- * <p>La pregunta que trae a alguien a la página de descargas no es «qué módulos hay» sino «qué
- * necesito para lo que quiero hacer, y cuánto pesa». Así que el servidor resuelve las
- * dependencias transitivas, suma el tamaño real y devuelve el trozo de {@code pom.xml} listo
- * para pegar: pedir {@code cero-view} arrastra {@code cero-core}, que arrastra
- * {@code cero-http}, y eso hay que decirlo antes y no después.
- */
 @Route("/api")
 public class ModulosController {
 
-    /** Un módulo del framework, con lo que hace falta para decidir si lo quieres. */
     public record Modulo(String nombre, String necesita, int clases, int kb, String hace) {
     }
 
-    /** Lo que el navegador manda al elegir. */
     public record Seleccion(List<String> modulos) {
     }
 
@@ -62,11 +51,6 @@ public class ModulosController {
         return CATALOGO.values();
     }
 
-    /**
-     * Resuelve una selección: añade lo que arrastra cada módulo, suma el peso y arma el
-     * {@code pom.xml}. Si piden algo que no existe, se dice cuál en vez de ignorarlo en
-     * silencio — un módulo mal escrito que desaparece del resultado es un rato perdido.
-     */
     @Post("/seleccion")
     public Object resolver(@Body Seleccion peticion) {
         List<String> pedidos = peticion == null || peticion.modulos() == null
@@ -98,22 +82,18 @@ public class ModulosController {
         return salida;
     }
 
-    /** ¿Existe ese módulo? Lo usa DescargaController antes de tocar el disco. */
     static boolean existe(String nombre) {
         return CATALOGO.containsKey(nombre);
     }
 
-    /** Cuántos módulos hay en total; sirve para saber si una selección es «todo». */
     static int cuantos() {
         return CATALOGO.size();
     }
 
-    /** El pom de una lista ya resuelta, para meterlo en el LEEME del zip. */
     static String pomDe(java.util.Collection<String> modulos) {
         return pom(new LinkedHashSet<>(modulos));
     }
 
-    /** Mete el módulo y, antes, aquello de lo que depende. */
     static void arrastrar(String nombre, Set<String> dentro) {
         Modulo m = CATALOGO.get(nombre);
         if (m == null || dentro.contains(nombre)) {
@@ -125,10 +105,6 @@ public class ModulosController {
         dentro.add(nombre);
     }
 
-    /**
-     * El trozo de pom, ya sin lo redundante: si entra {@code cero-core}, declarar
-     * {@code cero-http} sobra porque viene solo. Se declara lo que el usuario pidió.
-     */
     private static String pom(Set<String> resueltos) {
         List<String> declarables = new ArrayList<>();
         for (String nombre : resueltos) {

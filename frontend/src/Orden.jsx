@@ -1,6 +1,5 @@
 import { useState } from 'react'
 
-/** Una orden de terminal con su botón de copiar. */
 export default function Orden({ children }) {
   const [copiado, setCopiado] = useState(false)
   const texto = String(children)
@@ -11,7 +10,6 @@ export default function Orden({ children }) {
       setCopiado(true)
       setTimeout(() => setCopiado(false), 1600)
     } catch {
-      // Sin permiso de portapapeles el texto sigue ahí para seleccionarlo a mano.
     }
   }
 

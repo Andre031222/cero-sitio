@@ -1,19 +1,10 @@
-/**
- * Bilingüe: el castellano en la raíz y el inglés bajo /en.
- *
- * Los nombres de ruta NO se traducen (`/en/guia`, no `/en/guide`). Así cada página y su pareja
- * se corresponden con una sustitución, sin tabla de equivalencias que se desincronice — que es
- * justo el error que se paga cuando el sitio crece.
- */
 
 export const IDIOMAS = ['es', 'en']
 
-/** El idioma que toca según la ruta. */
 export function idiomaDe(pathname) {
   return pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'es'
 }
 
-/** La misma página en el otro idioma. */
 export function parejaDe(pathname) {
   if (idiomaDe(pathname) === 'en') {
     const sinPrefijo = pathname.slice(3)
@@ -22,7 +13,6 @@ export function parejaDe(pathname) {
   return pathname === '/' ? '/en' : `/en${pathname}`
 }
 
-/** Los textos de la propia plantilla: menú, pie y etiquetas. */
 export const TEXTOS = {
   es: {
     lang: 'es',
@@ -394,5 +384,4 @@ export const TEXTOS = {
   },
 }
 
-/** El prefijo con el que armar los enlaces del idioma actual. */
 export const raizDe = (idioma) => (idioma === 'en' ? '/en' : '')

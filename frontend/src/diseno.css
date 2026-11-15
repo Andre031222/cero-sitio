@@ -1,9 +1,7 @@
-/* Sistema de diseño. Oscuro es el tema principal; el claro cumple pero no manda. */
 
 :root {
   color-scheme: dark light;
 
-  /* El acento cambia de tono entre temas por contraste: #2563eb da 4,06x sobre negro. */
   --papel: #000000;
   --panel: #0a0a0c;
   --panel-2: #141418;
@@ -14,7 +12,6 @@
   --linea: rgba(248, 250, 252, .12);
   --velo: rgba(0, 0, 0, .74);
 
-  /* Los tamaños grandes llevan tracking negativo: a 8rem el espaciado por defecto abre demasiado. */
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --serif: "Source Serif", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -39,7 +36,6 @@
   --ancho-medio: 52rem;
   --ancho-ancho: 78rem;
 
-  /* Una sola curva para todo lo que entra. */
   --curva: cubic-bezier(.16, 1, .3, 1);
   --lento: .9s;
   --medio: .55s;
@@ -58,8 +54,6 @@
   --tinta: #0b1220; --apagado: #5a6885; --acento: #1d4ed8; --acento-2: #2563eb;
   --linea: rgba(11, 18, 32, .16); --velo: rgba(252, 253, 255, .8);
 }
-
-/* ── Base ─────────────────────────────────────────────────────────────── */
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -88,9 +82,6 @@ img, svg, video { max-width: 100%; height: auto; display: block; }
   border-radius: 3px;
 }
 
-/* ── Primitivas de maquetación ────────────────────────────────────────── */
-
-/* El ancho lo pone el hijo: así el fondo llega al borde y el texto sigue alineado. */
 .escena {
   position: relative;
   padding: var(--e7) 0;
@@ -108,7 +99,6 @@ img, svg, video { max-width: 100%; height: auto; display: block; }
 .titulo { font-size: var(--t-titulo); letter-spacing: var(--track-titulo); }
 .guia   { font-size: var(--t-guia); font-family: var(--serif); color: var(--apagado); line-height: 1.5; }
 
-/* [data-revelar] entra desplazado; el observador pone .dentro. Debe leerse sin JS y sin movimiento. */
 [data-revelar] {
   opacity: 0;
   transform: translate3d(0, 1.75rem, 0);
@@ -118,7 +108,6 @@ img, svg, video { max-width: 100%; height: auto; display: block; }
 [data-revelar].dentro { opacity: 1; transform: none; }
 .no-js [data-revelar] { opacity: 1; transform: none; }
 
-/* Duración mínima y no `none`: con `none` una animación con fill-mode pierde su estado final. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

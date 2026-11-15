@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Deja el sitio entero en un jar: `java -jar cero-sitio.jar 8080` y ya está.
-#
-# Dentro van el frontend compilado, la API, el framework y los jar que la página ofrece
-# descargar. Desplegar es copiar un archivo; no hace falta nginx delante para juntar nada ni
-# un classpath que mantener a mano en el servidor.
-#
-# Lo empaqueta cero-launcher, la herramienta del propio framework. Un plugin de terceros aquí
-# desmentiría el argumento del proyecto.
 set -euo pipefail
 
 AQUI="$(cd "$(dirname "$0")" && pwd)"
@@ -22,15 +14,9 @@ malo() { printf '\033[31m%s\033[0m\n' "$*" >&2; }
   exit 1
 }
 
-# El orden importa y no es reversible: Vite escribe dentro de los recursos del backend, así que
-# empaquetar primero el backend metería la compilación anterior del front sin avisar a nadie.
 azul "1/4 · el front"
 (cd "$AQUI/frontend" && npm install --silent && npm run build)
 
-# El paquete que baja el instalador vive en el framework y hay que traerlo. Se hacía a mano, y
-# por eso se quedó atrás en una subida de versión: el sitio anunciaba 0.5.0 y servía un 503
-# porque el archivo no viajaba dentro del jar. Ahora se copia solo, y si no está se para aquí
-# en vez de desplegar un instalador roto.
 azul "1.5/4 · el paquete que baja el instalador"
 PAQUETE=$(ls "$FRAMEWORK"/dist/cero-*.tar.gz 2>/dev/null | head -1)
 [ -n "$PAQUETE" ] || {
@@ -38,8 +24,6 @@ PAQUETE=$(ls "$FRAMEWORK"/dist/cero-*.tar.gz 2>/dev/null | head -1)
   malo "ármalo primero:  (cd $FRAMEWORK && ./cero dist)"
   exit 1
 }
-# La versión la declara Version.java y la ruta de descarga la lleva dentro: un paquete de otra
-# versión se copia igual y el instalador pide un archivo que no está.
 VERSION=$(sed -n 's/.*ACTUAL = "\(.*\)".*/\1/p' "$AQUI/backend/src/main/java/dev/ginit/ceroweb/Version.java")
 [ "$(basename "$PAQUETE")" = "cero-$VERSION.tar.gz" ] || {
   malo "el sitio anuncia $VERSION y el framework trae $(basename "$PAQUETE")"
@@ -48,8 +32,6 @@ VERSION=$(sed -n 's/.*ACTUAL = "\(.*\)".*/\1/p' "$AQUI/backend/src/main/java/dev
 rm -f "$AQUI"/backend/src/main/resources/instalador/cero-*.tar.gz*
 cp "$PAQUETE" "$PAQUETE.sha256" "$AQUI/backend/src/main/resources/instalador/"
 
-# Los instaladores también viven en el framework. Se copiaban a mano y las dos copias se
-# separaron sin avisar: el sitio servía una versión distinta de la que está en el repo.
 cp "$FRAMEWORK/docs/instalar.sh" "$FRAMEWORK/docs/instalar.ps1" \
    "$AQUI/backend/src/main/resources/instalador/"
 printf '   %s · %s\n' "$(basename "$PAQUETE")" "$(du -h "$PAQUETE" | cut -f1)"
@@ -57,10 +39,6 @@ printf '   %s · %s\n' "$(basename "$PAQUETE")" "$(du -h "$PAQUETE" | cut -f1)"
 azul "2/4 · el framework, instalado en el repositorio local"
 (cd "$FRAMEWORK/java" && mvn -q -DskipTests install)
 
-# `clean` y no solo `package`: Maven copia los recursos a target/classes pero no borra los que
-# ya no están en las fuentes. Vite renombra su bundle en cada compilación —el hash cambia con el
-# contenido—, así que sin limpiar se acumulaba uno por build: 42 archivos, 21 compilaciones, y el
-# jar salía con 2,6 MB de bundles muertos que no referencia nadie.
 azul "3/4 · el backend"
 (cd "$AQUI/backend" \
   && mvn -q -DskipTests clean package \

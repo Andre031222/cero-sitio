@@ -17,7 +17,6 @@ const POM = `<dependency>
   <version>${VERSION_CENTRAL}</version>
 </dependency>`
 
-/** Elegir módulos y ver qué te llevas. */
 export default function Descargas() {
   const { pathname } = useLocation()
   const t = TEXTOS[idiomaDe(pathname)].descargas
@@ -27,8 +26,6 @@ export default function Descargas() {
   const [fallo, setFallo] = useState(null)
   const [copiado, setCopiado] = useState(false)
 
-  // El revelado se rearma cuando cambia lo que hay pintado: el catálogo y el resumen llegan por
-  // red, y sus nodos no existen en el primer montaje.
   useRevelar(`${pathname}|${catalogo.length}|${resultado?.resueltos.length ?? -1}`)
 
   useEffect(() => {
@@ -68,7 +65,6 @@ export default function Descargas() {
       setCopiado(true)
       setTimeout(() => setCopiado(false), 1600)
     } catch {
-      // Si el navegador no deja copiar, el bloque sigue ahí para seleccionarlo a mano.
     }
   }
 
@@ -115,8 +111,6 @@ export default function Descargas() {
         </div>
       </section>
 
-      {/* Quien llega no piensa en módulos, piensa en lo que quiere construir. Los atajos
-          traducen esa intención a una selección, que luego se puede afinar a mano. */}
       <section className="escena escena--panel">
         <div className="centro">
           <h2 className="rotulo" data-revelar>{t.atajos}</h2>
@@ -196,7 +190,6 @@ export default function Descargas() {
                   </p>
                 )}
 
-                {/* El botón va antes del pom: */}
                 <div className="bajar" data-revelar>
                   <a className="boton principal"
                      href={`/api/zip?modulos=${[...elegidos].join(',')}`}
@@ -206,7 +199,6 @@ export default function Descargas() {
                       {t.pesoZip[0]}{resultado.resueltos.length}{t.pesoZip[1]} · {resultado.kb} KB
                     </span>
                   </a>
-                  {/* Un jar de biblioteca descargado suelto invita a probar `java -jar`, que falla con «no main manifest… */}
                   <p className="que-son">
                     <b>{t.queSon[0]}</b>{t.queSon[1]}<code>java -jar</code>{t.queSon[2]}
                     <code>pom.xml</code>{t.queSon[3]}<code>cero-launcher</code>{t.queSon[4]}
@@ -227,8 +219,6 @@ export default function Descargas() {
             </div>
           </section>
 
-          {/* Las coordenadas van en su propia escena: es lo que se copia y se pega en otro
-              sitio, no algo que se lea de pasada. */}
           <section className="escena escena--panel">
             <div className="centro centro--medio">
               <div className="codigo" data-revelar>

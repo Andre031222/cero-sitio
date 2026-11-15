@@ -1,9 +1,6 @@
-/* Cero — las páginas de documentación. */
 
 .pagina.documento {
-  /* Alto de la barra superior fija (`.barra .marco`, 3,6 rem). */
   --doc-barra: 3.6rem;
-  /* Alto de la tira del índice plegado en el teléfono: */
   --doc-tira: 3.9rem;
   --doc-columna: 18rem;
 
@@ -11,8 +8,6 @@
   font-size: var(--t-cuerpo);
   line-height: 1.75;
 }
-
-/* ── Cabecera de la página ──────────────────────────────────────────────────────────── El slab de 2 px en… */
 
 .pagina.documento .cabecera-pagina {
   padding: var(--e4) 0 var(--e4);
@@ -36,8 +31,6 @@
   margin: 0;
 }
 
-/* ── Rejilla: */
-
 .pagina.documento .cuerpo {
   display: grid;
   grid-template-columns: var(--doc-columna) minmax(0, 1fr);
@@ -45,15 +38,12 @@
   margin-top: var(--e4);
   align-items: start;
 }
-/* minmax(0, ·) arriba y esto aquí: */
 .pagina.documento .cuerpo > * { min-width: 0; }
 
 @media (min-width: 90rem) {
   .pagina.documento { --doc-columna: 21rem; }
   .pagina.documento .cuerpo { gap: var(--e6); }
 }
-
-/* ── Medida de lectura ──────────────────────────────────────────────────────────────── 34 rem con Source… */
 
 .pagina.documento p,
 .pagina.documento ul.prosa,
@@ -64,7 +54,6 @@
 }
 .pagina.documento p {
   margin: 0 0 var(--e2);
-  /* Los identificadores largos en línea —`@Get("/{id}/notas/{n}")`— son la única cosa de un párrafo que… */
   overflow-wrap: break-word;
 }
 .pagina.documento ul.prosa,
@@ -83,8 +72,6 @@
 .pagina.documento strong,
 .pagina.documento b { font-weight: 640; color: var(--tinta); }
 
-/* ── Secciones ──────────────────────────────────────────────────────────────────────── El aire es lo que… */
-
 .pagina.documento main > section {
   padding-top: 0;
   scroll-margin-top: calc(var(--doc-barra) + var(--e2));
@@ -96,7 +83,6 @@
 }
 .pagina.documento main > section:last-child { padding-bottom: var(--e5); }
 
-/* El número de sección deja de ser un prefijo en la misma línea del título y pasa a ser un antetítulo. */
 .pagina.documento .titulo-seccion {
   display: block;
   border-bottom: 0;
@@ -144,11 +130,8 @@
   color: var(--tinta);
   margin: var(--e3) 0 var(--e1);
 }
-/* Un encabezado no arrastra el margen superior si abre la sección. */
 .pagina.documento .titulo-seccion + h3,
 .pagina.documento .titulo-seccion + h4 { margin-top: 0; }
-
-/* ── Índice del documento ───────────────────────────────────────────────────────────── El marcado es el… */
 
 .pagina.documento nav.indice {
   position: sticky;
@@ -194,7 +177,6 @@
   color: var(--tinta);
   border-left-color: color-mix(in srgb, var(--apagado) 60%, transparent);
 }
-/* El estado activo no se fía del color solo: */
 .pagina.documento nav.indice a.activo {
   color: var(--tinta);
   font-weight: 600;
@@ -203,7 +185,6 @@
 }
 .pagina.documento nav.indice a.activo .n { color: var(--acento); opacity: 1; }
 
-/* El botón solo existe cuando hay algo que plegar. */
 .pagina.documento .indice-boton { display: none; }
 
 @media (max-width: 60rem) {
@@ -212,7 +193,6 @@
     gap: 0;
   }
 
-  /* Plegado y pegado bajo la barra: */
   .pagina.documento nav.indice {
     position: sticky;
     top: var(--doc-barra);
@@ -238,13 +218,11 @@
     font-weight: 600;
     color: var(--tinta);
     background: var(--panel);
-    /* 75 % de `--apagado` da 3,16x en claro y 4,94x en oscuro contra el papel: */
     border: 1px solid color-mix(in srgb, var(--apagado) 75%, transparent);
     border-radius: 6px;
     cursor: pointer;
   }
   .pagina.documento .indice-boton .indice-rotulo { flex: 0 0 auto; }
-  /* La sección en la que se está, a la derecha del rótulo: */
   .pagina.documento .indice-boton .indice-actual {
     flex: 1 1 auto;
     min-width: 0;
@@ -287,8 +265,6 @@
   }
 }
 
-/* ── Código ─────────────────────────────────────────────────────────────────────────── Un bloque de… */
-
 .pagina.documento .codigo {
   margin: var(--e3) 0;
   background: var(--panel);
@@ -315,7 +291,6 @@
   text-transform: uppercase;
   color: var(--apagado);
 }
-/* La primera etiqueta nombra el bloque; las demás son el idioma o el archivo. */
 .pagina.documento .codigo .barra .etiqueta:first-child { color: var(--tinta); }
 
 .pagina.documento pre,
@@ -332,7 +307,6 @@
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--apagado) 45%, transparent) transparent;
 }
-/* Un <pre> suelto, fuera de una tarjeta, se viste igual: */
 .pagina.documento main > section > pre,
 .pagina.documento .aviso > pre {
   background: var(--panel);
@@ -345,9 +319,6 @@
   .pagina.documento .codigo pre { padding: var(--e3); }
 }
 
-/* El resaltado viene de `comun.css` y se queda como está: */
-
-/* Código en línea, dentro de la prosa. */
 .pagina.documento p > code,
 .pagina.documento li > code,
 .pagina.documento td > code,
@@ -370,8 +341,6 @@
   color: inherit;
 }
 
-/* ── Tablas ─────────────────────────────────────────────────────────────────────────── Siguen siendo… */
-
 .pagina.documento .envoltura {
   margin: var(--e3) 0;
   overflow-x: auto;
@@ -383,7 +352,6 @@
   scrollbar-color: color-mix(in srgb, var(--apagado) 45%, transparent) transparent;
 }
 .pagina.documento .envoltura table {
-  /* `separate` y no `collapse` a propósito: */
   border-collapse: separate;
   border-spacing: 0;
   width: 100%;
@@ -420,7 +388,6 @@
   font-weight: 640;
 }
 
-/* Las cifras a la derecha y en tabulares, que es lo que deja las unidades alineadas y hace comparable una… */
 .pagina.documento .envoltura td.cifra,
 .pagina.documento .envoltura th.cifra {
   text-align: right;
@@ -444,7 +411,6 @@
   white-space: normal;
 }
 
-/* Cabecera fija, solo cuando la tabla es lo bastante larga como para que valga la pena. */
 .pagina.documento .envoltura:has(tbody > tr:nth-child(10)) {
   max-height: min(72svh, 38rem);
   overflow-y: auto;
@@ -454,8 +420,6 @@
   top: 0;
   z-index: 1;
 }
-
-/* ── Avisos ─────────────────────────────────────────────────────────────────────────── Se distinguen por… */
 
 .pagina.documento .aviso {
   margin: var(--e4) 0;
@@ -484,8 +448,6 @@
 .pagina.documento .aviso p:last-child { margin-bottom: 0; }
 .pagina.documento .aviso pre { margin: var(--e2) 0 0; }
 
-/* ── Pastillas ──────────────────────────────────────────────────────────────────────── Dos de las tres no… */
-
 .pagina.documento .pastilla {
   display: inline-block;
   font-family: var(--mono);
@@ -506,12 +468,8 @@
 .pagina.documento .pastilla.pend { color: var(--acento); }
 .pagina.documento .pastilla.parcial { color: var(--apagado); }
 
-/* ── Fichas ───────────────────────────────────────────────────────────────────────── */
-
 .pagina.documento .ficha { margin: var(--e3) 0; border-radius: 8px; }
 .pagina.documento .campo { font-family: var(--serif); font-size: var(--t-menor); }
-
-/* ── Asomo ──────────────────────────────────────────────────────────────────────────── El único… */
 
 .pagina.documento [data-asomar] {
   opacity: 0;
@@ -525,8 +483,6 @@
   .pagina.documento .indice-boton .indice-flecha { transition: none; }
 }
 
-/* ── Impresión ────────────────────────────────────────────────────────────────────── */
-
 @media print {
   .pagina.documento nav.indice,
   .pagina.documento .indice-boton { display: none; }
@@ -536,7 +492,6 @@
   .pagina.documento [data-asomar] { opacity: 1 !important; transform: none !important; }
 }
 
-/* Cifras con fecha: el aviso va pegado a la tabla que califica, no suelto al final. */
 .aviso.fecha-medicion {
   border-left: 3px solid var(--acento);
   background: var(--panel);
@@ -553,12 +508,6 @@
 }
 .aviso.fecha-medicion p { margin: 0; font-size: var(--t-menor); color: var(--apagado); }
 
-/* ── Base de `.pagina` ──────────────────────────────────────────────────────────────── Lo que
-   comparten todas las páginas servidas desde `contenido/`: las largas con índice, «Acerca de»
-   —que además es `.producto`— y la de no encontrada. Lo específico de las largas va arriba, con
-   más especificidad, y gana. Venía de la hoja vieja, que ya no existe. */
-
-/* diseno.css tiñe los enlaces con el acento; en prosa el color lo pone lo que los rodea. */
 .pagina a { color: inherit; }
 
 .pagina h3 { font-family: var(--mono); font-size: .95rem; font-weight: 700; letter-spacing: .04em;
@@ -567,7 +516,6 @@
 
 .titulo-pagina { font-family: var(--mono); font-size: clamp(2rem, 5vw, 3rem); font-weight: 800;
   letter-spacing: -.04em; margin: 2rem 0 .5rem; }
-/* El título de una página interior llevaba el mismo negro que el cuerpo. */
 .titulo-pagina::after {
   content: "";
   display: block; width: 3.5rem; height: 3px; margin-top: .7rem;
@@ -575,11 +523,9 @@
 }
 .entradilla { color: var(--apagado); font-size: 1.06rem; max-width: 42rem; margin: 0; text-wrap: balance; }
 
-/* Una sección sin revestir aún lleva su propio aire; las largas lo ponen desde arriba. */
 .pagina section { padding-top: 3rem; scroll-margin-top: 5rem; }
 .pagina section:first-child { padding-top: 0; }
 
-/* El índice: el marcado es el mismo en los dos tipos de página y cada hoja lo reviste. */
 nav.indice { position: sticky; top: 5rem; align-self: start; max-height: calc(100vh - 7rem); overflow-y: auto; }
 nav.indice ol { list-style: none; margin: 0; padding: 0; }
 nav.indice a {
@@ -595,7 +541,6 @@ nav.indice a .n { color: var(--apagado); opacity: .6; font-variant-numeric: tabu
   nav.indice ol { display: flex; flex-wrap: wrap; gap: .15rem .9rem; }
 }
 
-/* Tablas: la envoltura las desplaza en vez de dejarlas romper la página. */
 .envoltura { overflow-x: auto; margin-bottom: 1.25rem; }
 .pagina table { width: 100%; border-collapse: collapse; font-size: .8438rem; min-width: 32rem; }
 .pagina th { font-family: var(--mono); font-size: .6875rem; font-weight: 600; letter-spacing: .12em;
@@ -605,29 +550,22 @@ nav.indice a .n { color: var(--apagado); opacity: .6; font-variant-numeric: tabu
   vertical-align: top; }
 .pagina tbody tr:last-child td { border-bottom: none; }
 tr.total td { border-top: 2px solid var(--tinta); font-weight: 600; }
-/* Acotado al bloque de Descargas: como regla suelta alcanzaba a los `tr.total` de las tablas
-   y una fila con `display:flex` deja de alinearse con las columnas de su propia tabla. */
 .producto .resumen .total { display: flex; gap: 2.5rem; border-top: 2px solid var(--tinta); padding-top: 1.2rem; }
 @media (max-width: 40rem) { .producto .resumen .total { gap: 1.5rem; } }
 
-/* El filete separa una columna numérica de la siguiente; la primera no tiene de qué separarse. */
 .cifra { border-left: 1px solid var(--linea); padding: 0 1.25rem; }
 .cifra:first-child { padding-left: 0; border-left: 0; }
 @media (max-width: 40rem) { .cifra { padding: 0 1rem; } }
 
-/* El aire va a la izquierda, que es donde no estorba a la alineación derecha; nowrap porque
-   «147 KB» partía en dos líneas y descuadraba la fila entera. */
 td.cifra, th.cifra {
   text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono);
   padding-right: 0; padding-left: 1.6rem; white-space: nowrap;
 }
-/* En una tabla, el <b> marca quién gana esa métrica: color y peso, no tamaño. */
 td.cifra b, th.cifra b { color: var(--acento); font-weight: 700; }
 .pagina .mono, .mono-clave { font-family: var(--mono); }
 .mono-clave { font-size: .8125rem; color: var(--acento); }
 .detalle { color: var(--apagado); font-size: .8125rem; display: block; margin-top: .12rem; }
 
-/* Avisos. */
 .aviso { border-left: 3px solid var(--acento); background: color-mix(in srgb, var(--acento) 5%, transparent);
   padding: 1rem 1.2rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0; }
 .aviso.nota { border-left-color: var(--apagado); background: var(--panel); }
@@ -636,7 +574,6 @@ td.cifra b, th.cifra b { color: var(--acento); font-weight: 700; }
 .aviso p:last-child { margin-bottom: 0; }
 .aviso pre { margin: .8rem 0; font-size: .8rem; }
 
-/* Fichas y pastillas. */
 .ficha { display: grid; gap: 1px; background: var(--linea); border: 1px solid var(--linea);
   border-radius: 5px; overflow: hidden; margin: 1.25rem 0; }
 .campo { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem;
@@ -649,14 +586,11 @@ td.cifra b, th.cifra b { color: var(--acento); font-weight: 700; }
 .pastilla.parcial { color: var(--apagado); }
 .pastilla.pend { color: var(--acento); }
 
-/* Pantallas anchas: el ancho extra lo aprovecha la página; el contenido conserva su escala. */
 @media (min-width: 90rem) {
   .pagina p { max-width: 52rem; }
   .entradilla { max-width: 52rem; }
   .envoltura, .codigo { max-width: 72rem; }
 }
-
-/* ── Pasos numerados ──────────────────────────────────────────────────────────────── */
 
 .pagina.documento .paso {
   display: grid;
@@ -667,7 +601,6 @@ td.cifra b, th.cifra b { color: var(--acento); font-weight: 700; }
 }
 .pagina.documento .seccion:first-child .paso { margin-top: 0; }
 
-/* Sólido y no hueco: el contorno queda bonito pero su contraste no se puede verificar. */
 .pagina.documento .paso .n {
   font-family: var(--mono);
   font-size: clamp(2.2rem, 5vw, 3.4rem);
@@ -679,15 +612,10 @@ td.cifra b, th.cifra b { color: var(--acento); font-weight: 700; }
 .pagina.documento .paso h2,
 .pagina.documento .paso h3 { margin: 0; text-wrap: balance; }
 
-/* El cuerpo se sangra a la altura del título, no del número. */
 .pagina.documento .paso__cuerpo { display: grid; gap: var(--e2); }
 
 .pagina.documento .seccion + .seccion { border-top: 1px solid var(--linea); padding-top: var(--e4); }
 
-/* ── El índice, con vida ──────────────────────────────────────────────────────────── */
-
-/* Un indicador que se desliza al que toca, en vez de encenderse y apagarse por saltos.
-   Va en la lista y se mueve con --y/--alto, que pone el observador. */
 .pagina.documento nav.indice ol { position: relative; }
 .pagina.documento nav.indice ol::before {
   content: "";
@@ -703,12 +631,10 @@ td.cifra b, th.cifra b { color: var(--acento); font-weight: 700; }
   box-shadow: 0 0 14px -2px var(--acento);
 }
 
-/* La barrita por enlace estorba al indicador deslizante: se queda solo en el foco. */
 .pagina.documento nav.indice a { transition: color .18s, padding-left .22s var(--curva); }
 .pagina.documento nav.indice a:hover { border-left-color: transparent; padding-left: 1rem; }
 .pagina.documento nav.indice a.activo { border-left-color: transparent; }
 
-/* Lo leído se apaga; lo que queda por delante, no. Da sensación de avance. */
 .pagina.documento nav.indice a.leido .n { opacity: .4; }
 .pagina.documento nav.indice a .n { transition: opacity .25s, color .25s; }
 .pagina.documento nav.indice a.activo .n { color: var(--acento); opacity: 1; }
@@ -718,8 +644,6 @@ td.cifra b, th.cifra b { color: var(--acento); font-weight: 700; }
   .pagina.documento nav.indice a { transition: none; }
   .pagina.documento nav.indice a:hover { padding-left: .7rem; }
 }
-
-/* ── El pie del índice ────────────────────────────────────────────────────────────── */
 
 .pagina.documento .indice-pie {
   margin-top: var(--e3);
@@ -756,7 +680,6 @@ td.cifra b, th.cifra b { color: var(--acento); font-weight: 700; }
   color: var(--acento); border-color: var(--acento); transform: translateY(-2px);
 }
 
-/* En el teléfono el índice es un desplegable: su pie estorbaría. */
 @media (max-width: 60rem) {
   .pagina.documento .indice-pie { display: none; }
 }
@@ -765,10 +688,6 @@ td.cifra b, th.cifra b { color: var(--acento); font-weight: 700; }
   .pagina.documento .indice-arriba:hover { transform: none; }
 }
 
-/* ── Tablas apiladas en el teléfono ───────────────────────────────────────────────── */
-
-/* Una tabla de seis columnas en 390 px obliga a arrastrarla de lado y las cifras quedan
-   fuera. Por debajo de 40rem cada fila pasa a ser una ficha con su rótulo por celda. */
 @media (max-width: 40rem) {
   .pagina .envoltura:has(.apilable) { overflow-x: visible; }
   .pagina.documento .envoltura table.apilable { min-width: 0; width: 100%; display: block; }
@@ -802,8 +721,6 @@ td.cifra b, th.cifra b { color: var(--acento); font-weight: 700; }
     text-align: left;
     overflow-wrap: anywhere;
   }
-  /* Rótulo al lado solo si la celda es texto pelado: en una rejilla cada <code> o <a> sería
-     un ítem más y se colocaría solo, fuera de su columna. */
   .pagina table.apilable td[data-rotulo]:not(:has(*)),
   .pagina.documento .envoltura table.apilable td[data-rotulo]:not(:has(*)) {
     display: grid;
@@ -825,7 +742,6 @@ td.cifra b, th.cifra b { color: var(--acento); font-weight: 700; }
   }
   .pagina table.apilable td[data-rotulo]:not(:has(*))::before { margin-bottom: 0; }
 
-  /* Sin rótulo solo queda la celda cuyo encabezado venía vacío: es el nombre de la fila. */
   .pagina table.apilable td:not([data-rotulo]),
   .pagina.documento .envoltura table.apilable td:not([data-rotulo]) {
     display: block;

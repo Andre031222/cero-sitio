@@ -5,7 +5,6 @@ import Pie from './Pie.jsx'
 import { idiomaDe, parejaDe, TEXTOS, raizDe } from './idioma.js'
 import './marco.css'
 
-/** Un glifo por destino. En el teléfono la barra baja y el icono es lo que se lee primero. */
 const ICONOS = {
   '': 'M3 10.5 12 3l9 7.5M5.5 9.5V20h13V9.5',
   '/empezar': 'M12 20V8M6 14l6-6 6 6M5 4h14',
@@ -31,7 +30,6 @@ const subirDelTodo = (e) => {
   window.scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' })
 }
 
-/** La barra y el pie, en el idioma que toque según la ruta. */
 export default function Marco({ children }) {
   const { pathname } = useLocation()
   const idioma = idiomaDe(pathname)
@@ -43,8 +41,6 @@ export default function Marco({ children }) {
   const barraAbajo = useRef(null)
   const destinoActivo = useRef(null)
 
-  // El lang del documento y las etiquetas hreflang no son adorno: son lo que hace que un
-  // buscador ofrezca la versión correcta y que un lector de pantalla pronuncie bien.
   useEffect(() => {
     document.documentElement.lang = t.lang
     const base = 'https://cero.ginit.dev'
@@ -60,12 +56,9 @@ export default function Marco({ children }) {
     }
   }, [pathname, idioma, pareja, t.lang])
 
-  // Siete destinos no caben en un teléfono y la barra de abajo se desplaza. Si el destino
-  // actual queda fuera, nada dice dónde estás: se trae a la vista al cambiar de página.
   useEffect(() => {
     const caja = barraAbajo.current, aqui = destinoActivo.current
     if (!caja || !aqui) return
-    // El desvanecido del borde solo mientras quede algo detrás: si no, tapa al destino actual.
     const borde = () => caja.classList.toggle('hay-mas',
       caja.scrollLeft + caja.clientWidth < caja.scrollWidth - 1)
     caja.addEventListener('scroll', borde, { passive: true })
@@ -78,7 +71,6 @@ export default function Marco({ children }) {
     return () => caja.removeEventListener('scroll', borde)
   }, [pathname])
 
-  // La barra solo se vela cuando hay algo que velar debajo.
   useEffect(() => {
     const mirar = () => setPosada(window.scrollY > 8)
     mirar()
@@ -93,7 +85,6 @@ export default function Marco({ children }) {
           <div className="centro barra-caja">
             <Link to={raiz || '/'} className="marca">
               <span className="simbolo" aria-hidden="true" />
-              {/* «Ce» en azul y «ro» en tinta, como manda el kit. */}
               <span className="palabra"><i>Ce</i>ro</span>
             </Link>
             <nav className="barra-menu">
@@ -108,7 +99,6 @@ export default function Marco({ children }) {
               })}
             </nav>
             <div className="mandos">
-              {/* Icono más código, y no solo el icono. */}
               <Link className="idioma" to={pareja} hrefLang={idioma === 'es' ? 'en' : 'es'}
                     lang={idioma === 'es' ? 'en' : 'es'} title={t.otroTitulo}
                     aria-label={t.otroTitulo}>

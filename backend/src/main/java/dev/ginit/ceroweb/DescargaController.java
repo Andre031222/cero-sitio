@@ -16,30 +16,16 @@ import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-/**
- * Descargar los jar: uno suelto, o la selección entera en un zip.
- *
- * <p>Los artefactos viajan dentro del jar del sitio, en {@code /artefactos}, puestos ahí al
- * empaquetar. Leerlos del repositorio local de Maven habría atado el sitio a la máquina donde se
- * compiló, y en el servidor las descargas darían 503 sin avisar a nadie.
- */
 @Route("/api")
 public class DescargaController {
 
     static final String VERSION = Version.ACTUAL;
 
-    /**
-     * El jar de un módulo.
-     *
-     * <p>El nombre se valida contra el catálogo antes de construir la ruta. No es paranoia: si se
-     * concatenara lo que llega en la URL, un {@code ../..} leería cualquier recurso del jar.
-     */
     @Get("/jar")
     public Object jar(@Query("modulo") String modulo) {
         return Result.download(leer(exigir(modulo)), nombreJar(modulo), "application/java-archive");
     }
 
-    /** La selección entera en un zip, con las dependencias ya resueltas dentro. */
     @Get("/zip")
     public Object zip(@Query("modulos") String lista) {
         if (lista == null || lista.isBlank()) {
@@ -73,8 +59,6 @@ public class DescargaController {
                 zip.write(leer(modulo));
                 zip.closeEntry();
             }
-            // Un LEEME dentro: quien abra el zip dentro de un mes no se acuerda de qué eligió
-            // ni de qué declarar, y lo que hay son seis jar sin contexto.
             zip.putNextEntry(new ZipEntry("LEEME.txt"));
             zip.write(leeme(resueltos).getBytes(java.nio.charset.StandardCharsets.UTF_8));
             zip.closeEntry();
@@ -108,10 +92,6 @@ public class DescargaController {
         return modulo + "-" + VERSION + ".jar";
     }
 
-    /**
-     * Un nombre que diga qué hay dentro. Seis zip llamados {@code cero.zip} en la carpeta de
-     * descargas son seis zip indistinguibles.
-     */
     private static String nombreZip(Set<String> resueltos) {
         if (resueltos.size() == ModulosController.cuantos()) {
             return "cero-" + VERSION + "-completo.zip";

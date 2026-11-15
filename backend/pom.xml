@@ -17,8 +17,6 @@
     </properties>
 
     <dependencies>
-        <!-- El sitio de Cero corre sobre Cero. Si algo del framework falla, falla aquí
-             antes que en las aplicaciones de nadie. -->
         <dependency>
             <groupId>dev.ginit.cero</groupId>
             <artifactId>cero-core</artifactId>
@@ -27,12 +25,6 @@
     </dependencies>
     <build>
         <plugins>
-            <!-- Los jar que la página ofrece descargar viajan dentro del propio jar del sitio.
-
-                 La alternativa era leerlos del repositorio local de Maven en tiempo de
-                 ejecución, y eso ata el sitio a la máquina donde se compiló: en el servidor no
-                 hay ~/.m2 y las descargas darían 503 sin que nadie se entere hasta que alguien
-                 pulse el botón. Así el despliegue sigue siendo copiar un jar. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>

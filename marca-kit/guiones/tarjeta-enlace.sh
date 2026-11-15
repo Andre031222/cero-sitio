@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Dibuja frontend/public/marca/enlace.jpg — la tarjeta que sale al compartir el enlace.
-#
-# Existe como guion y no como archivo suelto por una razón concreta: se quedó anunciando una
-# versión vieja durante semanas y nadie la vio, porque esa imagen no se mira nunca desde dentro
-# del sitio, solo desde Slack o WhatsApp.
-# Cuando cambien la versión o las cifras, se corre esto y ya.
-#
-#   ./marca-kit/guiones/tarjeta-enlace.sh
 set -euo pipefail
 
 VERSION="${VERSION:-0.6.0}"
@@ -19,7 +11,6 @@ MONO="/System/Library/Fonts/Menlo.ttc"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-# El isotipo va en la variante ice: la principal es negra y sobre este fondo claro se apaga.
 magick -size 1200x630 gradient:'#FFFFFF-#EEF3F8' -blur 0x40 "$TMP/lienzo.png"
 magick "$TMP/lienzo.png" \
   \( "$MARCA/logo-light.png" -resize 300x300 \) -gravity northeast -geometry +150+120 -composite \

@@ -15,8 +15,6 @@ import './documento.css'
 import './piezas.css'
 import './sistemas.css'
 
-// El contenido se pide al entrar en su ruta, no se incrusta: son 324 kB de documentación y
-// quien solo abre la portada no tiene por qué descargarlos.
 const CONTENIDO = {
   'empezar:es': () => import('./contenido/empezar.html?raw'),
   'empezar:en': () => import('./contenido/en/empezar.html?raw'),
@@ -30,8 +28,6 @@ const CONTENIDO = {
   'acerca:en': () => import('./contenido/en/acerca.html?raw'),
 }
 
-// Los nombres de ruta no se traducen: /en/guia y no /en/guide. Así cada página y su pareja se
-// corresponden con una sustitución, sin tabla de equivalencias que se desincronice.
 const PAGINAS = [
   ['empezar', { es: 'Empezar', en: 'Get started' }],
   ['guia', { es: 'Guía', en: 'Guide' }],

@@ -1,13 +1,10 @@
 import { useEffect, useState } from 'react'
 
-/** Los logos son archivos libres (Simple Icons CC0, Bootstrap Icons MIT); ver public/plataformas.
- *  Se pintan con máscara para que tomen el color del tema: dos de los tres no usan currentColor. */
 function Marca({ clave }) {
   const archivo = clave === 'mac' ? 'macos' : clave === 'win' ? 'windows' : 'linux'
   return <span className="sis-logo" style={{ '--logo': `url("/plataformas/${archivo}.svg")` }} />
 }
 
-/** Detecta el sistema del visitante. `userAgentData` cuando está; si no, el agente de siempre. */
 function sistemaDelVisitante() {
   const plataforma = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || ''
   const texto = plataforma.toLowerCase()
@@ -37,7 +34,6 @@ export default function Sistemas({ textos }) {
       setCopiado(true)
       setTimeout(() => setCopiado(false), 1600)
     } catch {
-      // Sin portapapeles el bloque sigue ahí para seleccionarlo a mano.
     }
   }
 
