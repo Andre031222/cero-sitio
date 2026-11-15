@@ -428,6 +428,7 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.pagina.documento .envoltura td code { overflow-wrap: anywhere; }
 .pagina.documento .envoltura td.nowrap,
 .pagina.documento .envoltura td .mono { white-space: nowrap; }
 .pagina.documento .mono,
