@@ -8,9 +8,9 @@ juntarlos ni dos despliegues que puedan desincronizarse. Es la primera aplicaci�
 cualquier regresión del framework.
 
 El contenido describe Cero tal como lo describe el [README del framework](../README.md): un
-contrato de 182 requisitos implementado en Java, Rust y C++ (completas) y en Python (en marcha,
-sin HTTP/2), con PHP previsto. La documentación de módulos, guía y referencia es de la
-implementación en Java.
+contrato de 183 requisitos implementado en Java, Rust, C++ y PHP (completas) y en Python y Go (en
+marcha, sin HTTP/2). El código de la portada es el de `ejemplos/` en la rama principal. La
+documentación de módulos, guía y referencia es de la implementación en Java.
 
 ## Estructura
 
