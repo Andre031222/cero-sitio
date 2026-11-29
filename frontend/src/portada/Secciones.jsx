@@ -131,11 +131,11 @@ export function Juez({ t, len }) {
           </div>
         </div>
         <div className="hechos" data-revelar>
-          <div><b>182</b><span>{t.hh1}</span></div>
+          <div><b>183</b><span>{t.hh1}</span></div>
           <div><b>23/23</b><span>{t.hh2}</span></div>
-          <div><b>11/11</b><span>{t.hhAt}</span></div>
+          <div><b>15/15</b><span>{t.hhAt}</span></div>
           <div><b>145/146</b><span>{t.hhH2}</span></div>
-          <div><b>3/3</b><span>{t.hhPy}</span></div>
+          <div><b>7/7</b><span>{t.hhPy}</span></div>
         </div>
         <p className="fig" data-revelar><b>Fig. 3</b> — {t.fig3}</p>
       </div>
@@ -262,7 +262,7 @@ export function Peso({ t, len }) {
             <div className="stdlib">
               {STDLIB.map(([l, v]) => (
                 <div key={l} className={l === len ? 'yo' : undefined}>
-                  <span>{LEN[l].nom}</span><code>{v || t.porDefinir}</code>
+                  <span>{LEN[l].nom}</span><code>{v}</code>
                 </div>
               ))}
             </div>

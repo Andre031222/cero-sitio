@@ -1,5 +1,1 @@
-export function estadoDe(len, t) {
-  if (len.estado === 1) return len.req
-  if (len.estado === 3) return t.enMarcha
-  return t.previsto
-}
+export const estadoDe = (len, t) => (len.estado === 1 ? len.req : t.enMarcha)

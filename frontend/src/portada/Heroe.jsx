@@ -33,7 +33,7 @@ function Orbita({ t, idioma, caso, len, alLen }) {
           <circle cx="50" cy="50" r="34" />
           {NODOS.map((n) => (
             <line key={n.l} x1={n.x} y1={n.y} x2="50" y2="50"
-                  className={[n.l === 'py' || n.l === 'php' ? 'tenue' : '', n.l === len ? 'on' : ''].join(' ').trim() || undefined} />
+                  className={[n.pk === 'tenue' ? 'tenue' : '', n.l === len ? 'on' : ''].join(' ').trim() || undefined} />
           ))}
         </svg>
         {NODOS.filter((n) => n.pk).map((n) => {
@@ -44,8 +44,8 @@ function Orbita({ t, idioma, caso, len, alLen }) {
             n.pk === true && <span key={`ok-${n.l}`} className={`okv${on}`} style={estilo} aria-hidden="true">✓</span>,
           ]
         })}
-        <span className={`pk etq${estado === 3 ? ' tenue' : ''}`} hidden={estado === 4} aria-hidden="true"
-              style={{ '--x': `${sel.x}%`, '--y': `${sel.y}%`, '--c': `var(--${len})`, '--d': sel.pk ? sel.d : '0s' }}>
+        <span className={`pk etq${estado === 3 ? ' tenue' : ''}`} aria-hidden="true"
+              style={{ '--x': `${sel.x}%`, '--y': `${sel.y}%`, '--c': `var(--${len})`, '--d': sel.d }}>
           {ruta}
         </span>
         <div className="centro-o">
@@ -75,7 +75,7 @@ function Orbita({ t, idioma, caso, len, alLen }) {
   )
 }
 
-function Estudio({ t, idioma, caso, len, listo }) {
+function Estudio({ t, len, listo }) {
   const codigo = useRef(null)
   const term = useRef(null)
   const L = LEN[len]
@@ -85,7 +85,7 @@ function Estudio({ t, idioma, caso, len, listo }) {
     const lineas = () => [...term.current.children]
     pre.textContent = ''
     const piezas = []
-    resaltar(L[caso], L.kw).forEach(([cl, tx]) => [...tx].forEach((ch) => piezas.push([cl, ch])))
+    resaltar(L.codigo, L.kw).forEach(([cl, tx]) => [...tx].forEach((ch) => piezas.push([cl, ch])))
     const pieza = ([cl, ch]) => {
       const s = document.createElement('span')
       if (cl) s.className = cl
@@ -115,20 +115,20 @@ function Estudio({ t, idioma, caso, len, listo }) {
       pre.appendChild(cursor)
     }, 18)
     return () => { clearInterval(tecleo); tiempos.forEach(clearTimeout) }
-  }, [L, caso, listo, idioma])
+  }, [L, listo])
 
   return (
     <div className="estudio ent d4">
       <div className="consola">
         <div className="panel">
-          <div className="cab"><b>{L.arch}</b><span>{CASOS[caso].ruta}</span></div>
-          <pre className="pt-codigo" ref={codigo} aria-label={`${L.arch} · ${CASOS[caso].ruta}`} />
+          <div className="cab"><b>{L.arch}</b><span>{L.dir}</span></div>
+          <pre className="pt-codigo" ref={codigo} aria-label={`${L.dir}/${L.arch}`} />
         </div>
         <div className="panel">
           <div className="cab"><b>{t.terminal}</b><span>localhost:8080</span></div>
           <pre className="term" ref={term}>
-            {TERM[caso].map(([c, tx], j) => (
-              <span key={j} className={c ? `ln ${c}` : 'ln'}>{tr(tx, idioma) || ' '}</span>
+            {TERM.map(([c, tx], j) => (
+              <span key={j} className={`ln ${c}`}>{tx}</span>
             ))}
           </pre>
         </div>
@@ -141,7 +141,7 @@ function Estudio({ t, idioma, caso, len, listo }) {
   )
 }
 
-const CIFRAS = [[0, null, 'c1'], [4, null, 'c2'], [182, null, 'c3'], [23, 23, 'c4']]
+const CIFRAS = [[0, null, 'c1'], [6, null, 'c2'], [183, null, 'c3'], [23, 23, 'c4']]
 
 function Cifras({ t }) {
   const caja = useRef(null)
@@ -221,7 +221,7 @@ export default function Heroe({ t, idioma, caso, len, listo, alLen, alPreguntar 
           </div>
           <Orbita t={t} idioma={idioma} caso={caso} len={len} alLen={alLen} />
         </div>
-        <Estudio t={t} idioma={idioma} caso={caso} len={len} listo={listo} />
+        <Estudio t={t} len={len} listo={listo} />
         <Cifras t={t} />
       </div>
     </header>

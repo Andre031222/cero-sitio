@@ -1,7 +1,7 @@
 .portada, .pie {
   --bg: #ffffff; --sup: #fafafa; --ink: #0a0a0a; --ink2: #55555c; --ink3: #8a8a92; --line: #e7e7ea; --line2: #cfcfd4;
   --cy: #22d3ee; --cyi: #0e7490; --ok: #15803d; --va: #8a8a92;
-  --java: #b45309; --rust: #b91c1c; --cpp: #be185d; --py: #1d4ed8; --php: #6d28d9;
+  --java: #b45309; --rust: #b91c1c; --cpp: #be185d; --py: #1d4ed8; --php: #6d28d9; --go: #0369a1;
   --disp: "Sora", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -16,13 +16,13 @@
 :root[data-tema="oscuro"] :is(.portada, .pie) {
   --bg: #000000; --sup: #0a0a0b; --ink: #f5f5f7; --ink2: #a3a3aa; --ink3: #6c6c74; --line: #1e1e21; --line2: #323237;
   --cyi: #22d3ee; --ok: #4ade80; --va: #6c6c74;
-  --java: #fbbf24; --rust: #f87171; --cpp: #f472b6; --py: #60a5fa; --php: #a78bfa;
+  --java: #fbbf24; --rust: #f87171; --cpp: #f472b6; --py: #60a5fa; --php: #a78bfa; --go: #38bdf8;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) :is(.portada, .pie) {
     --bg: #000000; --sup: #0a0a0b; --ink: #f5f5f7; --ink2: #a3a3aa; --ink3: #6c6c74; --line: #1e1e21; --line2: #323237;
     --cyi: #22d3ee; --ok: #4ade80; --va: #6c6c74;
-    --java: #fbbf24; --rust: #f87171; --cpp: #f472b6; --py: #60a5fa; --php: #a78bfa;
+    --java: #fbbf24; --rust: #f87171; --cpp: #f472b6; --py: #60a5fa; --php: #a78bfa; --go: #38bdf8;
   }
 }
 
