@@ -17,7 +17,11 @@ export const LEN = {
   php:{nom:"PHP",arch:"app.php",dir:"ejemplos/php",inst:"git clone --depth 1 --filter=blob:none --sparse https://github.com/Andre031222/Cero vendor/cero && git -C vendor/cero sparse-checkout set php",estado:1,req:"178/178",kw:["require", "use", "function", "fn", "string"],
     codigo:"<?php\n\nrequire __DIR__ . '/../../php/cero.php';\n\nuse Cero\\Peticion;\nuse function Cero\\{json, servidor};\n\nservidor()\n    ->get('/', fn() => ['hola' => 'mundo'])\n    ->get('/saludo/{nombre}', fn(string $nombre) => ['saludo' => \"hola, $nombre\"])\n    ->post('/eco', fn(Peticion $p) => json($p->json()))\n    ->escuchar();"},
   go:{nom:"Go",arch:"main.go",dir:"ejemplos/go",inst:"go get github.com/Andre031222/Cero/go",estado:3,kw:["package", "import", "func", "return", "any"],
-    codigo:"package main\n\nimport cero \"github.com/Andre031222/Cero/go\"\n\nfunc main() {\n\tcero.Servidor().\n\t\tGet(\"/\", func(*cero.Peticion) any { return map[string]string{\"hola\": \"mundo\"} }).\n\t\tGet(\"/saludo/{nombre}\", func(p *cero.Peticion) any {\n\t\t\treturn map[string]string{\"saludo\": \"hola, \" + p.Variable(\"nombre\")}\n\t\t}).\n\t\tPost(\"/eco\", func(p *cero.Peticion) any { return cero.JSON[any](p) }).\n\t\tEscuchar()\n}"}
+    codigo:"package main\n\nimport cero \"github.com/Andre031222/Cero/go\"\n\nfunc main() {\n\tcero.Servidor().\n\t\tGet(\"/\", func(*cero.Peticion) any { return map[string]string{\"hola\": \"mundo\"} }).\n\t\tGet(\"/saludo/{nombre}\", func(p *cero.Peticion) any {\n\t\t\treturn map[string]string{\"saludo\": \"hola, \" + p.Variable(\"nombre\")}\n\t\t}).\n\t\tPost(\"/eco\", func(p *cero.Peticion) any { return cero.JSON[any](p) }).\n\t\tEscuchar()\n}"},
+  cs:{nom:"C#",arch:"Program.cs",dir:"ejemplos/csharp",inst:"dotnet add reference ../Cero/csharp/Cero/Cero.csproj",estado:3,kw:["using", "new"],
+    codigo:"using Cero;\n\nnew Servidor()\n    .Get(\"/\", _ => new { hola = \"mundo\" })\n    .Get(\"/saludo/{nombre}\", c => new { saludo = $\"hola, {c.Variable(\"nombre\")}\" })\n    .Post(\"/eco\", c => c.Json())\n    .Escuchar();"},
+  ts:{nom:"TypeScript",marca:"TS",arch:"app.ts",dir:"ejemplos/typescript",inst:"git clone --depth 1 --filter=blob:none --sparse https://github.com/Andre031222/Cero && git -C Cero sparse-checkout set typescript && node Cero/typescript/empaquetar.ts && npm install ./Cero/typescript",estado:3,kw:["import", "from"],
+    codigo:"import { json, servidor } from \"cero\"\n\nservidor()\n  .get(\"/\", () => ({ hola: \"mundo\" }))\n  .get(\"/saludo/{nombre}\", (p) => ({ saludo: `hola, ${p.variable(\"nombre\")}` }))\n  .post(\"/eco\", (p) => json(p.json()))\n  .escuchar()"}
 }
 
 export const TERM = [
@@ -40,11 +44,7 @@ export const DEMO = {
     [">",{es:"POST /pagos  firma alterada",en:"POST /pagos  tampered signature"},""],["<",{es:"401 · HMAC no coincide",en:"401 · HMAC mismatch"},"x"],["·",{es:"auditoría: 3 entradas",en:"audit: 3 entries"},"g"]]},
   rt:{tit:"GET /ws · Upgrade: websocket",pie:{es:"Máscara, fragmentos, ping y rechazo por Origin, verificados por el juez.",en:"Masking, fragments, ping and Origin rejection, checked by the judge."},l:[
     [">","GET /ws  Upgrade: websocket",""],["<","101 Switching Protocols","o"],[">",{es:"texto «hola»",en:"text «hello»"},""],["<",{es:"texto «eco: hola»",en:"text «echo: hello»"},"g"],[">","ping",""],["<","pong","g"],
-    [">","Origin: https://ajeno.example",""],["<","403 Forbidden","x"]]},
-  cs:{nom:"C#",arch:"Program.cs",dir:"ejemplos/csharp",inst:"dotnet add reference ../Cero/csharp/Cero/Cero.csproj",estado:3,kw:["using", "new"],
-    codigo:"using Cero;\n\nnew Servidor()\n    .Get(\"/\", _ => new { hola = \"mundo\" })\n    .Get(\"/saludo/{nombre}\", c => new { saludo = $\"hola, {c.Variable(\"nombre\")}\" })\n    .Post(\"/eco\", c => c.Json())\n    .Escuchar();"},
-  ts:{nom:"TypeScript",marca:"TS",arch:"app.ts",dir:"ejemplos/typescript",inst:"git clone --depth 1 --filter=blob:none --sparse https://github.com/Andre031222/Cero && git -C Cero sparse-checkout set typescript && node Cero/typescript/empaquetar.ts && npm install ./Cero/typescript",estado:3,kw:["import", "from"],
-    codigo:"import { json, servidor } from \"cero\"\n\nservidor()\n  .get(\"/\", () => ({ hola: \"mundo\" }))\n  .get(\"/saludo/{nombre}\", (p) => ({ saludo: `hola, ${p.variable(\"nombre\")}` }))\n  .post(\"/eco\", (p) => json(p.json()))\n  .escuchar()"}
+    [">","Origin: https://ajeno.example",""],["<","403 Forbidden","x"]]}
 };
 
 export const REQS = [
