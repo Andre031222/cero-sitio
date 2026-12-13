@@ -8,7 +8,7 @@ juntarlos ni dos despliegues que puedan desincronizarse. Es la primera aplicaci�
 cualquier regresión del framework.
 
 El contenido describe Cero tal como lo describe el [README del framework](../README.md): un
-contrato de 183 requisitos implementado en Java, Rust, C++ y PHP (completas) y en Python, Go, C# y
+contrato de 194 requisitos implementado en Java, Rust, C++ y PHP (completas), en Python (sin TLS ni ALPN) y en Go, C# y
 TypeScript (en marcha, sin HTTP/2). Las cifras de requisitos y de ataques viven en
 `frontend/src/cifras.js`. El código de la portada es el de `ejemplos/` en la rama principal. La
 documentación de módulos, guía y referencia es de la implementación en Java.

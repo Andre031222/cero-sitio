@@ -1,2 +1,2 @@
-export const REQUISITOS = 183
-export const ATAQUES = 16
+export const REQUISITOS = 194
+export const ATAQUES = 21
