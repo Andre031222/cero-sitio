@@ -124,12 +124,12 @@
 
         <div class="paso__cuerpo">
           <p class="guia" data-revelar>
-            The published version is <b>0.8.0</b>, on Maven Central. In development is 0.9.0, with Rust, C++, Python, PHP and Go installable from the repository. It is worth saying plainly what that means.
+            The published version is <b>0.8.0</b>, on Maven Central. In development is 0.9.0, with Rust, C++, Python, PHP, Go, C# and TypeScript installable from the repository. It is worth saying plainly what that means.
           </p>
 
           <div class="datos" data-revelar>
             <div class="dato">
-              <p><b class="cifra-grande">183</b><span class="pie">Numbered requirements in the contract</span></p>
+              <p><b class="cifra-grande">{{REQUISITOS}}</b><span class="pie">Numbered requirements in the contract</span></p>
             </div>
             <div class="dato">
               <p><b class="cifra-grande">0</b><span class="pie">Runtime dependencies, in every implementation</span></p>
@@ -143,18 +143,20 @@
             <table class="apilable">
               <thead><tr><th>Implementation</th><th>State</th><th>Bench</th><th>Attacks</th><th>h2spec</th><th>Requirements</th></tr></thead>
               <tbody>
-                <tr><td data-rotulo="Implementation">Java</td><td data-rotulo="State">complete</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">11 of 15</td><td data-rotulo="h2spec">145 of 146</td><td data-rotulo="Requirements">182 of 183</td></tr>
-                <tr><td data-rotulo="Implementation">Rust</td><td data-rotulo="State">complete</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">15 of 15</td><td data-rotulo="h2spec">145 of 146</td><td data-rotulo="Requirements">183 of 183</td></tr>
-                <tr><td data-rotulo="Implementation">C++</td><td data-rotulo="State">complete</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">11 of 11, before HTTP-027</td><td data-rotulo="h2spec">145 of 146</td><td data-rotulo="Requirements">175 of 176 applicable</td></tr>
-                <tr><td data-rotulo="Implementation">PHP</td><td data-rotulo="State">complete</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">11 of 11, before HTTP-027</td><td data-rotulo="h2spec">145 of 146</td><td data-rotulo="Requirements">177 of 178 applicable</td></tr>
-                <tr><td data-rotulo="Implementation">Python</td><td data-rotulo="State">in progress</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">3 of 3, no HTTP/2</td><td data-rotulo="h2spec">not yet</td><td data-rotulo="Requirements">122 cited in tests</td></tr>
-                <tr><td data-rotulo="Implementation">Go</td><td data-rotulo="State">in progress, milestone 1</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">7 of 7, no HTTP/2</td><td data-rotulo="h2spec">not yet</td><td data-rotulo="Requirements">43 cited in tests</td></tr>
+                <tr><td data-rotulo="Implementation">Java</td><td data-rotulo="State">complete</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">16 of 16</td><td data-rotulo="h2spec">145 of 146</td><td data-rotulo="Requirements">183 of 183</td></tr>
+                <tr><td data-rotulo="Implementation">Rust</td><td data-rotulo="State">complete</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">16 of 16</td><td data-rotulo="h2spec">145 of 146</td><td data-rotulo="Requirements">183 of 183</td></tr>
+                <tr><td data-rotulo="Implementation">C++</td><td data-rotulo="State">complete</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">16 of 16</td><td data-rotulo="h2spec">145 of 146</td><td data-rotulo="Requirements">176 of 176 applicable</td></tr>
+                <tr><td data-rotulo="Implementation">PHP</td><td data-rotulo="State">complete</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">16 of 16</td><td data-rotulo="h2spec">145 of 146</td><td data-rotulo="Requirements">178 of 178 applicable</td></tr>
+                <tr><td data-rotulo="Implementation">Python</td><td data-rotulo="State">in progress</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">8 of 8, no HTTP/2</td><td data-rotulo="h2spec">not yet</td><td data-rotulo="Requirements">122 cited in tests</td></tr>
+                <tr><td data-rotulo="Implementation">Go</td><td data-rotulo="State">in progress, milestone 1</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">8 of 8, no HTTP/2</td><td data-rotulo="h2spec">not yet</td><td data-rotulo="Requirements">48 cited in tests</td></tr>
+                <tr><td data-rotulo="Implementation">C#</td><td data-rotulo="State">in progress, milestone 1</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">8 of 8, no HTTP/2</td><td data-rotulo="h2spec">not yet</td><td data-rotulo="Requirements">53 cited in tests</td></tr>
+                <tr><td data-rotulo="Implementation">TypeScript</td><td data-rotulo="State">in progress, milestone 1</td><td data-rotulo="Bench">23 of 23</td><td data-rotulo="Attacks">8 of 8, no HTTP/2</td><td data-rotulo="h2spec">not yet</td><td data-rotulo="Requirements">52 cited in tests</td></tr>
               </tbody>
             </table>
           </div>
 
           <p class="medida" data-revelar>
-            <b>Bench:</b> 23 HTTP/1.1 conformance vectors (RFC 9112). <b>Attacks:</b> 15 abuse vectors in <code>spec/banco/ataques.py</code>: the 11 of the first batch, inspired by the HTTP/2 Bomb family, and four for <code>HTTP-027</code>, the newest requirement; eight are HTTP/2. <b>h2spec:</b> the only failure is the same in all four, because the test assumes a port dedicated to h2c. <b>C++</b> does not cite seven requirements that cannot be observed from outside, and <b>PHP</b> does not cite the five on dependency injection; neither cites <code>HTTP-027</code> yet. <b>Python</b> has HTTP/1.1, routing, sessions, security and observability; it still lacks HTTP/2. <b>Go</b> has HTTP/1.1 on its own server, routing, timeouts and limits.
+            <b>Bench:</b> 23 HTTP/1.1 conformance vectors (RFC 9112). <b>Attacks:</b> {{ATAQUES}} abuse vectors in <code>spec/banco/ataques.py</code>, inspired by the HTTP/2 Bomb family; the 8 for HTTP/1.1 also run against those that do not speak HTTP/2 yet. <b>h2spec:</b> the only failure is the same in all four, because the test assumes a port dedicated to h2c. <b>C++</b> does not cite seven requirements that cannot be observed from outside, and <b>PHP</b> does not cite the five on dependency injection. <b>Python</b> has HTTP/1.1, routing, sessions, security and observability; it still lacks HTTP/2. <b>Go</b> has HTTP/1.1 on its own server, routing, timeouts and limits. <b>C#</b> and <b>TypeScript</b> have HTTP/1.1 on their own server, and routing.
           </p>
 
           <div class="aviso" data-revelar>

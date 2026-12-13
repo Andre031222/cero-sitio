@@ -6,18 +6,18 @@ export const CASOS = {
 };
 
 export const LEN = {
-  java:{nom:"Java",arch:"App.java",dir:"ejemplos/java",inst:"curl -fsSL cero.ginit.dev/instalar | sh",estado:1,req:"182/183",kw:["import", "void", "return", "try", "catch", "throws"],
-    codigo:"import cero.core.Cero;\nimport cero.core.Json;\nimport cero.core.Result;\n\nvoid main() throws InterruptedException {\n    Cero.app()\n            .host(\"127.0.0.1\")\n            .port(Integer.parseInt(System.getenv().getOrDefault(\"PUERTO\", \"8080\")))\n            .routes(r -> r\n                    .get(\"/\", c -> Map.of(\"hola\", \"mundo\"))\n                    .get(\"/saludo/{nombre}\", c -> Map.of(\"saludo\", \"hola, \" + c.pathVariable(\"nombre\")))\n                    .post(\"/eco\", c -> eco(c.bodyText())))\n            .start()\n            .await();\n}\n\nResult eco(String cuerpo) {\n    try {\n        return Result.json(Json.read(cuerpo));\n    } catch (IllegalArgumentException noEsJson) {\n        return Result.status(400, noEsJson.getMessage());\n    }\n}"},
-  rust:{nom:"Rust",arch:"main.rs",dir:"ejemplos/rust",inst:"cargo add cero-http --git https://github.com/Andre031222/Cero",estado:1,req:"183/183",kw:["use", "fn", "let", "Ok"],
-    codigo:"use cero_http::{Json, Respuesta, Servidor};\nuse std::{env, io};\n\nfn main() -> io::Result<()> {\n    let puerto = env::var(\"PUERTO\").ok().and_then(|p| p.parse().ok()).unwrap_or(8080);\n    Servidor::vacio()\n        .get(\"/\", |_| Respuesta::json(Json::objeto(vec![(\"hola\", \"mundo\".into())])))\n        .get(\"/saludo/{nombre}\", |c| {\n            let nombre = c.variable(\"nombre\").unwrap_or(\"mundo\");\n            Respuesta::json(Json::objeto(vec![(\"saludo\", format!(\"hola, {nombre}\").into())]))\n        })\n        .post(\"/eco\", |c| Ok(Respuesta::json(c.cuerpo_json()?)))\n        .direccion(\"127.0.0.1\")\n        .escuchar(puerto)\n}"},
-  cpp:{nom:"C++",arch:"main.cpp",dir:"ejemplos/c++",inst:"FetchContent_Declare(cero GIT_REPOSITORY https://github.com/Andre031222/Cero GIT_TAG main SOURCE_SUBDIR c++)",estado:1,req:"175/176",kw:["using", "namespace", "int", "return", "const"],
+  java:{nom:"Java",arch:"App.java",dir:"ejemplos/java",inst:"cd java && mvn -q install -DskipTests",estado:1,req:"183/183",kw:["import", "void"],
+    codigo:"import cero.core.Cero;\nimport cero.core.Result;\n\nvoid main() {\n    Cero.app()\n            .get(\"/\", c -> Map.of(\"hola\", \"mundo\"))\n            .get(\"/saludo/{nombre}\", c -> Map.of(\"saludo\", \"hola, \" + c.variable(\"nombre\")))\n            .post(\"/eco\", c -> Result.json(c.json()))\n            .listen();\n}"},
+  rust:{nom:"Rust",arch:"main.rs",dir:"ejemplos/rust",inst:"cargo add cero-http --git https://github.com/Andre031222/Cero",estado:1,req:"183/183",kw:["use", "fn"],
+    codigo:"use cero_http::{json, servidor};\nuse std::io;\n\nfn main() -> io::Result<()> {\n    servidor()\n        .get(\"/\", |_| json!({\"hola\": \"mundo\"}))\n        .get(\"/saludo/{nombre}\", |c| json!({\"saludo\": format!(\"hola, {}\", c.variable(\"nombre\"))}))\n        .post(\"/eco\", |c| c.cuerpo_json())\n        .escuchar()\n}"},
+  cpp:{nom:"C++",arch:"main.cpp",dir:"ejemplos/c++",inst:"FetchContent_Declare(cero GIT_REPOSITORY https://github.com/Andre031222/Cero GIT_TAG main SOURCE_SUBDIR c++)",estado:1,req:"176/176",kw:["using", "namespace", "int", "return", "const"],
     codigo:"#include \"cero/servidor.hpp\"\n\nusing namespace cero;\n\nint main() {\n    return Servidor{}\n        .get(\"/\", [](const Contexto&) { return Objeto{{\"hola\", \"mundo\"}}; })\n        .get(\"/saludo/{nombre}\",\n             [](const Contexto& c) { return Objeto{{\"saludo\", \"hola, \" + c.variable(\"nombre\")}}; })\n        .post(\"/eco\", [](const Contexto& c) { return c.cuerpo_json(); })\n        .escuchar();\n}"},
   py:{nom:"Python",arch:"app.py",dir:"ejemplos/python",inst:"pip install \"git+https://github.com/Andre031222/Cero#subdirectory=python\"",estado:3,kw:["import", "from", "def", "lambda", "return", "if"],
     codigo:"import os\n\nfrom cero.respuesta import en_json\nfrom cero.ruta import Router\nfrom cero.servidor import Servidor\n\n\ndef main():\n    router = Router()\n    router.get(\"/\", lambda p: {\"hola\": \"mundo\"})\n    router.get(\"/saludo/{nombre}\", lambda p: {\"saludo\": \"hola, \" + p.variables[\"nombre\"]})\n    router.post(\"/eco\", lambda p: en_json(p.json()))\n    Servidor(router).escuchar(int(os.environ.get(\"PUERTO\", 8080)))\n\n\nif __name__ == \"__main__\":\n    main()"},
-  php:{nom:"PHP",arch:"app.php",dir:"ejemplos/php",inst:"git clone --depth 1 --filter=blob:none --sparse https://github.com/Andre031222/Cero vendor/cero && git -C vendor/cero sparse-checkout set php",estado:1,req:"177/178",kw:["require", "use", "function", "fn", "string"],
+  php:{nom:"PHP",arch:"app.php",dir:"ejemplos/php",inst:"git clone --depth 1 --filter=blob:none --sparse https://github.com/Andre031222/Cero vendor/cero && git -C vendor/cero sparse-checkout set php",estado:1,req:"178/178",kw:["require", "use", "function", "fn", "string"],
     codigo:"<?php\n\nrequire __DIR__ . '/../../php/cero.php';\n\nuse Cero\\Peticion;\nuse function Cero\\{json, servidor};\n\nservidor()\n    ->get('/', fn() => ['hola' => 'mundo'])\n    ->get('/saludo/{nombre}', fn(string $nombre) => ['saludo' => \"hola, $nombre\"])\n    ->post('/eco', fn(Peticion $p) => json($p->json()))\n    ->escuchar();"},
   go:{nom:"Go",arch:"main.go",dir:"ejemplos/go",inst:"go get github.com/Andre031222/Cero/go",estado:3,kw:["package", "import", "func", "return", "any"],
-    codigo:"package main\n\nimport cero \"github.com/Andre031222/Cero/go\"\n\nfunc main() {\n    cero.Servidor().\n        Get(\"/\", func(*cero.Peticion) any { return map[string]string{\"hola\": \"mundo\"} }).\n        Get(\"/saludo/{nombre}\", func(p *cero.Peticion) any {\n            return map[string]string{\"saludo\": \"hola, \" + p.Variable(\"nombre\")}\n        }).\n        Post(\"/eco\", func(p *cero.Peticion) any { return cero.JSON[any](p) }).\n        Escuchar()\n}"}
+    codigo:"package main\n\nimport cero \"github.com/Andre031222/Cero/go\"\n\nfunc main() {\n\tcero.Servidor().\n\t\tGet(\"/\", func(*cero.Peticion) any { return map[string]string{\"hola\": \"mundo\"} }).\n\t\tGet(\"/saludo/{nombre}\", func(p *cero.Peticion) any {\n\t\t\treturn map[string]string{\"saludo\": \"hola, \" + p.Variable(\"nombre\")}\n\t\t}).\n\t\tPost(\"/eco\", func(p *cero.Peticion) any { return cero.JSON[any](p) }).\n\t\tEscuchar()\n}"}
 }
 
 export const TERM = [
@@ -40,7 +40,11 @@ export const DEMO = {
     [">",{es:"POST /pagos  firma alterada",en:"POST /pagos  tampered signature"},""],["<",{es:"401 · HMAC no coincide",en:"401 · HMAC mismatch"},"x"],["·",{es:"auditoría: 3 entradas",en:"audit: 3 entries"},"g"]]},
   rt:{tit:"GET /ws · Upgrade: websocket",pie:{es:"Máscara, fragmentos, ping y rechazo por Origin, verificados por el juez.",en:"Masking, fragments, ping and Origin rejection, checked by the judge."},l:[
     [">","GET /ws  Upgrade: websocket",""],["<","101 Switching Protocols","o"],[">",{es:"texto «hola»",en:"text «hello»"},""],["<",{es:"texto «eco: hola»",en:"text «echo: hello»"},"g"],[">","ping",""],["<","pong","g"],
-    [">","Origin: https://ajeno.example",""],["<","403 Forbidden","x"]]}
+    [">","Origin: https://ajeno.example",""],["<","403 Forbidden","x"]]},
+  cs:{nom:"C#",arch:"Program.cs",dir:"ejemplos/csharp",inst:"dotnet add reference ../Cero/csharp/Cero/Cero.csproj",estado:3,kw:["using", "new"],
+    codigo:"using Cero;\n\nnew Servidor()\n    .Get(\"/\", _ => new { hola = \"mundo\" })\n    .Get(\"/saludo/{nombre}\", c => new { saludo = $\"hola, {c.Variable(\"nombre\")}\" })\n    .Post(\"/eco\", c => c.Json())\n    .Escuchar();"},
+  ts:{nom:"TypeScript",marca:"TS",arch:"app.ts",dir:"ejemplos/typescript",inst:"git clone --depth 1 --filter=blob:none --sparse https://github.com/Andre031222/Cero && git -C Cero sparse-checkout set typescript && node Cero/typescript/empaquetar.ts && npm install ./Cero/typescript",estado:3,kw:["import", "from"],
+    codigo:"import { json, servidor } from \"cero\"\n\nservidor()\n  .get(\"/\", () => ({ hola: \"mundo\" }))\n  .get(\"/saludo/{nombre}\", (p) => ({ saludo: `hola, ${p.variable(\"nombre\")}` }))\n  .post(\"/eco\", (p) => json(p.json()))\n  .escuchar()"}
 };
 
 export const REQS = [
@@ -61,25 +65,30 @@ export const REQS = [
 ];
 
 export const NODOS = [
-  { l: 'java', x: 50, y: 16, d: '0s', pk: true },
-  { l: 'rust', x: 79.4, y: 33, d: '.9s', pk: true },
-  { l: 'cpp', x: 79.4, y: 67, d: '1.8s', pk: true },
-  { l: 'py', x: 50, y: 84, d: '2.7s', pk: 'tenue' },
-  { l: 'php', x: 20.6, y: 67, d: '3.6s', pk: true },
-  { l: 'go', x: 20.6, y: 33, d: '4.5s', pk: 'tenue' },
+  { l: 'java', x: 50.0, y: 14.0, d: '0.0s', pk: true },
+  { l: 'rust', x: 75.5, y: 24.5, d: '0.6s', pk: true },
+  { l: 'cpp', x: 86.0, y: 50.0, d: '1.2s', pk: true },
+  { l: 'cs', x: 75.5, y: 75.5, d: '1.8s', pk: 'tenue' },
+  { l: 'py', x: 50.0, y: 86.0, d: '2.4s', pk: 'tenue' },
+  { l: 'ts', x: 24.5, y: 75.5, d: '3.0s', pk: 'tenue' },
+  { l: 'php', x: 14.0, y: 50.0, d: '3.6s', pk: true },
+  { l: 'go', x: 24.5, y: 24.5, d: '4.2s', pk: 'tenue' },
 ]
 
 export const CARRILES = [
-  { l: 'java', d: '0s', pq: 'GET / HTTP/1.1', res: '182/183' },
+  { l: 'java', d: '0s', pq: 'GET / HTTP/1.1', res: '183/183' },
   { l: 'rust', d: '.5s', pq: 'PRI * HTTP/2.0', res: '183/183' },
-  { l: 'cpp', d: '1s', pq: 'HEADERS :path', res: '175/176' },
+  { l: 'cpp', d: '1s', pq: 'HEADERS :path', res: '176/176' },
   { l: 'py', d: '1.6s', pq: 'GET / HTTP/1.1', tenue: true, va: 'enMarcha' },
-  { l: 'php', d: '2.1s', pq: 'PRI * HTTP/2.0', res: '177/178' },
+  { l: 'php', d: '2.1s', pq: 'PRI * HTTP/2.0', res: '178/178' },
   { l: 'go', d: '2.6s', pq: 'GET / HTTP/1.1', tenue: true, va: 'enMarcha' },
+  { l: 'cs', d: '3.1s', pq: 'GET / HTTP/1.1', tenue: true, va: 'enMarcha' },
+  { l: 'ts', d: '3.6s', pq: 'GET / HTTP/1.1', tenue: true, va: 'enMarcha' },
 ]
 
 export const STDLIB = [
   ['java', 'JDK 25'], ['rust', 'std'], ['cpp', 'C++23 + POSIX'], ['py', 'stdlib'], ['php', 'PHP 8.5 CLI'], ['go', 'std'],
+  ['cs', '.NET'], ['ts', 'Node 26'],
 ]
 
 export const LOGOS = {

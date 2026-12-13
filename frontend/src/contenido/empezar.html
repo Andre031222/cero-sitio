@@ -1,12 +1,12 @@
   <header class="cabecera-pagina">
     <h1 class="titulo-pagina">Empezar</h1>
-    <p class="entradilla">Una línea para instalar y una orden para arrancar, en Java, Rust, C++, Python, PHP o Go. Desde la sección 03, la página sigue en Java.</p>
+    <p class="entradilla">Una línea para instalar y una orden para arrancar, en Java, Rust, C++, Python, PHP, Go, C# o TypeScript. Desde la sección 03, la página sigue en Java.</p>
   </header>
 
   <div class="cuerpo">
         <nav class="indice" aria-label="En esta página" data-revelar>
           <ol>
-            <li><a data-ir="lenguajes" tabindex="0" role="link"><span class="n">01</span> Seis lenguajes</a></li>
+            <li><a data-ir="lenguajes" tabindex="0" role="link"><span class="n">01</span> Ocho lenguajes</a></li>
             <li><a data-ir="elegir" tabindex="0" role="link"><span class="n">02</span> Qué lenguaje elegir</a></li>
             <li><a data-ir="instalar" tabindex="0" role="link"><span class="n">03</span> Instalación</a></li>
             <li><a data-ir="instalador" tabindex="0" role="link"><span class="n">04</span> El instalador</a></li>
@@ -20,7 +20,7 @@
     <section id="lenguajes" class="seccion">
         <header class="paso" data-revelar>
           <span class="n">01</span>
-          <h2 class="titulo">Seis lenguajes, cinco minutos</h2>
+          <h2 class="titulo">Ocho lenguajes, cinco minutos</h2>
         </header>
 
         <div class="paso__cuerpo">
@@ -32,18 +32,20 @@
             <table class="apilable">
               <thead><tr><th>Lenguaje</th><th>Instalar</th><th>Arrancar</th><th class="cifra">Memoria en reposo</th></tr></thead>
               <tbody>
-                <tr><td data-rotulo="Lenguaje">Rust</td><td data-rotulo="Instalar"><code>cargo add cero-http --git https://github.com/Andre031222/Cero</code></td><td data-rotulo="Arrancar"><code>cargo run --release</code></td><td data-rotulo="Memoria en reposo" class="cifra">1,7 MiB</td></tr>
+                <tr><td data-rotulo="Lenguaje">Rust</td><td data-rotulo="Instalar"><code>cargo add cero-http --git https://github.com/Andre031222/Cero</code></td><td data-rotulo="Arrancar"><code>cargo run --release</code></td><td data-rotulo="Memoria en reposo" class="cifra">2,0 MiB</td></tr>
                 <tr><td data-rotulo="Lenguaje">C++</td><td data-rotulo="Instalar"><code>FetchContent_Declare(cero GIT_REPOSITORY https://github.com/Andre031222/Cero GIT_TAG main SOURCE_SUBDIR c++)</code></td><td data-rotulo="Arrancar"><code>cmake -S . -B build &amp;&amp; cmake --build build &amp;&amp; ./build/hola</code></td><td data-rotulo="Memoria en reposo" class="cifra">1,6 MiB</td></tr>
-                <tr><td data-rotulo="Lenguaje">Go</td><td data-rotulo="Instalar"><code>go get github.com/Andre031222/Cero/go</code></td><td data-rotulo="Arrancar"><code>go run .</code></td><td data-rotulo="Memoria en reposo" class="cifra">5,4 MiB</td></tr>
+                <tr><td data-rotulo="Lenguaje">Go</td><td data-rotulo="Instalar"><code>go get github.com/Andre031222/Cero/go</code></td><td data-rotulo="Arrancar"><code>go run .</code></td><td data-rotulo="Memoria en reposo" class="cifra">5,6 MiB</td></tr>
                 <tr><td data-rotulo="Lenguaje">Python</td><td data-rotulo="Instalar"><code>pip install "git+https://github.com/Andre031222/Cero#subdirectory=python"</code></td><td data-rotulo="Arrancar"><code>python3 app.py</code></td><td data-rotulo="Memoria en reposo" class="cifra">23,5 MiB</td></tr>
                 <tr><td data-rotulo="Lenguaje">PHP</td><td data-rotulo="Instalar"><code>git clone --depth 1 --filter=blob:none --sparse https://github.com/Andre031222/Cero vendor/cero &amp;&amp; git -C vendor/cero sparse-checkout set php</code></td><td data-rotulo="Arrancar"><code>php app.php</code></td><td data-rotulo="Memoria en reposo" class="cifra">27,6 MiB</td></tr>
-                <tr><td data-rotulo="Lenguaje">Java</td><td data-rotulo="Instalar"><code>dev.ginit.cero:cero-core:0.8.0</code> desde Maven Central</td><td data-rotulo="Arrancar"><code>mvn -q package &amp;&amp; java -jar target/ejemplo.jar</code></td><td data-rotulo="Memoria en reposo" class="cifra">57 MiB</td></tr>
+                <tr><td data-rotulo="Lenguaje">C#</td><td data-rotulo="Instalar"><code>dotnet add reference ../Cero/csharp/Cero/Cero.csproj</code>, desde un clon</td><td data-rotulo="Arrancar"><code>dotnet run -c Release</code></td><td data-rotulo="Memoria en reposo" class="cifra">44,8 MiB</td></tr>
+                <tr><td data-rotulo="Lenguaje">Java</td><td data-rotulo="Instalar"><code>cd java &amp;&amp; mvn -q install -DskipTests</code>, la 0.9.0 sin publicar; la 0.8.0 está en Maven Central</td><td data-rotulo="Arrancar"><code>mvn -q package &amp;&amp; java -jar target/ejemplo.jar</code></td><td data-rotulo="Memoria en reposo" class="cifra">57 MiB</td></tr>
+                <tr><td data-rotulo="Lenguaje">TypeScript</td><td data-rotulo="Instalar"><code>git clone --depth 1 --filter=blob:none --sparse https://github.com/Andre031222/Cero &amp;&amp; git -C Cero sparse-checkout set typescript &amp;&amp; node Cero/typescript/empaquetar.ts &amp;&amp; npm install ./Cero/typescript</code></td><td data-rotulo="Arrancar"><code>node app.ts</code></td><td data-rotulo="Memoria en reposo" class="cifra">69 MiB</td></tr>
               </tbody>
             </table>
           </div>
 
           <div class="codigo" data-revelar>
-            <div class="barra"><span class="etiqueta">Las tres rutas, iguales en los seis</span><span class="etiqueta">HTTP</span></div>
+            <div class="barra"><span class="etiqueta">Las tres rutas, iguales en los ocho</span><span class="etiqueta">HTTP</span></div>
 <pre>GET  /                 → {"hola":"mundo"}
 GET  /saludo/{nombre}  → {"saludo":"hola, &lt;nombre&gt;"}
 POST /eco              → el JSON que recibió, o 400 si no es JSON</pre>
@@ -77,7 +79,7 @@ POST /eco              → el JSON que recibió, o 400 si no es JSON</pre>
             <table class="apilable">
               <thead><tr><th>Si tienes…</th><th>Elige</th><th>Por qué</th></tr></thead>
               <tbody>
-                <tr><td data-rotulo="Si tienes…">Un VPS pequeño o un equipo con poca RAM</td><td data-rotulo="Elige"><b>Rust o C++</b></td><td data-rotulo="Por qué">Menos de 2 MiB en reposo y un solo binario</td></tr>
+                <tr><td data-rotulo="Si tienes…">Un VPS pequeño o un equipo con poca RAM</td><td data-rotulo="Elige"><b>Rust o C++</b></td><td data-rotulo="Por qué">Unos 2 MiB en reposo y un solo binario</td></tr>
                 <tr><td data-rotulo="Si tienes…">Una aplicación de escritorio en Rust, por ejemplo con Tauri</td><td data-rotulo="Elige"><b>Rust</b></td><td data-rotulo="Por qué">El mismo crate, sin servidor aparte</td></tr>
                 <tr><td data-rotulo="Si tienes…">Un equipo que ya programa en Python</td><td data-rotulo="Elige"><b>Python</b></td><td data-rotulo="Por qué">Sin dependencias; también se empaqueta en un solo <code>.pyz</code></td></tr>
                 <tr><td data-rotulo="Si tienes…">Un hosting o un servidor donde ya hay PHP 8.5 en la línea de órdenes</td><td data-rotulo="Elige"><b>PHP</b></td><td data-rotulo="Por qué">Sin Composer ni más extensiones que las que trae PHP; también cabe en un solo <code>.phar</code></td></tr>
@@ -87,7 +89,7 @@ POST /eco              → el JSON que recibió, o 400 si no es JSON</pre>
           </div>
 
           <div class="aviso nota" data-revelar>
-            <div class="etiqueta">Python y Go, todavía en marcha</div>
+            <div class="etiqueta">Python, Go, C# y TypeScript, todavía en marcha</div>
             <p>Pasan el banco HTTP/1.1, pero aún no hablan HTTP/2. Java, Rust, C++ y PHP están completas.</p>
           </div>
         </div>

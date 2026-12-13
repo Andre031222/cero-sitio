@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { ATAQUES, REQUISITOS } from '../cifras.js'
 import { Link } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import Copiar from './Copiar.jsx'
@@ -131,11 +132,11 @@ export function Juez({ t, len }) {
           </div>
         </div>
         <div className="hechos" data-revelar>
-          <div><b>183</b><span>{t.hh1}</span></div>
+          <div><b>{REQUISITOS}</b><span>{t.hh1}</span></div>
           <div><b>23/23</b><span>{t.hh2}</span></div>
-          <div><b>15/15</b><span>{t.hhAt}</span></div>
+          <div><b>{ATAQUES}/{ATAQUES}</b><span>{t.hhAt}</span></div>
           <div><b>145/146</b><span>{t.hhH2}</span></div>
-          <div><b>7/7</b><span>{t.hhPy}</span></div>
+          <div><b>8/8</b><span>{t.hhPy}</span></div>
         </div>
         <p className="fig" data-revelar><b>Fig. 3</b> — {t.fig3}</p>
       </div>

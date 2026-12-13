@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import '../documento.css'
 import useRevelar from '../revelar.js'
+import { ATAQUES, REQUISITOS } from '../cifras.js'
 
 const DOCUMENTOS = new Set(['guia', 'modulos', 'referencia', 'empezar', 'acerca'])
 
@@ -27,7 +28,7 @@ export default function Contenido({ html, titulo, pide }) {
     if (html) return
     let vigente = true
     setPedido(null)
-    pide().then((m) => { if (vigente) setPedido(m.default) })
+    pide().then((m) => { if (vigente) setPedido(m.default.replaceAll('{{REQUISITOS}}', REQUISITOS).replaceAll('{{ATAQUES}}', ATAQUES)) })
     return () => { vigente = false }
   }, [pide, html])
 

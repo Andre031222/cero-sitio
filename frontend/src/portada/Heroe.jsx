@@ -4,6 +4,7 @@ import Logo from './Logo.jsx'
 import Copiar from './Copiar.jsx'
 import { CASOS, LEN, NODOS, TERM, tr } from './datos.js'
 import { estadoDe } from './estado.js'
+import { REQUISITOS } from '../cifras.js'
 import { irA, quieto } from './mover.js'
 import useVector from './vector.js'
 
@@ -141,7 +142,7 @@ function Estudio({ t, len, listo }) {
   )
 }
 
-const CIFRAS = [[0, null, 'c1'], [6, null, 'c2'], [183, null, 'c3'], [23, 23, 'c4']]
+const CIFRAS = [[0, null, 'c1'], [Object.keys(LEN).length, null, 'c2'], [REQUISITOS, null, 'c3'], [23, 23, 'c4']]
 
 function Cifras({ t }) {
   const caja = useRef(null)
