@@ -12,8 +12,9 @@ import './portada.css'
 import './pie.css'
 import './producto.css'
 import './documento.css'
-import './piezas.css'
 import './sistemas.css'
+import './viva.css'
+import './interior.css'
 
 const CONTENIDO = {
   'empezar:es': () => import('./contenido/empezar.html?raw'),

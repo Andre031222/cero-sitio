@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ATAQUES, REQUISITOS } from '../cifras.js'
 import { Link } from 'react-router-dom'
-import Logo from './Logo.jsx'
 import Copiar from './Copiar.jsx'
-import { CARRILES, CASOS, DEMO, LEN, REQS, STDLIB, tr } from './datos.js'
+import { CASOS, DEMO, LEN, REQS, STDLIB, tr } from './datos.js'
+import { descansar } from './descansar.js'
 import { irA, quieto } from './mover.js'
-import useVector from './vector.js'
+import Tabla from './Tabla.jsx'
 
 function Cabeza({ n, rotulo, titulo, guia }) {
   return (
@@ -78,7 +77,7 @@ export function Contrato({ t, idioma }) {
             </div>
             <p className="fig"><b>Fig. 2</b> — {t.fig2}</p>
           </div>
-          <div className="lista-req" role="region" aria-label={t.aReq} tabIndex={0}>
+          <div className="lista-req" ref={descansar} role="region" aria-label={t.aReq} tabIndex={0}>
             <ul>
               {filas.map(([id, tx], i) => (
                 <li key={i} aria-hidden={i >= REQS.length || undefined}>
@@ -94,51 +93,12 @@ export function Contrato({ t, idioma }) {
 }
 
 export function Juez({ t, len }) {
-  const vector = useVector()
-  const pista = useRef(null)
-
-  useEffect(() => {
-    const ajustar = () => pista.current?.querySelectorAll('.via').forEach((v) => {
-      v.style.setProperty('--fin', `${Math.max(v.offsetWidth - 120, 20)}px`)
-    })
-    ajustar()
-    window.addEventListener('resize', ajustar)
-    document.fonts?.ready.then(ajustar)
-    return () => window.removeEventListener('resize', ajustar)
-  }, [])
-
   return (
     <section className="sec" id="juez">
       <div className="w">
         <Cabeza n="02" rotulo={t.s2} titulo={t.s2t} guia={t.s2g} />
-        <div className="juez" ref={pista} data-revelar>
-          <div className="carriles">
-            {CARRILES.map((c) => (
-              <div key={c.l} className={c.l === len ? 'carril yo' : 'carril'} style={{ '--c': `var(--${c.l})`, '--d': c.d }}>
-                <span className="len" data-yo={t.tu}><Logo k={c.l} />{LEN[c.l].nom}</span>
-                <div className={c.pq && !c.tenue ? 'via' : 'via vacia'}>
-                  {c.pq && <span className={c.tenue ? 'pq tenue' : 'pq'}>{c.pq}</span>}
-                </div>
-                <span className={c.va ? 'res va' : 'res'}>{c.va ? t[c.va] : c.res}</span>
-              </div>
-            ))}
-          </div>
-          <div className="nodo">
-            <span className="esq a" /><span className="esq b" /><span className="esq c" /><span className="esq d" />
-            <h3>{t.juez}</h3>
-            <p>{t.juezSub}</p>
-            <div className="vector"><b>{vector}</b><em>✓</em></div>
-            <div className="pulso"><i /></div>
-          </div>
-        </div>
-        <div className="hechos" data-revelar>
-          <div><b>{REQUISITOS}</b><span>{t.hh1}</span></div>
-          <div><b>23/23</b><span>{t.hh2}</span></div>
-          <div><b>{ATAQUES}/{ATAQUES}</b><span>{t.hhAt}</span></div>
-          <div><b>145/146</b><span>{t.hhH2}</span></div>
-          <div><b>8/8</b><span>{t.hhPy}</span></div>
-        </div>
-        <p className="fig" data-revelar><b>Fig. 3</b> — {t.fig3}</p>
+        <div data-revelar><Tabla t={t} len={len} /></div>
+        <p className="fig" data-revelar>{t.fig3}</p>
       </div>
     </section>
   )
@@ -176,7 +136,7 @@ export function Seguridad({ t }) {
             <div className="paso-cve">
               <span className="pt-mono">C</span>
               <div><strong>{t.cvePc}</strong><p>{t.cvePcD}</p></div>
-              <em className="curso">{t.enCurso}</em>
+              <em className="hecho">{t.cveHecho}</em>
             </div>
           </div>
         </div>
@@ -227,7 +187,7 @@ export function Casos({ t, idioma, caso }) {
               return (
                 <button type="button" key={k} role="tab" className={on ? 'on' : undefined} aria-selected={on}
                         aria-controls="demo-casos" onClick={() => setActivo(k)}>
-                  <span className="n">{c.n}</span>
+                  <span className="n">{`0${orden.indexOf(k) + 1}`}</span>
                   <span className="t">{tr(c.t, idioma)}{k === caso && <small>{t.eleccionTu}</small>}</span>
                   <span className="d">{tr(c.d, idioma)}</span>
                 </button>

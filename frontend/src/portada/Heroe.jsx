@@ -2,34 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import Iso from './Iso.jsx'
 import Logo from './Logo.jsx'
 import Copiar from './Copiar.jsx'
+import Red from './Red.jsx'
+import { resaltar } from './Codigo.jsx'
 import { CASOS, LEN, NODOS, TERM, tr } from './datos.js'
 import { estadoDe } from './estado.js'
-import { REQUISITOS } from '../cifras.js'
+import { REQUISITOS, VECTORES } from '../cifras.js'
 import { irA, quieto } from './mover.js'
+import { descansar } from './descansar.js'
 import useVector from './vector.js'
-
-function resaltar(src, kw) {
-  const out = []
-  const re = /("(?:[^"\\]|\\.)*")|(\/\/.*|#(?!include).*$)|([A-Za-z_@][A-Za-z_0-9]*)|([\s\S])/gm
-  let m
-  while ((m = re.exec(src))) {
-    if (m[1]) out.push(['s', m[1]])
-    else if (m[2]) out.push(['c', m[2]])
-    else if (m[3]) out.push([kw.includes(m[3]) || m[3][0] === '@' ? 'k' : '', m[3]])
-    else out.push(['', m[4]])
-  }
-  return out
-}
 
 function Orbita({ t, idioma, caso, len, alLen }) {
   const vector = useVector()
-  const sel = NODOS.find((n) => n.l === len)
-  const estado = LEN[len].estado
   const ruta = CASOS[caso].ruta
 
   return (
     <div className="col-orb ent d2">
-      <div className="orbita" role="group" aria-label={t.aOrbita}>
+      <div className="orbita" ref={descansar} role="group" aria-label={t.aOrbita}>
         <svg className="hilos" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <circle cx="50" cy="50" r="34" />
           {NODOS.map((n) => (
@@ -38,17 +26,13 @@ function Orbita({ t, idioma, caso, len, alLen }) {
           ))}
         </svg>
         {NODOS.filter((n) => n.pk).map((n) => {
-          const estilo = { '--x': `${n.x}%`, '--y': `${n.y}%`, '--c': `var(--${n.l})`, '--d': n.d }
+          const estilo = { '--dx': `${n.x - 50}cqw`, '--dy': `${n.y - 50}cqw`, '--d': n.d }
           const on = n.l === len ? ' on' : ''
           return [
             <span key={`pk-${n.l}`} className={`pk${n.pk === 'tenue' ? ' tenue' : ''}${on}`} style={estilo} aria-hidden="true" />,
             n.pk === true && <span key={`ok-${n.l}`} className={`okv${on}`} style={estilo} aria-hidden="true">✓</span>,
           ]
         })}
-        <span className={`pk etq${estado === 3 ? ' tenue' : ''}`} aria-hidden="true"
-              style={{ '--x': `${sel.x}%`, '--y': `${sel.y}%`, '--c': `var(--${len})`, '--d': sel.d }}>
-          {ruta}
-        </span>
         <div className="centro-o">
           <span className="esq a" /><span className="esq b" /><span className="esq c" /><span className="esq d" />
           <Iso />
@@ -64,7 +48,7 @@ function Orbita({ t, idioma, caso, len, alLen }) {
                     style={{ '--x': `${n.x}%`, '--y': `${n.y}%`, '--c': `var(--${n.l})` }}>
               <span className="cel"><Logo k={n.l} /></span>
               <span className="nom">{L.nom}</span>
-              <span className={L.estado === 1 ? 'est ok' : 'est'}>{estadoDe(L, t)}</span>
+              <span className="est ok">{estadoDe(L, t)}</span>
             </button>
           )
         })}
@@ -142,7 +126,7 @@ function Estudio({ t, len, listo }) {
   )
 }
 
-const CIFRAS = [[0, null, 'c1'], [Object.keys(LEN).length, null, 'c2'], [REQUISITOS, null, 'c3'], [23, 23, 'c4']]
+const CIFRAS = [[0, null, 'c1'], [Object.keys(LEN).length, null, 'c2'], [REQUISITOS, null, 'c3'], [VECTORES, VECTORES, 'c4']]
 
 function Cifras({ t }) {
   const caja = useRef(null)
@@ -197,6 +181,7 @@ export default function Heroe({ t, idioma, caso, len, listo, alLen, alPreguntar 
   const nom = LEN[len].nom
   return (
     <header className="pt-heroe">
+      <Red />
       <div className="w">
         <div className="pt-lienzo">
           <div className="texto-h">

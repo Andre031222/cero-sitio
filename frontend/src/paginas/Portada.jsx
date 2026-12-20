@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import useRevelar from '../revelar.js'
 import { idiomaDe, parejaDe, raizDe, TEXTOS } from '../idioma.js'
 import Entrada from '../portada/Entrada.jsx'
+import Coro from '../portada/Coro.jsx'
 import Barra from '../portada/Barra.jsx'
 import Heroe from '../portada/Heroe.jsx'
 import { Casos, Contrato, Declara, Final, Juez, Peso, Seguridad } from '../portada/Secciones.jsx'
@@ -11,6 +12,8 @@ import { guardar, irA, leer } from '../portada/mover.js'
 import '../portada.css'
 
 const CLAVE = 'cero.portada'
+const ROTULOS = [['voces', 'nVoces'], ['contrato', 'nContrato'], ['juez', 'nJuez'], ['seguridad', 'nSeg'], ['casos', 'nCasos'], ['peso', 'nPeso']]
+const SECCIONES = ROTULOS.map(([id]) => id)
 let primeraCarga = true
 const rutaInicial = window.location.pathname
 
@@ -76,20 +79,29 @@ export default function Portada() {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
+  const destinos = [
+    ...ROTULOS.map(([id, k]) => ({ id, texto: t[k], alIr: () => irA(id) })),
+    { id: 'guia', texto: t.nDocs, a: `${raiz}/guia` },
+    { id: 'descargas', texto: t.fDesc, a: `${raiz}/descargas` },
+  ]
   const eleccion = `${tr(CASOS[caso].nav, idioma)} · ${LEN[len].nom}`
 
   return (
     <div className={listo ? 'portada listo' : 'portada'} style={{ '--lc': `var(--${len})` }}>
       {entrada && (
         <Entrada modo={entrada} t={t} idioma={idioma} otro={textos.otroCodigo} pareja={pareja}
-                 caso={caso} alElegir={elegir} alCerrar={cerrar} key={entrada} />
+                 inicio={{ caso, len }} alElegir={elegir} alCerrar={cerrar} key={entrada} />
       )}
-      <Barra t={t} raiz={raiz} pareja={pareja} otro={textos.otroCodigo} eleccion={eleccion}
-             alPreguntar={() => setEntrada('pregunta')} inerte={Boolean(entrada)} />
+      <Barra t={t} pareja={pareja} otro={textos.otroCodigo} destinos={destinos} secciones={SECCIONES} alInicio={() => irA('arriba')} inerte={Boolean(entrada)}>
+        <button type="button" className="eleccion" onClick={() => setEntrada('pregunta')} aria-label={`${t.aEleccion}: ${eleccion}`}>
+          <i /><span>{eleccion}</span><span className="cam">{t.cambiar}</span>
+        </button>
+      </Barra>
       <main id="arriba" inert={Boolean(entrada)}>
         <Heroe t={t} idioma={idioma} caso={caso} len={len} listo={listo} alLen={setLen}
                alPreguntar={() => setEntrada('pregunta')} />
         <Declara t={t} />
+        <Coro t={t} idioma={idioma} len={len} alLen={setLen} />
         <Contrato t={t} idioma={idioma} />
         <Juez t={t} len={len} />
         <Seguridad t={t} />

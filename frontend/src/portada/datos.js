@@ -1,20 +1,84 @@
 export const CASOS = {
-  api:{n:"01",t:{es:"Una API",en:"An API"},corto:{es:"una API",en:"an API"},nav:{es:"API",en:"API"},d:{es:"HTTP/1.1 y HTTP/2, ruteo, validación y errores con forma.",en:"HTTP/1.1 and HTTP/2, routing, validation and shaped errors."},ruta:"GET /tareas/{id}"},
-  ia:{n:"02",t:{es:"Streaming para IA",en:"AI streaming"},corto:{es:"streaming para IA",en:"AI streaming"},nav:{es:"IA",en:"AI"},d:{es:"Token a token por SSE, con latido y cancelación.",en:"Token by token over SSE, with heartbeat and cancellation."},ruta:"GET /chat"},
-  pagos:{n:"03",t:{es:"Pagos",en:"Payments"},corto:{es:"pagos",en:"payments"},nav:{es:"Pagos",en:"Payments"},d:{es:"Idempotencia, HMAC, decimales exactos y auditoría.",en:"Idempotency, HMAC, exact decimals and audit."},ruta:"POST /pagos"},
-  rt:{n:"04",t:{es:"Tiempo real",en:"Real time"},corto:{es:"tiempo real",en:"real time"},nav:{es:"Tiempo real",en:"Real time"},d:{es:"WebSocket del RFC 6455: máscara, ping y Origin.",en:"RFC 6455 WebSocket: masking, ping and Origin."},ruta:"GET /ws"}
-};
+  api: {
+    t: { es: 'Una API', en: 'An API' }, corto: { es: 'una API', en: 'an API' }, nav: { es: 'API', en: 'API' }, ruta: 'GET /tareas/{id}',
+    d: { es: 'El servidor de tu app o tu web', en: 'The server behind your app or site' },
+    que: {
+      es: 'Tu aplicación pide datos y Cero responde: tareas, productos, usuarios. Tú escribes qué devolver; Cero se ocupa de la red.',
+      en: 'Your app asks for data and Cero answers: tasks, products, users. You write what to return; Cero handles the network.',
+    },
+    sirve: {
+      es: ['El backend de una app móvil', 'El panel de un negocio', 'Conectar dos sistemas'],
+      en: ['The backend of a mobile app', 'A business dashboard', 'Connecting two systems'],
+    },
+    trae: {
+      es: ['Rutas con variables', 'Validación que explica el error', 'Sesiones y protección CSRF', 'HTTP/1.1 y HTTP/2'],
+      en: ['Routes with variables', 'Validation that explains the error', 'Sessions and CSRF protection', 'HTTP/1.1 and HTTP/2'],
+    },
+  },
+  ia: {
+    t: { es: 'Un chat con IA', en: 'An AI chat' }, corto: { es: 'un chat con IA', en: 'an AI chat' }, nav: { es: 'IA', en: 'AI' }, ruta: 'GET /chat',
+    d: { es: 'Respuestas que aparecen palabra a palabra', en: 'Answers that appear word by word' },
+    que: {
+      es: 'El modelo escribe y la persona lo lee en ese momento, sin esperar al final. Si cierra la página, el servidor se entera y deja de gastar.',
+      en: 'The model writes and the person reads along, without waiting for the end. If they close the page, the server knows and stops spending.',
+    },
+    sirve: {
+      es: ['Un asistente en tu web', 'Resúmenes de documentos largos', 'Mostrar el avance de una tarea'],
+      en: ['An assistant on your site', 'Summaries of long documents', 'Showing the progress of a task'],
+    },
+    trae: {
+      es: ['Envío por partes (SSE)', 'Latido para que no se corte', 'Aviso cuando el cliente se va'],
+      en: ['Sending in parts (SSE)', 'A heartbeat so it stays open', 'Notice when the client leaves'],
+    },
+    solo: ['java', 'php'],
+  },
+  pagos: {
+    t: { es: 'Pagos', en: 'Payments' }, corto: { es: 'pagos', en: 'payments' }, nav: { es: 'Pagos', en: 'Payments' }, ruta: 'POST /pagos',
+    d: { es: 'Cobrar una sola vez, pase lo que pase', en: 'Charge once, whatever happens' },
+    que: {
+      es: 'Se corta la red, la persona pulsa otra vez… y no se le cobra dos veces. Y un aviso falso del banco no entra: cada uno viene firmado.',
+      en: 'The network drops, the person taps again… and is not charged twice. And a fake notice from the bank never gets in: each one is signed.',
+    },
+    sirve: {
+      es: ['Una tienda en línea', 'Suscripciones', 'Avisos de Stripe, Culqi o Mercado Pago'],
+      en: ['An online shop', 'Subscriptions', 'Notices from Stripe or your bank'],
+    },
+    trae: {
+      es: ['Clave que evita el cobro doble', 'Firma HMAC de cada aviso', 'Los avisos repetidos no cuentan', '34 pruebas de pagos'],
+      en: ['A key that prevents double charges', 'An HMAC signature on every notice', 'Repeated notices do not count', '34 payment tests'],
+    },
+  },
+  rt: {
+    t: { es: 'Tiempo real', en: 'Real time' }, corto: { es: 'tiempo real', en: 'real time' }, nav: { es: 'Tiempo real', en: 'Real time' }, ruta: 'GET /ws',
+    d: { es: 'Los dos lados hablan a la vez', en: 'Both sides talk at once' },
+    que: {
+      es: 'Una conexión que queda abierta: lo que pasa en una pantalla se ve en las demás al instante, sin recargar.',
+      en: 'A connection that stays open: what happens on one screen shows on the others instantly, with no reload.',
+    },
+    sirve: {
+      es: ['Chat entre personas', 'Tableros que se actualizan solos', 'Juegos sencillos en línea'],
+      en: ['Chat between people', 'Boards that update themselves', 'Simple online games'],
+    },
+    trae: {
+      es: ['WebSocket del RFC 6455', 'Ping para detectar caídas', 'Rechazo de páginas ajenas'],
+      en: ['WebSocket, RFC 6455', 'Ping to detect drops', 'Rejection of foreign pages'],
+    },
+    solo: ['java', 'php'],
+  },
+}
+
+export const loTiene = (caso, len) => !CASOS[caso].solo || CASOS[caso].solo.includes(len)
 
 export const LEN = {
-  java:{nom:"Java",arch:"App.java",dir:"ejemplos/java",inst:"cd java && mvn -q install -DskipTests",estado:1,req:"194/194",kw:["import", "void"],
+  java:{nom:"Java",arch:"App.java",dir:"ejemplos/java",inst:"cd java && mvn -q install -DskipTests",estado:1,req:"196/196",kw:["import", "void"],
     codigo:"import cero.core.Cero;\nimport cero.core.Result;\n\nvoid main() {\n    Cero.app()\n            .get(\"/\", c -> Map.of(\"hola\", \"mundo\"))\n            .get(\"/saludo/{nombre}\", c -> Map.of(\"saludo\", \"hola, \" + c.variable(\"nombre\")))\n            .post(\"/eco\", c -> Result.json(c.json()))\n            .listen();\n}"},
-  rust:{nom:"Rust",arch:"main.rs",dir:"ejemplos/rust",inst:"cargo add cero-http --git https://github.com/Andre031222/Cero",estado:1,req:"188/188",kw:["use", "fn"],
+  rust:{nom:"Rust",arch:"main.rs",dir:"ejemplos/rust",inst:"cargo add cero-http --git https://github.com/Andre031222/Cero",estado:1,req:"190/190",kw:["use", "fn"],
     codigo:"use cero_http::{json, servidor};\nuse std::io;\n\nfn main() -> io::Result<()> {\n    servidor()\n        .get(\"/\", |_| json!({\"hola\": \"mundo\"}))\n        .get(\"/saludo/{nombre}\", |c| json!({\"saludo\": format!(\"hola, {}\", c.variable(\"nombre\"))}))\n        .post(\"/eco\", |c| c.cuerpo_json())\n        .escuchar()\n}"},
-  cpp:{nom:"C++",arch:"main.cpp",dir:"ejemplos/c++",inst:"FetchContent_Declare(cero GIT_REPOSITORY https://github.com/Andre031222/Cero GIT_TAG main SOURCE_SUBDIR c++)",estado:1,req:"186/186",kw:["using", "namespace", "int", "return", "const"],
+  cpp:{nom:"C++",arch:"main.cpp",dir:"ejemplos/c++",inst:"FetchContent_Declare(cero GIT_REPOSITORY https://github.com/Andre031222/Cero GIT_TAG main SOURCE_SUBDIR c++)",estado:1,req:"188/188",kw:["using", "namespace", "int", "return", "const"],
     codigo:"#include \"cero/servidor.hpp\"\n\nusing namespace cero;\n\nint main() {\n    return Servidor{}\n        .get(\"/\", [](const Contexto&) { return Objeto{{\"hola\", \"mundo\"}}; })\n        .get(\"/saludo/{nombre}\",\n             [](const Contexto& c) { return Objeto{{\"saludo\", \"hola, \" + c.variable(\"nombre\")}}; })\n        .post(\"/eco\", [](const Contexto& c) { return c.cuerpo_json(); })\n        .escuchar();\n}"},
-  py:{nom:"Python",arch:"app.py",dir:"ejemplos/python",inst:"pip install \"git+https://github.com/Andre031222/Cero#subdirectory=python\"",estado:3,kw:["from", "import", "lambda"],
+  py:{nom:"Python",arch:"app.py",dir:"ejemplos/python",inst:"pip install \"git+https://github.com/Andre031222/Cero#subdirectory=python\"",estado:1,req:"190/190",kw:["from", "import", "lambda"],
     codigo:"from cero import json, servidor\n\nservidor() \\\n    .get(\"/\", lambda p: {\"hola\": \"mundo\"}) \\\n    .get(\"/saludo/{nombre}\", lambda p: {\"saludo\": \"hola, \" + p.variable(\"nombre\")}) \\\n    .post(\"/eco\", lambda p: json(p.json())) \\\n    .escuchar()"},
-  php:{nom:"PHP",arch:"app.php",dir:"ejemplos/php",inst:"git clone --depth 1 --filter=blob:none --sparse https://github.com/Andre031222/Cero vendor/cero && git -C vendor/cero sparse-checkout set php",estado:1,req:"189/189",kw:["require", "use", "function", "fn", "string"],
+  php:{nom:"PHP",arch:"app.php",dir:"ejemplos/php",inst:"git clone --depth 1 --filter=blob:none --sparse https://github.com/Andre031222/Cero vendor/cero && git -C vendor/cero sparse-checkout set php",estado:1,req:"191/191",kw:["require", "use", "function", "fn", "string"],
     codigo:"<?php\n\nrequire __DIR__ . '/../../php/cero.php';\n\nuse Cero\\Peticion;\nuse function Cero\\{json, servidor};\n\nservidor()\n    ->get('/', fn() => ['hola' => 'mundo'])\n    ->get('/saludo/{nombre}', fn(string $nombre) => ['saludo' => \"hola, $nombre\"])\n    ->post('/eco', fn(Peticion $p) => json($p->json()))\n    ->escuchar();"},
   go:{nom:"Go",arch:"main.go",dir:"ejemplos/go",inst:"go get github.com/Andre031222/Cero/go",estado:3,kw:["package", "import", "func", "return", "any"],
     codigo:"package main\n\nimport cero \"github.com/Andre031222/Cero/go\"\n\nfunc main() {\n\tcero.Servidor().\n\t\tGet(\"/\", func(*cero.Peticion) any { return map[string]string{\"hola\": \"mundo\"} }).\n\t\tGet(\"/saludo/{nombre}\", func(p *cero.Peticion) any {\n\t\t\treturn map[string]string{\"saludo\": \"hola, \" + p.Variable(\"nombre\")}\n\t\t}).\n\t\tPost(\"/eco\", func(p *cero.Peticion) any { return cero.JSON[any](p) }).\n\t\tEscuchar()\n}"},
@@ -26,7 +90,7 @@ export const LEN = {
 
 export const TERM = [
   ["p","$ curl 127.0.0.1:8080/"],["e",'{"hola":"mundo"}'],
-  ["p","$ curl 127.0.0.1:8080/saludo/ana"],["e",'{"saludo":"hola, ana"}'],
+  ["p","$ curl 127.0.0.1:8080/saludo/mundo"],["e",'{"saludo":"hola, mundo"}'],
   ["p","$ curl -d '{\"a\":1}' 127.0.0.1:8080/eco"],["e",'{"a":1}'],
   ["p","$ curl -s -o /dev/null -w '%{http_code}\\n' -d 'no' 127.0.0.1:8080/eco"],["v","400"]
 ]
@@ -38,10 +102,10 @@ export const DEMO = {
     [">","DELETE /salud HTTP/1.1",""],["<",{es:"405 · hay ruta, no ese verbo     RUT-009",en:"405 · route exists, verb doesn't  RUT-009"},"y"]]},
   ia:{tit:"GET /chat · text/event-stream",pie:{es:"Si el cliente cierra, el manejador se entera y deja de generar tokens.",en:"When the client hangs up, the handler finds out and stops generating tokens."},l:[
     [">","GET /chat?q=hola",""],["<","200 · text/event-stream","o"],["<","data: Hola","g"],["<","data: , soy","g"],["<","data:  un modelo","g"],["<","data:  que responde","g"],["<",": latido","g"],["×",{es:"cliente se fue → cancelado",en:"client left → cancelled"},"y"]]},
-  pagos:{tit:"POST /pagos",pie:{es:"Decimales exactos, firma HMAC y rastro de auditoría por cada operación.",en:"Exact decimals, HMAC signature and an audit trail for every operation."},l:[
+  pagos:{tit:"POST /pagos",pie:{es:"Cada aviso llega firmado y cada cobro lleva su clave: repetirlo devuelve la misma respuesta.",en:"Every notice arrives signed and every charge carries its key: repeating it returns the same answer."},l:[
     [">","POST /pagos  Idempotency-Key: 7f3a…",""],["<",{es:"201 · cobrado 150.00",en:"201 · charged 150.00"},"o"],
     [">","POST /pagos  Idempotency-Key: 7f3a…",""],["<",{es:"201 · repetida, no se cobra",en:"201 · replayed, not charged"},"y"],
-    [">",{es:"POST /pagos  firma alterada",en:"POST /pagos  tampered signature"},""],["<",{es:"401 · HMAC no coincide",en:"401 · HMAC mismatch"},"x"],["·",{es:"auditoría: 3 entradas",en:"audit: 3 entries"},"g"]]},
+    [">",{es:"POST /pagos  firma alterada",en:"POST /pagos  tampered signature"},""],["<",{es:"401 · HMAC no coincide",en:"401 · HMAC mismatch"},"x"]]},
   rt:{tit:"GET /ws · Upgrade: websocket",pie:{es:"Máscara, fragmentos, ping y rechazo por Origin, verificados por el juez.",en:"Masking, fragments, ping and Origin rejection, checked by the judge."},l:[
     [">","GET /ws  Upgrade: websocket",""],["<","101 Switching Protocols","o"],[">",{es:"texto «hola»",en:"text «hello»"},""],["<",{es:"texto «eco: hola»",en:"text «echo: hello»"},"g"],[">","ping",""],["<","pong","g"],
     [">","Origin: https://ajeno.example",""],["<","403 Forbidden","x"]]}
@@ -68,22 +132,11 @@ export const NODOS = [
   { l: 'java', x: 50.0, y: 14.0, d: '0.0s', pk: true },
   { l: 'rust', x: 75.5, y: 24.5, d: '0.6s', pk: true },
   { l: 'cpp', x: 86.0, y: 50.0, d: '1.2s', pk: true },
-  { l: 'cs', x: 75.5, y: 75.5, d: '1.8s', pk: 'tenue' },
-  { l: 'py', x: 50.0, y: 86.0, d: '2.4s', pk: 'tenue' },
-  { l: 'ts', x: 24.5, y: 75.5, d: '3.0s', pk: 'tenue' },
+  { l: 'cs', x: 75.5, y: 75.5, d: '1.8s', pk: true },
+  { l: 'py', x: 50.0, y: 86.0, d: '2.4s', pk: true },
+  { l: 'ts', x: 24.5, y: 75.5, d: '3.0s', pk: true },
   { l: 'php', x: 14.0, y: 50.0, d: '3.6s', pk: true },
-  { l: 'go', x: 24.5, y: 24.5, d: '4.2s', pk: 'tenue' },
-]
-
-export const CARRILES = [
-  { l: 'java', d: '0s', pq: 'GET / HTTP/1.1', res: '194/194' },
-  { l: 'rust', d: '.5s', pq: 'PRI * HTTP/2.0', res: '188/188' },
-  { l: 'cpp', d: '1s', pq: 'HEADERS :path', res: '186/186' },
-  { l: 'py', d: '1.6s', pq: 'GET / HTTP/1.1', tenue: true, va: 'enMarcha' },
-  { l: 'php', d: '2.1s', pq: 'PRI * HTTP/2.0', res: '189/189' },
-  { l: 'go', d: '2.6s', pq: 'GET / HTTP/1.1', tenue: true, va: 'enMarcha' },
-  { l: 'cs', d: '3.1s', pq: 'GET / HTTP/1.1', tenue: true, va: 'enMarcha' },
-  { l: 'ts', d: '3.6s', pq: 'GET / HTTP/1.1', tenue: true, va: 'enMarcha' },
+  { l: 'go', x: 24.5, y: 24.5, d: '4.2s', pk: true },
 ]
 
 export const STDLIB = [

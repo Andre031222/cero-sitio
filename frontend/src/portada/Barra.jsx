@@ -2,26 +2,45 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Tema from '../Tema.jsx'
 import Iso from './Iso.jsx'
-import { irA } from './mover.js'
 
-const SECCIONES = [['contrato', 'nContrato'], ['juez', 'nJuez'], ['seguridad', 'nSeg'], ['casos', 'nCasos'], ['peso', 'nPeso']]
 
-export default function Barra({ t, raiz, pareja, otro, eleccion, alPreguntar, inerte }) {
-  const [abierto, setAbierto] = useState(false)
-  const [borde, setBorde] = useState(false)
+const NINGUNA = []
 
+function usePosicion(secciones) {
+  const [donde, setDonde] = useState({ activa: null, p: 0, borde: false })
   useEffect(() => {
-    const mirar = () => setBorde(window.scrollY > 8)
+    let marco = 0
+    const mirar = () => {
+      marco = 0
+      const largo = document.documentElement.scrollHeight - window.innerHeight
+      const linea = window.innerHeight * .4
+      const activa = secciones.filter((id) => document.getElementById(id)?.getBoundingClientRect().top <= linea)
+        .sort((a, b) => document.getElementById(b).offsetTop - document.getElementById(a).offsetTop)[0] ?? null
+      setDonde({ activa, p: largo > 0 ? Math.min(window.scrollY / largo, 1) : 0, borde: window.scrollY > 8 })
+    }
+    const pedir = () => { marco ||= requestAnimationFrame(mirar) }
     mirar()
-    window.addEventListener('scroll', mirar, { passive: true })
-    return () => window.removeEventListener('scroll', mirar)
-  }, [])
+    window.addEventListener('scroll', pedir, { passive: true })
+    window.addEventListener('resize', pedir)
+    return () => {
+      cancelAnimationFrame(marco)
+      window.removeEventListener('scroll', pedir)
+      window.removeEventListener('resize', pedir)
+    }
+  }, [secciones])
+  return donde
+}
+
+export default function Barra({ t, pareja, otro, destinos, secciones = NINGUNA, aqui, alInicio, inerte, children }) {
+  const [abierto, setAbierto] = useState(false)
+  const { activa, p, borde } = usePosicion(secciones)
+  const puesta = aqui ?? activa
 
   useEffect(() => {
     if (!abierto) return
     const raizDoc = document.documentElement
     raizDoc.classList.add('bloqueo')
-    const ancho = () => { if (window.innerWidth > 900) setAbierto(false) }
+    const ancho = () => { if (window.innerWidth > 1080) setAbierto(false) }
     const tecla = (e) => { if (e.key === 'Escape') setAbierto(false) }
     window.addEventListener('resize', ancho)
     document.addEventListener('keydown', tecla)
@@ -32,42 +51,37 @@ export default function Barra({ t, raiz, pareja, otro, eleccion, alPreguntar, in
     }
   }, [abierto])
 
-  const ir = (id) => { setAbierto(false); irA(id) }
-  const docs = `${raiz}/guia`
+  const cerrarY = (accion) => () => { setAbierto(false); if (accion) requestAnimationFrame(accion) }
+  const enlace = ({ id, texto, a, alIr }, extra) => {
+    const on = puesta === id
+    const props = { ...extra, className: [extra?.className, on && 'aqui'].filter(Boolean).join(' ') || undefined, onClick: cerrarY(alIr) }
+    return a
+      ? <Link key={id} {...props} to={a} aria-current={on ? 'page' : undefined}><span>{texto}</span></Link>
+      : <button key={id} {...props} type="button" aria-current={on || undefined}><span>{texto}</span></button>
+  }
 
   return (
     <div className={abierto ? 'cabecera menu-abierto' : 'cabecera'} inert={inerte}>
       <nav className={borde ? 'barra borde' : 'barra'} aria-label={t.aNav}>
         <div className="w">
-          <button type="button" className="marca" onClick={() => ir('arriba')} aria-label="Cero">
+          <button type="button" className="marca" onClick={cerrarY(alInicio)} aria-label="Cero">
             <Iso /><span><b>Ce</b>ro</span>
           </button>
-          <div className="enlaces">
-            {SECCIONES.map(([id, k]) => (
-              <button type="button" key={id} onClick={() => ir(id)}>{t[k]}</button>
-            ))}
-            <Link to={docs}>{t.nDocs}</Link>
-          </div>
+          <div className="enlaces">{destinos.map((d) => enlace(d))}</div>
           <div className="mandos">
-            <button type="button" className="eleccion" onClick={alPreguntar} aria-label={`${t.aEleccion}: ${eleccion}`}>
-              <i /><span>{eleccion}</span><span className="cam">{t.cambiar}</span>
-            </button>
+            {children}
             <Link className="btn-c" to={pareja} aria-label={t.aIdioma} hrefLang={otro.toLowerCase()}>{otro}</Link>
             <Tema className="btn-c" />
-            <button type="button" className="hamb" aria-label={t.aMenu} aria-expanded={abierto} aria-controls="menu-portada"
+            <button type="button" className="hamb" aria-label={t.aMenu} aria-expanded={abierto} aria-controls="menu-cero"
                     onClick={() => setAbierto((v) => !v)}>
               <span /><span />
             </button>
           </div>
         </div>
+        <div className="avance" style={{ '--p': p }} aria-hidden="true" />
       </nav>
-      <div className="menu" id="menu-portada" inert={!abierto}>
-        {SECCIONES.map(([id, k], i) => (
-          <button type="button" className="g" key={id} onClick={() => ir(id)}>
-            <span>{t[k]}</span><small>0{i + 1}</small>
-          </button>
-        ))}
-        <Link className="g" to={docs}><span>{t.nDocs}</span><small aria-hidden="true">↗</small></Link>
+      <div className="menu" id="menu-cero" inert={!abierto}>
+        {destinos.map((d, i) => enlace(d, { className: 'g', style: { '--i': i } }))}
         <div className="pie-m">
           <Link className="btn-c" to={pareja} aria-label={t.aIdioma} hrefLang={otro.toLowerCase()}>{otro}</Link>
           <Tema className="btn-c">{t.tema}</Tema>

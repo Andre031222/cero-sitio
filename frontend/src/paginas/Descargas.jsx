@@ -3,8 +3,6 @@ import { useLocation } from 'react-router-dom'
 import { idiomaDe, TEXTOS } from '../idioma.js'
 import useRevelar from '../revelar.js'
 import Orden from '../Orden.jsx'
-import Lamina from '../Lamina.jsx'
-import Fondo from '../Fondo.jsx'
 import Sistemas from '../Sistemas.jsx'
 import { VERSION, VERSION_CENTRAL } from '../version.js'
 import '../producto.css'
@@ -84,8 +82,6 @@ export default function Descargas() {
       </section>
 
       <section className="escena escena--panel">
-        <Fondo nombre="02-prisma-recorrido" poster="02-prisma-horizonte" tenue />
-        <Lamina nombre="10-umbral" lado="derecha" alto="24rem" fuerza={.36} />
         <div className="centro">
           <h2 className="rotulo" data-revelar>{t.instalar}</h2>
           <p className="guia sub" data-revelar>{t.instalarGuia}</p>
@@ -94,7 +90,6 @@ export default function Descargas() {
       </section>
 
       <section className="escena">
-        <Lamina nombre="02-prisma-horizonte" lado="izquierda" alto="22rem" fuerza={.32} />
         <div className="centro centro--medio">
           <h2 className="rotulo" data-revelar>{t.coordenadas}</h2>
           <p className="guia sub" data-revelar>{t.coordenadasGuia}</p>

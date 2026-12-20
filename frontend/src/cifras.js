@@ -1,2 +1,4 @@
-export const REQUISITOS = 194
-export const ATAQUES = 21
+export const REQUISITOS = 196
+export const ATAQUES = 23
+export const VECTORES = 27
+export const PAGOS = 34

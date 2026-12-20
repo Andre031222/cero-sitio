@@ -1,10 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import Tema from '../Tema.jsx'
-import Iso, { Caras, Letras } from './Iso.jsx'
-import Logo from './Logo.jsx'
-import { CASOS, LEN } from './datos.js'
-import { estadoDe } from './estado.js'
+import { Caras, Letras } from './Iso.jsx'
+import Pregunta from './Pregunta.jsx'
 import { quieto } from './mover.js'
 import useVoz, { pararVoz } from './voz.js'
 
@@ -161,95 +157,7 @@ function Escena({ t, alSalir, voz, alReiniciar }) {
   )
 }
 
-function Opcion({ n, titulo, detalle, logo, elegido, alElegir, primero, color }) {
-  return (
-    <li>
-      <button type="button" className={elegido ? 'op elegido' : 'op'} onClick={alElegir} ref={primero}
-              style={color ? { '--c': `var(--${color})` } : undefined}>
-        <span className="n">{n}</span>
-        <span className="t">
-          {logo && <span className="teja"><Logo k={logo} /></span>}
-          {titulo}
-        </span>
-        <span className="d">{detalle}</span>
-        <span className="fl" aria-hidden="true">→</span>
-      </button>
-    </li>
-  )
-}
-
-function Pregunta({ t, idioma, otro, pareja, caso, alEntrar, voz }) {
-  const [paso, setPaso] = useState(1)
-  const [elegido, setElegido] = useState(null)
-  const primero = useRef(null)
-  const casos = Object.keys(CASOS)
-  const lenguajes = Object.keys(LEN)
-
-  useEffect(() => { primero.current?.focus({ preventScroll: true }) }, [paso])
-
-  const elegirCaso = useCallback((k) => { setElegido(k); setPaso(2) }, [])
-  const elegirLen = useCallback((l) => alEntrar(elegido || caso, l), [alEntrar, elegido, caso])
-
-  useEffect(() => {
-    const tecla = (e) => {
-      if (e.key === 'Escape') { alEntrar(null, null); return }
-      const n = parseInt(e.key, 10)
-      if (paso === 1 && n >= 1 && n <= casos.length) elegirCaso(casos[n - 1])
-      else if (paso === 2 && n >= 1 && n <= lenguajes.length) elegirLen(lenguajes[n - 1])
-      else if (paso === 2 && e.key === 'Backspace') setPaso(1)
-    }
-    document.addEventListener('keydown', tecla)
-    return () => document.removeEventListener('keydown', tecla)
-  }, [paso, casos, lenguajes, elegirCaso, elegirLen, alEntrar])
-
-  return (
-    <div className="pregunta">
-      <div className="p-cab">
-        <span className="marca"><Iso /><span><b>Ce</b>ro</span></span>
-        <VozBoton t={t} voz={voz} />
-        <Link className="btn-c" to={pareja} aria-label={t.aIdioma} hrefLang={otro.toLowerCase()}>{otro}</Link>
-        <Tema className="btn-c" />
-      </div>
-      <div className="p-cuerpo">
-        {paso === 1 ? (
-          <div className="paso">
-            <div className="p-meta">
-              <span>1 / 2</span><span className="trazo" style={{ '--p': .5 }}><i /></span><span>{t.p1meta}</span>
-            </div>
-            <h2 id="q-titulo">{t.p1}</h2>
-            <ol className="ops">
-              {casos.map((k, i) => (
-                <Opcion key={k} n={CASOS[k].n} titulo={CASOS[k].t[idioma]} detalle={CASOS[k].d[idioma]}
-                        elegido={k === elegido} primero={i === 0 ? primero : undefined}
-                        alElegir={() => elegirCaso(k)} />
-              ))}
-            </ol>
-          </div>
-        ) : (
-          <div className="paso">
-            <div className="p-meta">
-              <span>2 / 2</span><span className="trazo" style={{ '--p': 1 }}><i /></span><span>{t.p2meta}</span>
-              <button type="button" onClick={() => setPaso(1)}>{t.atras}</button>
-            </div>
-            <h2 id="q-titulo">{t.p2}</h2>
-            <ol className="ops">
-              {lenguajes.map((k, i) => (
-                <Opcion key={k} n={`0${i + 1}`} titulo={LEN[k].nom} detalle={estadoDe(LEN[k], t)} logo={k} color={k}
-                        primero={i === 0 ? primero : undefined} alElegir={() => elegirLen(k)} />
-              ))}
-            </ol>
-          </div>
-        )}
-      </div>
-      <div className="p-pie">
-        <span>{t.atajos}</span>
-        <button type="button" className="enl" onClick={() => alEntrar(null, null)}>{t.sinElegir}</button>
-      </div>
-    </div>
-  )
-}
-
-export default function Entrada({ modo, t, idioma, otro, pareja, caso, alElegir, alCerrar }) {
+export default function Entrada({ modo, t, idioma, otro, pareja, inicio, alElegir, alCerrar }) {
   const [fase, setFase] = useState(() => (modo === 'intro' && !quieto() ? 'intro' : 'pregunta'))
   const [sale, setSale] = useState(false)
   const cerrado = useRef(false)
@@ -282,7 +190,7 @@ export default function Entrada({ modo, t, idioma, otro, pareja, caso, alElegir,
          aria-label={fase === 'pregunta' ? undefined : t.lema} onAnimationEnd={alAcabar}>
       {fase === 'intro'
         ? <Escena key={vuelta} t={t} voz={voz} alReiniciar={reiniciar} alSalir={() => setFase('pregunta')} />
-        : <Pregunta t={t} idioma={idioma} otro={otro} pareja={pareja} caso={caso} alEntrar={entrar} voz={voz} />}
+        : <Pregunta t={t} idioma={idioma} otro={otro} pareja={pareja} inicio={inicio} alEntrar={entrar} VozBoton={VozBoton} voz={voz} />}
     </div>
   )
 }

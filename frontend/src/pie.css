@@ -3,7 +3,8 @@
 .pie-grid { display: grid; grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr)); gap: 40px 32px; padding: 64px 0 56px; }
 .sello { display: flex; align-items: center; gap: 16px; }
 .sello svg { width: 68px; height: 68px; flex: none; }
-.sello .giro { transform-origin: 50px 50px; animation: pie-gira 30s linear infinite; }
+.sello .giro { transform-origin: 50px 50px; animation: pie-gira 14s linear infinite paused; }
+.sello:hover .giro { animation-play-state: running; }
 .sello strong { display: block; font: 700 15px var(--disp); letter-spacing: -.02em; }
 .sello span { font-size: 13px; color: var(--ink2); }
 @keyframes pie-gira { to { transform: rotate(360deg) } }
@@ -37,9 +38,6 @@
 }
 @media (max-width: 600px) {
   .pie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 48px 0 40px; }
-}
-@media (max-width: 52rem) {
-  .pie-interior .pie-base { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .sello .giro { animation: none; }

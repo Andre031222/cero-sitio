@@ -8,8 +8,8 @@ juntarlos ni dos despliegues que puedan desincronizarse. Es la primera aplicaci�
 cualquier regresión del framework.
 
 El contenido describe Cero tal como lo describe el [README del framework](../README.md): un
-contrato de 194 requisitos implementado en Java, Rust, C++ y PHP (completas), en Python (sin TLS ni ALPN) y en Go, C# y
-TypeScript (en marcha, sin HTTP/2). Las cifras de requisitos y de ataques viven en
+contrato de 196 requisitos implementado en ocho lenguajes: Java, Rust, C++, Python y PHP (completas), y Go, C# y
+TypeScript (pasan el juez; les falta citar parte de los requisitos en sus pruebas). Las cifras de requisitos y de ataques viven en
 `frontend/src/cifras.js`. El código de la portada es el de `ejemplos/` en la rama principal. La
 documentación de módulos, guía y referencia es de la implementación en Java.
 
@@ -144,8 +144,12 @@ este archivo.
 
 ## Diseño
 
-- Fondo blanco puro (`#fff`) en claro y negro puro (`#000`) en oscuro; el tema sigue al sistema
-  hasta que se elige uno.
+- Blanco puro en claro y negro puro en oscuro, líneas de un píxel y esquinas rectas; abre en claro hasta que
+  se elige uno. Un solo color, el fucsia cochinilla, y solo donde algo pasa. La portada vive en
+  `frontend/src/viva.css` y las páginas interiores en `frontend/src/interior.css`.
+- Las animaciones en lienzo pasan por `frontend/src/portada/lienzo.js`, que las detiene fuera de pantalla.
+- Ocho lenguajes y el juez tienen voz propia (ElevenLabs): `frontend/public/voz/`, con los tiempos de
+  cada palabra en `frontend/src/portada/palabras.json`.
 - Sin desenfoque ni cristal esmerilado, y sin etiquetas en forma de pastilla.
 - La entrada animada sale en cada visita. Un clic o una tecla la acelera cinco veces y calla la voz.
 - Los favicon son el isotipo real, en PNG a cada tamaño (`frontend/public/marca/`).

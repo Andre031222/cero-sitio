@@ -1,0 +1,72 @@
+:root {
+  --sans: "Inter", -apple-system, system-ui, sans-serif;
+  --serif: var(--sans);
+  --disp: "Sora", -apple-system, system-ui, sans-serif;
+  --t-heroe: clamp(2.4rem, 6vw, 5.5rem);
+  --t-escena: clamp(2.1rem, 5vw, 4.5rem);
+  --t-cuerpo: 1.02rem;
+  --e7: 6rem;
+}
+.portada.interior { display: contents; }
+.marco { width: 100%; max-width: 1480px; padding: 0 24px; }
+.marco .centro { max-width: none; padding-inline: 0; }
+.marco .centro--medio { max-width: var(--ancho-medio); margin-inline: 0; }
+.marco :is(h1, h2, h3, h4) { font-family: var(--disp) !important; font-weight: 650 !important; }
+.marco :is(h1, h2) { letter-spacing: -.04em !important; line-height: 1.04; }
+.marco :is(h3, h4) { letter-spacing: -.02em !important; }
+.marco, .marco *, .marco *::before, .marco *::after { border-radius: 0 !important; box-shadow: none !important; text-transform: none !important; }
+.marco :is(b, strong) { font-weight: 600; }
+.marco :is(a, button, input):focus-visible { outline: 1px solid var(--acento); outline-offset: 3px; }
+
+.pagina.documento { --doc-barra: 62px; }
+.pagina.documento .cabecera-pagina { padding: clamp(2.5rem, 8vh, 5.5rem) 0 2.5rem; }
+.pagina .titulo-pagina::after { display: none; }
+.pagina.documento .titulo-seccion .indice-num { font-weight: 500; letter-spacing: 0; color: var(--apagado); }
+.pagina :is(th, .etiqueta, .barra, .pastilla), .barra-codigo { letter-spacing: 0 !important; font-weight: 500 !important; }
+.pagina th { font-family: var(--sans) !important; font-size: .85rem !important; }
+.pagina.documento .envoltura, .pagina .envoltura { border-width: 1px 0; background: none; }
+.pagina thead, .pagina thead th { background: none !important; }
+.pagina thead th { border-bottom: 1px solid var(--tinta) !important; }
+.pagina :is(th, td):first-child { padding-left: 0; }
+.marco .codigo, .marco .codigo .barra { background: var(--papel); border-color: var(--linea); }
+.marco :not(pre) > code { background: none; padding: 0; color: var(--acento); font-size: .9em; }
+.marco .aviso { background: none; border: 0; border-left: 4px solid var(--acento); }
+.marco :is(.st, .kw) { color: var(--tinta); }
+.marco .st { color: var(--apagado); }
+.pagina.documento nav.indice a.activo { background: none; color: var(--tinta); }
+
+.marco .boton.principal { background: var(--tinta); border-color: var(--tinta); color: var(--papel); font-family: var(--sans); letter-spacing: 0; min-height: 48px; border-left: 6px solid var(--acento); }
+.marco .boton.principal:hover { background: var(--acento); border-color: var(--acento); filter: none; transform: none; }
+.producto { margin-inline: 0; }
+.producto .escena { padding-block: clamp(3.5rem, 9vh, 6rem); border-bottom: 1px solid var(--linea); }
+.producto .escena:last-child { border-bottom: 0; }
+.producto .escena--panel { background: none; clip-path: none; }
+.producto .escena--panel::after { display: none; }
+.producto .antetexto { letter-spacing: 0; font-weight: 500; }
+.sis-pestanas { gap: 0; height: auto; align-items: stretch; border: 1px solid var(--linea); }
+.sis-pestana, .sis-pestana.activa { min-height: 13rem; border: 0; background: none; color: var(--tinta); }
+.sis-pestana + .sis-pestana { border-left: 1px solid var(--linea); }
+.sis-pestana::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--acento); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--curva); }
+.sis-pestana.activa::after { transform: none; }
+.sis-pestana:not(.activa):hover { transform: none !important; }
+.sis-pestana .sis-logo, .sis-pestana.activa .sis-logo { width: 4.4rem; height: 4.4rem; }
+.sis-nombre, .sis-pestana.activa .sis-nombre { font: 600 1.2rem var(--disp); }
+.sis-tuyo { top: .8rem; right: 1rem; background: none; font-size: .8rem; letter-spacing: 0; font-family: var(--sans); }
+.sis-orden { border-color: var(--linea); }
+.sis-orden button, .barra-codigo button { letter-spacing: 0; font-size: .75rem; }
+@media (max-width: 560px) {
+  .marco { padding: 0 16px; }
+  .sis-pestana, .sis-pestana.activa { min-height: 8.5rem; }
+  .sis-tuyo { top: .4rem; right: .5rem; font-size: .7rem; }
+}
+.sis, .sis-panel { grid-template-columns: minmax(0, 1fr); }
+.producto .sub { margin-top: 1.2rem; }
+.pagina.documento :is(.seccion, .formal, .paso__cuerpo, .cuerpo main) { min-width: 0; max-width: 100%; }
+.pagina.documento :is(main, .paso__cuerpo) { grid-template-columns: minmax(0, 1fr); }
+.pagina.documento :is(.formal, .formal .codigo, .formal .envoltura, .aviso) { background: none; }
+.pagina.documento .paso .n { font-weight: 500; font-size: 1rem; color: var(--apagado); }
+.pagina.documento :not(pre) > code { background: none; border: 0; padding: 0; color: var(--acento); }
+@media (max-width: 560px) {
+  .sis-pestana .sis-logo, .sis-pestana.activa .sis-logo { width: 3rem; height: 3rem; }
+  .pagina.documento .formal { padding: 0; border: 0; }
+}

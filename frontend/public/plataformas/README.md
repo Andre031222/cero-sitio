@@ -18,4 +18,4 @@ Ejemplo:
 
 `windows.svg` usa `currentColor`; por eso puede adoptar el color cian del diseño con `color: var(--acento)`. Los otros dos SVG son monocromáticos y se pueden colorear mediante CSS si se cargan como contenido SVG, o usando `filter` si se usan como `<img>`.
 
-Los archivos de Apple y Linux se obtuvieron de Simple Icons (CC0); el de Windows, de Bootstrap Icons (MIT). Los nombres y emblemas pertenecen a sus respectivos titulares; se incluyen solo para identificar la plataforma compatible.
+El archivo de Apple se obtuvo de Simple Icons (CC0); el de Linux, de Bootstrap Icons (MIT); el de Windows son cuatro cuadrados dibujados a mano. Los nombres y emblemas pertenecen a sus respectivos titulares; se incluyen solo para identificar la plataforma compatible.
