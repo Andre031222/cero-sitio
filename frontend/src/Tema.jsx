@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { useLocation } from 'react-router-dom'
 import { idiomaDe } from './idioma.js'
+import { transicionCuadros } from './cuadros.js'
 
 const CLAVE = 'cero.tema'
 const AVISO = 'cero:tema'
@@ -28,15 +29,21 @@ function suscribir(avisar) {
   }
 }
 
-function cambiar() {
-  const tema = oscuroAhora() ? 'claro' : 'oscuro'
+let relojTema = 0
+
+function aplicarTema(tema) {
   document.documentElement.setAttribute('data-tema', tema)
   window.dispatchEvent(new Event(AVISO))
   try {
     localStorage.setItem(CLAVE, tema)
   } catch {
-    return
   }
+}
+
+function cambiar() {
+  const tema = oscuroAhora() ? 'claro' : 'oscuro'
+  const color = tema === 'oscuro' ? '#050505' : '#ffffff'
+  transicionCuadros(color, () => aplicarTema(tema))
 }
 
 export default function Tema({ className = 'tema', children }) {

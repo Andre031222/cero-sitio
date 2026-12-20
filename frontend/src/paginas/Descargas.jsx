@@ -23,6 +23,7 @@ export default function Descargas() {
   const [resultado, setResultado] = useState(null)
   const [fallo, setFallo] = useState(null)
   const [copiado, setCopiado] = useState(false)
+  const [copiadoPom, setCopiadoPom] = useState(false)
 
   useRevelar(`${pathname}|${catalogo.length}|${resultado?.resueltos.length ?? -1}`)
 
@@ -66,6 +67,15 @@ export default function Descargas() {
     }
   }
 
+  const copiarPom = async () => {
+    try {
+      await navigator.clipboard.writeText(POM)
+      setCopiadoPom(true)
+      setTimeout(() => setCopiadoPom(false), 1600)
+    } catch {
+    }
+  }
+
   const arrastrado = (n) => resultado?.arrastrados?.includes(n)
 
   return (
@@ -94,7 +104,10 @@ export default function Descargas() {
           <h2 className="rotulo" data-revelar>{t.coordenadas}</h2>
           <p className="guia sub" data-revelar>{t.coordenadasGuia}</p>
           <div className="codigo" data-revelar>
-            <div className="barra-codigo"><span>pom.xml</span></div>
+            <div className="barra-codigo">
+              <span>pom.xml</span>
+              <button type="button" onClick={copiarPom}>{copiadoPom ? '✓' : t.copiar || 'Copiar'}</button>
+            </div>
             <pre>{POM}</pre>
           </div>
           {VERSION_CENTRAL !== VERSION && (

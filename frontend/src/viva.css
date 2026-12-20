@@ -1,18 +1,90 @@
 :root[data-tema="claro"] {
   --papel: #ffffff; --panel: #f6f6f6; --panel-2: #ececec; --tinta: #000000; --apagado: #555555;
-  --acento: #d1005b; --acento-2: #d1005b; --linea: #dedede; --velo: rgba(255, 255, 255, .94);
+  --acento: #c59b27; --acento-2: #2563eb; --linea: #dedede; --velo: rgba(255, 255, 255, .94);
+  --ac-brillo: linear-gradient(125deg, #f1d06b 0%, #c99d24 50%, #a57b10 100%);
 }
 :root[data-tema="oscuro"] {
   --papel: #000000; --panel: #0c0c0c; --panel-2: #181818; --tinta: #ffffff; --apagado: #a8a8a8;
-  --acento: #ff3d86; --acento-2: #ff3d86; --linea: #2a2a2a; --velo: rgba(0, 0, 0, .94);
+  --acento: #e2be52; --acento-2: #3b82f6; --linea: #2a2a2a; --velo: rgba(0, 0, 0, .94);
+  --ac-brillo: linear-gradient(125deg, #fff0a8 0%, #e0b844 45%, #b88a1b 100%);
 }
 :root[data-tema="claro"] :is(.portada, .pie) {
   --bg: #ffffff; --sup: #ffffff; --ink: #000000; --ink2: #555555; --ink3: #767676; --line: #e2e2e2; --line2: #c4c4c4;
-  --ac: #d1005b; --sobre: #ffffff; --reja: #f1f1f1;
+  --ac: #c59b27; --cy: #2563eb; --cyi: #1d4ed8; --sobre: #120f05; --reja: #f1f1f1;
 }
 :root[data-tema="oscuro"] :is(.portada, .pie) {
   --bg: #000000; --sup: #000000; --ink: #ffffff; --ink2: #a8a8a8; --ink3: #808080; --line: #262626; --line2: #444444;
-  --ac: #ff3d86; --sobre: #000000; --reja: #151515;
+  --ac: #e2be52; --cy: #3b82f6; --cyi: #60a5fa; --sobre: #0e0b04; --reja: #151515;
+}
+:is(.portada, .pie) .w { max-width: 1320px; padding-inline: clamp(28px, 5vw, 72px); }
+:root[data-transicion="tema"]::view-transition-old(root),
+:root[data-transicion="tema"]::view-transition-new(root),
+:root[data-transicion="idioma"]::view-transition-old(root),
+:root[data-transicion="idioma"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-transicion="tema"]::view-transition-new(root) {
+  animation: vv-tema-onda 460ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes vv-tema-onda {
+  from { clip-path: circle(0% at var(--tx, 92%) var(--ty, 32px)); }
+  to { clip-path: circle(150% at var(--tx, 92%) var(--ty, 32px)); }
+}
+:root[data-transicion="idioma"]::view-transition-new(root) {
+  animation: vv-idioma-barrido 380ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes vv-idioma-barrido {
+  from { clip-path: inset(0 100% 0 0); opacity: .7; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+.portada .subir {
+  position: fixed; right: clamp(18px, 3vw, 36px); bottom: clamp(18px, 3vw, 36px); z-index: 45;
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border: 1px solid var(--line2); background: var(--bg); color: var(--ink);
+  font: 600 16px/1 var(--mono); cursor: pointer;
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity .25s ease, transform .25s cubic-bezier(.22, 1, .36, 1), border-color .2s, color .2s;
+}
+.portada .subir.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.portada .subir:hover { border-color: var(--ac); color: var(--ac); }
+.cuadros-capa {
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  display: grid; gap: 0;
+}
+.cuadros-capa i {
+  display: block; background: var(--cuadro-color, #000);
+  transform: scale(0); opacity: 0;
+}
+.cuadros-capa.entra i {
+  opacity: 1;
+  transform: scale(1.03);
+  transition: transform 110ms cubic-bezier(.22, 1, .36, 1) var(--d-in, 0ms),
+              opacity 70ms linear var(--d-in, 0ms);
+}
+.cuadros-capa.sale i {
+  opacity: 0;
+  transform: scale(0);
+  transition: transform 130ms cubic-bezier(.4, 0, .2, 1) var(--d-out, 0ms),
+              opacity 95ms linear var(--d-out, 0ms);
+}
+:root.cambiando-tema,
+:root.cambiando-tema *,
+:root.cambiando-tema *::before,
+:root.cambiando-tema *::after {
+  transition: background-color 280ms cubic-bezier(.22, 1, .36, 1),
+              color 240ms ease,
+              border-color 240ms ease,
+              fill 240ms ease,
+              stroke 240ms ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.cambiando-tema,
+  :root.cambiando-tema *,
+  :root.cambiando-tema *::before,
+  :root.cambiando-tema *::after {
+    transition: none !important;
+  }
 }
 :root[data-tema] :is(.portada, .pie) {
   --cyi: var(--ink); --ok: var(--ink); --va: var(--ink3); --lc: var(--ac) !important; --c: var(--ac);
@@ -26,6 +98,7 @@
 .lejos, .lejos * { animation-play-state: paused !important; }
 .pie, .marco { position: relative; z-index: 1; }
 .portada { position: relative; isolation: isolate; }
+.portada:has(.entrada), .portada:has(.menu.abierto) { z-index: 20; }
 .portada::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(90deg, var(--reja) 0 1px, transparent 1px calc((100% - 1px) / 4)); margin: 0 max(24px, calc((100vw - 1432px) / 2)); }
 
 .portada :is(h1.titular, h2.esc, .coro-cab h2, .q-izq h2, .final h2, .declara p), .prueba h2 { font-weight: 650; letter-spacing: -.045em; }
@@ -34,10 +107,9 @@
 .portada .cabsec { background: none; }
 .portada .kicker::before { display: none; }
 
-.portada .btn { background: var(--ink); color: var(--bg); transition: background-color .25s, color .25s; }
-.portada .btn::after { top: 0; right: auto; height: auto; width: 6px; background: var(--ac); transition: width .4s var(--curva); }
+.portada .btn { position: relative; isolation: isolate; background: var(--ink); color: var(--bg); padding-left: 28px; transition: background-color .25s, color .25s; }
+.portada .btn::after { top: 0; right: auto; height: auto; width: 5px; background: var(--ac-brillo, var(--ac)); z-index: -1; transition: width .34s var(--curva); }
 .portada .btn > * { position: relative; z-index: 1; }
-.portada .btn { padding-left: 28px; }
 .portada .btn:hover { transform: none; color: var(--sobre); }
 .portada .btn:hover::after { width: 100%; }
 .portada .btn code { font-family: var(--mono); }
@@ -45,12 +117,14 @@
 
 .red { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-.portada .barra .w { gap: clamp(10px, 1.6vw, 24px); }
-.portada .enlaces { gap: clamp(12px, 1.5vw, 26px); }
-.portada .enlaces :is(a, button) { white-space: nowrap; }
+.portada .marca b { color: inherit; font-weight: 800; }
+.portada .barra .w { gap: clamp(16px, 2.2vw, 34px); }
+.portada .enlaces { gap: clamp(18px, 2vw, 32px); margin-left: clamp(14px, 2vw, 32px); color: var(--ink); }
+.portada .enlaces :is(a, button) { white-space: nowrap; color: var(--ink2); transition: color .2s ease; }
+.portada .enlaces :is(a, button):hover { color: var(--ink); }
 .portada .enlaces .aqui { color: var(--ink); }
-.portada .enlaces .aqui::after { transform: none; background: var(--ac); }
-.portada .avance { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ac); transform: scaleX(var(--p)); transform-origin: left; }
+.portada .enlaces .aqui::after { transform: none; background: var(--cy); }
+.portada .avance { position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--cy); opacity: .7; transform: scaleX(var(--p)); transform-origin: left; transition: transform .08s linear; }
 .portada .menu .g { align-items: center; padding: clamp(10px, 1.9vh, 18px) 0; font-weight: 650; font-size: clamp(22px, min(8vw, 4.6vh), 40px); transition-delay: calc(var(--i) * 35ms) !important; }
 .portada .menu .g.aqui { color: var(--ac); }
 @media (min-width: 901px) and (max-width: 1080px) {

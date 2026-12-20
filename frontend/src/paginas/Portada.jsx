@@ -80,6 +80,7 @@ export default function Portada() {
   }, [])
 
   const destinos = [
+    { id: 'inicio', texto: idioma === 'en' ? 'Home' : 'Inicio', a: raiz || '/', alIr: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
     ...ROTULOS.map(([id, k]) => ({ id, texto: t[k], alIr: () => irA(id) })),
     { id: 'guia', texto: t.nDocs, a: `${raiz}/guia` },
     { id: 'descargas', texto: t.fDesc, a: `${raiz}/descargas` },

@@ -7,9 +7,9 @@ frontend en React compilado con Vite. Los dos van dentro del mismo jar: no hay n
 juntarlos ni dos despliegues que puedan desincronizarse. Es la primera aplicación que sufre
 cualquier regresión del framework.
 
-El contenido describe Cero tal como lo describe el [README del framework](../README.md): un
-contrato de 196 requisitos implementado en ocho lenguajes: Java, Rust, C++, Python y PHP (completas), y Go, C# y
-TypeScript (pasan el juez; les falta citar parte de los requisitos en sus pruebas). Las cifras de requisitos y de ataques viven en
+El contenido describe Cero `0.9.0` tal como lo describe el [README del framework](../README.md): un
+contrato de 196 requisitos implementado en ocho lenguajes: Java, Rust, C++, Python (con TLS y ALPN) y PHP (completas), y Go, C# y
+TypeScript (HTTP/1.1, HTTP/2, seguridad, ruteo, observabilidad y pagos; `149`, `154` y `153` requisitos citados en pruebas). Las cifras de requisitos y de ataques viven en
 `frontend/src/cifras.js`. El código de la portada es el de `ejemplos/` en la rama principal. La
 documentación de módulos, guía y referencia es de la implementación en Java.
 

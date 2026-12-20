@@ -102,6 +102,20 @@ export default function Pie({ t, idioma, raiz, enPortada }) {
               </span>
               <div><b>{t.voz}</b> — <span>{t.atVoz}</span><small>elevenlabs.io</small></div>
             </li>
+            <li>
+              <span className="atrib-logo" aria-hidden="true" style={{ font: '700 10px/1 var(--mono)' }}>Jx</span>
+              <div>
+                <b>JxMVC 3.4.0</b> — <span>{idioma === 'en' ? 'Initial fork (MIT license); rewritten completely (<1% generic lines shared)' : 'Bifurcación inicial (licencia MIT); reescrito por completo (<1 % de líneas genéricas compartidas)'}</span>
+                <small>NOTICE · docs/autores.md</small>
+              </div>
+            </li>
+            <li>
+              <span className="atrib-logo" aria-hidden="true" style={{ font: '700 10px/1 var(--mono)' }}>h2</span>
+              <div>
+                <b>RFC 9112 / 9113 / 7541 &amp; h2spec</b> — <span>{idioma === 'en' ? 'Open specifications and independent conformance suite' : 'Especificaciones abiertas y suite independiente de conformidad'}</span>
+                <small>IETF · summerwind/h2spec</small>
+              </div>
+            </li>
           </ul>
           <p className="nota-a">{t.atNota}</p>
         </div>
@@ -117,7 +131,7 @@ export default function Pie({ t, idioma, raiz, enPortada }) {
               <circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" strokeWidth="1.2" />
               <text x="50" y="58" textAnchor="middle" fontFamily="Sora,system-ui,sans-serif" fontWeight="800" fontSize="22"
                     letterSpacing="-1.2" fill="currentColor">AS</text>
-              <rect x="44" y="64" width="12" height="2" fill="#22d3ee" />
+              <rect x="44" y="64" width="12" height="2" fill="var(--ac, #e2be52)" />
             </svg>
             <div><strong>{t.sello}</strong><span>{t.licencia}</span></div>
           </div>

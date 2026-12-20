@@ -4,9 +4,10 @@ import Logo from './Logo.jsx'
 import { LEN } from './datos.js'
 import { quieto } from './mover.js'
 
-const CITADOS = { go: `116/${REQUISITOS}`, cs: `121/${REQUISITOS}`, ts: `120/${REQUISITOS}` }
+const CITADOS = { go: `149/${REQUISITOS}`, cs: `154/${REQUISITOS}`, ts: `153/${REQUISITOS}` }
+const H2SPEC = { py: '146/146' }
 const COLUMNAS = ['tbHttp', 'tbAt', 'tbH2', 'tbPag', 'tbReq']
-const FILAS = Object.keys(LEN).map((l) => [l, [`${VECTORES}/${VECTORES}`, `${ATAQUES}/${ATAQUES}`, '145/146', `${PAGOS}/${PAGOS}`, LEN[l].req ?? CITADOS[l]]])
+const FILAS = Object.keys(LEN).map((l) => [l, [`${VECTORES}/${VECTORES}`, `${ATAQUES}/${ATAQUES}`, H2SPEC[l] ?? '145/146', `${PAGOS}/${PAGOS}`, LEN[l].req ?? CITADOS[l]]])
 const CELDA = 85
 const byte = () => Math.floor(Math.random() * 256).toString(16).padStart(2, '0')
 

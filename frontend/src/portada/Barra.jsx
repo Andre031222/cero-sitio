@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Tema from '../Tema.jsx'
 import Iso from './Iso.jsx'
+import { transicionCuadros } from '../cuadros.js'
 
 
 const NINGUNA = []
@@ -35,6 +36,17 @@ export default function Barra({ t, pareja, otro, destinos, secciones = NINGUNA, 
   const [abierto, setAbierto] = useState(false)
   const { activa, p, borde } = usePosicion(secciones)
   const puesta = aqui ?? activa
+  const navegar = useNavigate()
+  const subirArriba = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+  const irInicio = () => {
+    if (alInicio) alInicio()
+    subirArriba()
+  }
+  const cambiarIdioma = (e) => {
+    e.preventDefault()
+    const oscuro = document.documentElement.getAttribute('data-tema') !== 'claro'
+    transicionCuadros(oscuro ? '#0c0c0e' : '#f7f7f5', () => navegar(pareja), 'arriba-izq')
+  }
 
   useEffect(() => {
     if (!abierto) return
@@ -64,13 +76,13 @@ export default function Barra({ t, pareja, otro, destinos, secciones = NINGUNA, 
     <div className={abierto ? 'cabecera menu-abierto' : 'cabecera'} inert={inerte}>
       <nav className={borde ? 'barra borde' : 'barra'} aria-label={t.aNav}>
         <div className="w">
-          <button type="button" className="marca" onClick={cerrarY(alInicio)} aria-label="Cero">
+          <button type="button" className="marca" onClick={cerrarY(irInicio)} aria-label="Cero">
             <Iso /><span><b>Ce</b>ro</span>
           </button>
           <div className="enlaces">{destinos.map((d) => enlace(d))}</div>
           <div className="mandos">
             {children}
-            <Link className="btn-c" to={pareja} aria-label={t.aIdioma} hrefLang={otro.toLowerCase()}>{otro}</Link>
+            <Link className="btn-c" to={pareja} onClick={cambiarIdioma} aria-label={t.aIdioma} hrefLang={otro.toLowerCase()}>{otro}</Link>
             <Tema className="btn-c" />
             <button type="button" className="hamb" aria-label={t.aMenu} aria-expanded={abierto} aria-controls="menu-cero"
                     onClick={() => setAbierto((v) => !v)}>
@@ -83,10 +95,14 @@ export default function Barra({ t, pareja, otro, destinos, secciones = NINGUNA, 
       <div className="menu" id="menu-cero" inert={!abierto}>
         {destinos.map((d, i) => enlace(d, { className: 'g', style: { '--i': i } }))}
         <div className="pie-m">
-          <Link className="btn-c" to={pareja} aria-label={t.aIdioma} hrefLang={otro.toLowerCase()}>{otro}</Link>
+          <Link className="btn-c" to={pareja} onClick={cambiarIdioma} aria-label={t.aIdioma} hrefLang={otro.toLowerCase()}>{otro}</Link>
           <Tema className="btn-c">{t.tema}</Tema>
         </div>
       </div>
+      <button type="button" className={p > 0.08 ? 'subir visible' : 'subir'} onClick={subirArriba}
+              aria-label="Inicio" title="Inicio">
+        ↑
+      </button>
     </div>
   )
 }
