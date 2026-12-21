@@ -28,13 +28,10 @@ public class ModulosController {
         registrar(new Modulo("cero-http", null, 43, 129,
                 "Servidor HTTP/1.1 y HTTP/2 con un hilo virtual por conexión. TLS recargable, sesiones "
                         + "enchufables, multipart, gzip, estáticos con rangos y WebSocket."));
-        registrar(new Modulo("cero-core", "cero-http", 71, 190,
+        registrar(new Modulo("cero-core", "cero-http", 71, 188,
                 "Rutas, inyección, JSON, validación declarativa, seguridad, métricas, caché, "
-                        + "eventos, tareas, OpenAPI, idiomas, trazado W3C, salud y zonas que se repintan solas."));
-        registrar(new Modulo("cero-view", "cero-core", 9, 38,
-                "Plantillas compiladas con herencia, bucles e inclusión. El escapado HTML es el "
-                        + "comportamiento por defecto, no una opción que se olvida."));
-        registrar(new Modulo("cero-data", "cero-core", 16, 48,
+                        + "eventos, tareas, OpenAPI, idiomas, trazado W3C y salud."));
+        registrar(new Modulo("cero-data", "cero-core", 16, 54,
                 "JDBC directo sin ORM: pool, transacciones, repositorios y sesiones en tabla."));
         registrar(new Modulo("cero-adapter-servlet", "cero-core", 4, 13,
                 "Desplegar la misma aplicación dentro de Tomcat 10.1+, para migrar sin salto."));

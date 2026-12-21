@@ -2,7 +2,7 @@ package dev.ginit.ceroweb;
 
 final class Version {
 
-    static final String ACTUAL = "0.8.0";
+    static final String ACTUAL = "0.9.0-SNAPSHOT";
 
     static final String PAQUETE = "cero-" + ACTUAL + ".tar.gz";
 

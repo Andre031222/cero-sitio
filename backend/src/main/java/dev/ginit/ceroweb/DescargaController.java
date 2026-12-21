@@ -107,7 +107,7 @@ public class DescargaController {
         for (String m : modulos) {
             sb.append("  - ").append(nombreJar(m)).append('\n');
         }
-        sb.append("\nLas dependencias entre módulos ya están resueltas: si pediste cero-view,\n");
+        sb.append("\nLas dependencias entre módulos ya están resueltas: si pediste cero-data,\n");
         sb.append("dentro van también cero-core y cero-http, que es lo que necesita.\n");
         sb.append("\nPara usarlos con Maven, instálalos en tu repositorio local y decláralos:\n\n");
         for (String m : modulos) {
@@ -117,7 +117,7 @@ public class DescargaController {
         }
         sb.append('\n').append(ModulosController.pomDe(modulos)).append('\n');
         sb.append("\nO, si prefieres compilarlo tú desde el código:\n");
-        sb.append("  git clone https://github.com/ginit-dev/cero && cd cero && ./cero install\n");
+        sb.append("  git clone https://github.com/Andre031222/Cero && cd Cero && ./cero install\n");
         return sb.toString();
     }
 }

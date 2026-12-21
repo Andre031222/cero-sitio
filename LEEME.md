@@ -145,7 +145,7 @@ este archivo.
 ## Diseño
 
 - Blanco puro en claro y negro puro en oscuro, líneas de un píxel y esquinas rectas; abre en claro hasta que
-  se elige uno. Un solo color, el fucsia cochinilla, y solo donde algo pasa. La portada vive en
+  se elige uno. Acentos en **dorado** (`--ac`) y **azul** (`--cy`), solo donde algo pasa. La portada vive en
   `frontend/src/viva.css` y las páginas interiores en `frontend/src/interior.css`.
 - Las animaciones en lienzo pasan por `frontend/src/portada/lienzo.js`, que las detiene fuera de pantalla.
 - Ocho lenguajes y el juez tienen voz propia (ElevenLabs): `frontend/public/voz/`, con los tiempos de
