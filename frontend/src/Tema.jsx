@@ -29,8 +29,6 @@ function suscribir(avisar) {
   }
 }
 
-let relojTema = 0
-
 function aplicarTema(tema) {
   document.documentElement.setAttribute('data-tema', tema)
   window.dispatchEvent(new Event(AVISO))

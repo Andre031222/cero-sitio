@@ -50,41 +50,13 @@
 .portada .subir:hover { border-color: var(--ac); color: var(--ac); }
 .cuadros-capa {
   position: fixed; inset: 0; z-index: 9999; pointer-events: none;
-  display: grid; gap: 0;
+  width: 100vw; height: 100vh; display: block;
 }
-.cuadros-capa i {
-  display: block; background: var(--cuadro-color, #000);
-  transform: scale(0); opacity: 0;
-}
-.cuadros-capa.entra i {
-  opacity: 1;
-  transform: scale(1.03);
-  transition: transform 110ms cubic-bezier(.22, 1, .36, 1) var(--d-in, 0ms),
-              opacity 70ms linear var(--d-in, 0ms);
-}
-.cuadros-capa.sale i {
-  opacity: 0;
-  transform: scale(0);
-  transition: transform 130ms cubic-bezier(.4, 0, .2, 1) var(--d-out, 0ms),
-              opacity 95ms linear var(--d-out, 0ms);
-}
-:root.cambiando-tema,
-:root.cambiando-tema *,
-:root.cambiando-tema *::before,
-:root.cambiando-tema *::after {
-  transition: background-color 280ms cubic-bezier(.22, 1, .36, 1),
-              color 240ms ease,
-              border-color 240ms ease,
-              fill 240ms ease,
-              stroke 240ms ease !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  :root.cambiando-tema,
-  :root.cambiando-tema *,
-  :root.cambiando-tema *::before,
-  :root.cambiando-tema *::after {
-    transition: none !important;
-  }
+:root.sin-transicion,
+:root.sin-transicion *,
+:root.sin-transicion *::before,
+:root.sin-transicion *::after {
+  transition: none !important;
 }
 :root[data-tema] :is(.portada, .pie) {
   --cyi: var(--ink); --ok: var(--ink); --va: var(--ink3); --lc: var(--ac) !important; --c: var(--ac);
